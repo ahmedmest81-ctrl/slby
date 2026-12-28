@@ -288,6 +288,28 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .aktionen .knopf{width:100%}
 }
 
+/* Handy: alles rund 15 % kleiner, damit mehr Luft bleibt. Lesetext geht nur auf 16 px zurück, Knöpfe bleiben gut zu treffen */
+@media (max-width:600px){
+  html{font-size:85%;scroll-padding-top:56px}
+  :root{--t-text:1.1765rem;--t-klein:1.07rem;--t-3:1.5rem;--luft:80px;--kopf:62px}
+  .kopf.kompakt{height:56px}.kompakt .menue{top:56px}
+  .marke{gap:11px}.marke .monogramm{width:37px;height:37px}.wortmarke{font-size:1.4rem}.menue-knopf{font-size:1.1765rem}
+  .menue nav a{font-size:clamp(1.875rem,6.9vw,2.4rem)}
+  .knopf{min-height:48px;padding:8px 24px;font-size:1.1765rem}.menue .knopf{min-height:50px}
+  .hero{--s:9.6vw}.hero-bild{height:88vw}.hero-bild img{top:-10vw;width:100vw;right:-1vw}
+  .hero-unten{margin-top:16px}.hero-unten .aktionen{margin-top:20px}
+  .hero-oben{margin-top:32px;padding-top:20px}.hero-oben p{font-size:1.1rem}.hero-oben li .link{font-size:1.32rem}
+  .thema{grid-template-columns:44px minmax(0,1fr);padding-bottom:44px}.thema .bild{aspect-ratio:16/9;margin-bottom:16px}
+  .fach{margin-top:46px}.fach > h3{font-size:2rem}.zeile h4{font-size:1.4rem}
+  .klappe button{min-height:52px;padding-block:13px}.zeile button{min-height:52px;padding-block:12px}.zeichen{transform:scale(.88)}
+  .zeile .klappe-inhalt > div::after{height:18px}.preise-liste .klappe-inhalt > div::after{height:20px}
+  .tarif th,.tarif td{padding-block:12px}.wissen dl div{padding-block:13px}
+  .ort{margin-top:46px}.ort-b .bild{width:62%}
+  .kontakt{padding-block:76px 76vw}.kontakt img{width:98vw}.kontakt > p{margin:20px 0 26px}
+  .fuss{font-size:1.1rem;padding-block:32px 28px}.fuss .monogramm{width:54px;height:54px}
+  #termin summary{min-height:54px}
+}
+
 /* 8 ---------- Bewegung: ein Auftritt beim Laden, Fotos folgen dem Scrollen, sonst nur Antworten auf Eingaben */
 @media (prefers-reduced-motion:no-preference){
   @media (min-width:820px){.hero-bild{animation:kante 1s var(--kurve) both}@keyframes kante{from{clip-path:inset(0 0 0 62%)}to{clip-path:inset(0)}}}
