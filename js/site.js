@@ -32,6 +32,12 @@
   addEventListener('hashchange', zeige); zeige();
   $$('a[href^="#preis-"]').forEach((a) => a.addEventListener('click', () => { setze($(a.getAttribute('href') + ' button'), true); beschrifte(); }));
 
+  // Einstieg bleibt liegen, während die Schwerpunkte darüberfahren; ist er höher als der Bildschirm, erst nach dem Ende
+  const einstieg = $('.hero');
+  const halte = () => einstieg.style.setProperty('--halt', Math.min(parseFloat(getComputedStyle(wurzel).getPropertyValue('--oben')), innerHeight - einstieg.offsetHeight) + 'px');
+  new ResizeObserver(halte).observe(einstieg); addEventListener('resize', halte); halte();
+  einstieg.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) scrollTo({ top: 0, behavior: 'instant' }); });
+
   // Schwerpunkte liegen beim Scrollen übereinander: ein mit der Tastatur erreichtes Blatt nach oben holen
   const liste = $('.themen-liste'), blaetter = $$('.thema');
   blaetter.forEach((t, i) => t.addEventListener('focusin', (e) => {

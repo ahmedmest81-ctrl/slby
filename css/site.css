@@ -31,7 +31,8 @@
   --rand:max(clamp(20px,5.6vw,96px),calc((100vw - 1480px)/2));
   --luft:clamp(88px,12vw,184px);
   --spalt:clamp(16px,2.2vw,36px);
-  --kopf:84px;
+  --kopf:84px; --oben:66px;   /* Kopfzeile oben auf der Seite und beim Scrollen */
+  --vorschau:clamp(0px,calc(100svh - 700px),104px); /* so viel schaut vom nächsten Abschnitt hervor */
   /* Bewegung */
   --kurve:cubic-bezier(.2,.7,.1,1);
   --putz:url(../img/wandputz.webp) 0 0/720px 720px repeat,var(--wand);
@@ -80,7 +81,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* 5 ---------- Kopfzeile */
 .kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--putz);background-blend-mode:soft-light;transition:height .4s var(--kurve)}
 .kopf::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--linie);opacity:0;transition:opacity .4s}
-.kopf.kompakt{height:66px}.kopf.kompakt::after{opacity:1}
+.kopf.kompakt{height:var(--oben)}.kopf.kompakt::after{opacity:1}
 .marke{display:flex;align-items:center;gap:13px;text-decoration:none;white-space:nowrap}
 .wortmarke{font:400 1.375rem/1 var(--serif);letter-spacing:-.01em}
 .menue,.menue nav,.menue-termin{display:flex;align-items:center}
@@ -92,7 +93,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 /* 6 ---------- Abschnitte */
 /* Hero: alle Maße hängen an der Höhe --h, damit Titel und Bild zueinander passen */
-.hero{--h:clamp(560px,min(100svh - var(--kopf),62vw),980px);--k:45vw;--s:min(6.6vw,calc(var(--h)*.118),6.75rem);position:relative;height:var(--h);margin-top:var(--kopf)}
+.hero{--h:clamp(560px,min(100svh - var(--kopf) - var(--vorschau),62vw),980px);--k:45vw;--s:min(6.6vw,calc(var(--h)*.118),6.75rem);position:relative;height:var(--h);margin-top:var(--kopf)}
 .hero-bild{position:absolute;inset:0 0 0 var(--k);overflow:hidden;background:var(--nacht)}
 .hero-bild img{position:absolute;right:0;top:calc(var(--h)*-.075);width:auto;height:calc(var(--h)*1.27);max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
 .hero-satz{position:absolute;left:var(--rand);top:calc(var(--h)*.687 - var(--s)*1.52);font:300 var(--s)/1.02 var(--serif);letter-spacing:-.034em;white-space:nowrap;color:var(--tinte)}
@@ -106,14 +107,11 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .hero-unten{position:absolute;left:var(--rand);top:calc(var(--h)*.687 + var(--s)*.72);width:min(27.5em,calc(var(--k) - var(--rand) - 40px))}
 .hero-unten .aktionen{margin-top:clamp(12px,2.2vh,26px)}
 
-/* Haltung */
-.haltung{padding-block:calc(var(--luft)*1.1) var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px var(--spalt)}
-.haltung-satz{grid-column:1/11;font:300 clamp(2.75rem,7.1vw,6.75rem)/1.02 var(--serif);letter-spacing:-.034em;text-wrap:balance}
-.haltung-text{grid-column:8/-1;max-width:27em}
-
 /* Drei Schwerpunkte: drei Blätter, Text auf der Wand, Bild bis an den Rand. Beim Scrollen legt sich jedes über das vorige */
-.themen{padding-bottom:var(--luft)}
-.themen-liste{--oben:66px;--blatt:min(calc(100svh - var(--oben)),780px);margin-top:clamp(36px,4.5vw,68px)}
+.themen{position:relative;z-index:1;padding-block:26px var(--luft);background:var(--putz);background-blend-mode:soft-light}
+/* Einstieg bleibt liegen, bis er überdeckt ist. --halt setzt js/site.js, damit nichts ungelesen verschwindet */
+@media (prefers-reduced-motion:no-preference){.hero{position:sticky;top:var(--halt,auto)}}
+.themen-liste{--blatt:min(calc(100svh - var(--oben)),780px);margin-top:26px}
 .thema{position:relative;margin-inline:calc(var(--rand)*-1);padding-left:var(--rand);display:grid;grid-template-columns:clamp(56px,7vw,112px) minmax(0,1fr) calc((100vw - 2*var(--rand))*.43 + var(--rand));grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);background:var(--putz);background-blend-mode:soft-light}
 .thema::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--linie)}
 .nr{grid-row:2;font:300 var(--t-2)/1.12 var(--serif);font-feature-settings:"lnum";color:var(--messing)}
@@ -222,15 +220,14 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 /* Kleinere Bildschirme */
 @media (max-width:1180px){
-  .hero-unten .aktionen{gap:8px 20px}.hero-unten .knopf{padding-inline:18px}
+  .hero-unten p{line-height:1.5}.hero-unten .aktionen{margin-top:14px;gap:8px 20px}.hero-unten .knopf{padding-inline:18px}
   .menue nav{gap:16px}.menue{gap:18px}.wortmarke{font-size:1.25rem}.menue .knopf{padding-inline:16px}
 }
 @media (max-width:1000px){
-  :root{--kopf:68px}
-  .kopf.kompakt{height:60px}
+  :root{--kopf:68px;--oben:60px}
   .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font-weight:600}
   .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--putz);background-blend-mode:soft-light;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
-  .kompakt .menue{top:60px}
+  .kompakt .menue{top:var(--oben)}
   .menue-offen .menue{visibility:visible;opacity:1}.menue-offen{overflow:hidden}
   .menue nav{flex-direction:column;align-items:stretch;gap:0}
   .menue nav a{padding:clamp(9px,1.7vh,18px) 0;border-bottom:1px solid var(--linie);background:none;font:350 clamp(1.875rem,8vw,2.75rem)/1.15 var(--serif);letter-spacing:-.02em}
@@ -253,25 +250,26 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:819px){
   .zeile button{min-height:60px;padding-block:15px}
   /* Eigener Aufbau fürs Handy: Bild oben, erste Titelzeile im Schatten unter dem Kinn, zweite auf der Wand */
-  .hero{--s:11.2vw;height:auto;display:flow-root}
-  .hero-bild{position:relative;inset:auto;height:95vw;max-height:none}
-  .hero-bild img{right:-3vw;top:-8vw;width:104vw;height:auto}
+  .hero{--s:11.2vw;height:auto;min-height:calc(100svh - var(--kopf) - var(--vorschau))}
+  /* Das Foto füllt, was der Text übrig lässt; es hängt am unteren Rand, damit der Titel immer im Schatten liegt */
+  .hero-bild{position:relative;inset:auto;flex:1 0 74vw;max-height:97vw}
+  .hero-bild img{right:-1vw;top:auto;bottom:-52vw;width:100vw;height:auto}
   .hero-bild .hero-satz{display:none}
   .hero-satz{position:relative;z-index:2;left:auto;top:auto;margin-left:var(--rand);line-height:1.12}
   .hero-satz span{color:var(--hell)}.hero-satz em{margin:.3em 0 0 .8em;font-size:1.36em;line-height:1}
   .hero{display:flex;flex-direction:column}
   .hero-bild{order:1}h1.hero-satz{order:2;margin-top:-1.34em}.hero-unten{order:3}.hero-oben{order:4}
-  .hero-unten,.hero-oben{position:static;width:auto;margin-inline:var(--rand)}
-  .hero-unten{margin-top:18px}.hero-unten p{max-width:27em}.hero-unten .aktionen{margin-top:22px}
-  .hero-oben{margin-top:40px;padding-top:22px;grid-template-columns:minmax(0,1fr);gap:14px;border-top:1px solid var(--linie)}
-  .hero-oben p{order:-1;padding:0}.hero-oben ul{display:flex;flex-wrap:wrap;gap:0 24px}.hero-oben li .link{padding:9px 0;background-position:0 calc(100% - 8px)}
-  .haltung{display:block}.haltung-text{margin:28px 0 0 auto;width:min(82%,27em)}
-  .themen-liste{--oben:60px;--blatt:min(calc(100svh - var(--oben)),760px)}
+  .hero-unten{display:contents}
+  .hero-unten p,.hero-oben,.hero-unten .aktionen{order:3;margin-inline:var(--rand)}
+  .hero-unten p{margin-top:16px;max-width:27em}
+  .hero-oben{position:static;width:auto;order:4;margin-top:10px;display:block}.hero-oben ul{display:none}.hero-oben p{padding:0}
+  .hero-unten .aktionen{order:5;margin-block:20px 26px}.hero-unten .aktionen .link{display:none}
+  .themen-liste{--blatt:min(calc(100svh - var(--oben)),760px)}
   .thema{padding-right:var(--rand);grid-template-columns:52px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;padding-bottom:34px}.thema::before{display:none}
   .thema-kopf,.nr{grid-row:2}.thema-text{padding-right:0}
   /* Bilder über die ganze Bildschirmbreite */
   .thema .bild{grid-area:1/1/2/-1;margin-inline:calc(var(--rand)*-1);margin-bottom:20px;min-height:100vw}
-  .thema:nth-child(1) img{object-position:50% 45%}.thema:nth-child(3) img{object-position:50% 30%}
+  .thema:nth-child(3) img{object-position:50% 30%}
   .person{display:block}.person > * + *{margin-top:28px}
   .zeile .klappe-inhalt > div{max-width:none}
   .orte{display:block}.ort{margin-top:56px;display:block}.orte h2{margin:0}
@@ -284,7 +282,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .kontakt .aktionen{flex-direction:column;align-items:flex-start}
   .fuss{grid-template-columns:auto minmax(0,1fr)}.fuss > p:not(.fuss-recht):nth-of-type(2),.fuss nav{grid-column:2}
 }
-@media (min-width:600px) and (max-width:819px){.hero-bild{height:86vw}.hero-bild img{top:-17vw}}
+@media (min-width:600px) and (max-width:819px){.hero-bild{flex-basis:70vw}}
 @media (max-width:420px){
   .tarif th{overflow-wrap:break-word;hyphens:auto}
   .tarif-3 td,.tarif-3 thead th + th{width:5.1em}.tarif-3 thead th + th{width:5.4em;padding-left:12px;line-height:1.25}.tarif td{width:6.6em}
@@ -295,15 +293,14 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* Handy: alles rund 15 % kleiner, damit mehr Luft bleibt. Lesetext geht nur auf 16 px zurück, Knöpfe bleiben gut zu treffen */
 @media (max-width:600px){
   html{font-size:85%;scroll-padding-top:56px}
-  :root{--t-text:1.1765rem;--t-klein:1.07rem;--t-3:1.5rem;--luft:80px;--kopf:62px}
-  .kopf.kompakt{height:56px}.kompakt .menue{top:56px}
+  :root{--t-text:1.1765rem;--t-klein:1.07rem;--t-3:1.5rem;--luft:80px;--kopf:62px;--oben:56px}
   .marke{gap:11px}.marke .monogramm{width:37px;height:37px}.wortmarke{font-size:1.4rem}.menue-knopf{font-size:1.1765rem}
   .menue nav a{font-size:clamp(1.875rem,6.9vw,2.4rem)}
   .knopf{min-height:48px;padding:8px 24px;font-size:1.1765rem}.menue .knopf{min-height:50px}
-  .hero{--s:9.6vw}.hero-bild{height:88vw}.hero-bild img{top:-10vw;width:100vw;right:-1vw}
-  .hero-unten{margin-top:16px}.hero-unten .aktionen{margin-top:20px}
-  .hero-oben{margin-top:32px;padding-top:20px}.hero-oben p{font-size:1.1rem}.hero-oben li .link{font-size:1.32rem}
-  .themen-liste{--oben:56px;--blatt:min(calc(100svh - var(--oben)),640px)}
+  :root{--vorschau:74px}.hero{--s:9.6vw}.hero-bild img{width:94vw;right:0;bottom:-48.5vw}.hero-unten p{margin-top:12px}.hero-oben{margin-top:8px}.hero-unten .aktionen{margin-block:16px 20px}
+  .hero-oben p{font-size:1.1rem}
+  .themen{padding-top:18px}.themen-liste{margin-top:18px}
+  .themen-liste{--blatt:min(calc(100svh - var(--oben)),640px)}
   .thema{grid-template-columns:44px minmax(0,1fr);padding-bottom:30px}.thema .bild{margin-bottom:18px}
   .fach{margin-top:46px}.fach > h3{font-size:2rem}.zeile h4{font-size:1.4rem}
   .klappe button{min-height:52px;padding-block:13px}.zeile button{min-height:52px;padding-block:12px}.zeichen{transform:scale(.88)}

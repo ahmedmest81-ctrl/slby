@@ -16,7 +16,7 @@ Die Seite ist auf `noindex` gestellt und bleibt das bis zur Freigabe.
 
 ## Unbestätigt oder offen
 
-- Vorgeschlagene Texte, die Dr. Sleiby freigeben muss: „Gute ästhetische Medizin beginnt mit Zuhören.“ samt Absatz, der Einleitungssatz oben und „Ich nehme mir Zeit für Sie.“
+- Vorgeschlagene Texte, die Dr. Sleiby freigeben muss: der Einleitungssatz oben und „Ich nehme mir Zeit für Sie.“
 - Calendly-Link und Buchungslink für Allgemeinmedizin; gilt +43 1 941 85 49 auch für Allgemeinmedizin?
 - Genaue Anschrift des Privatambulatoriums in Oberlaa und des Kompetenzzentrums
 - Porträt von Dr. Sleiby, Fotos der eigenen Praxis, größere Fassung der Skulptur
