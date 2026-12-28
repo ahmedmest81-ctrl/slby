@@ -15,7 +15,7 @@
   --papier:#F3EDE4;      /* hellere Fläche */
   --nacht:#14212E;       /* Mitternachtsblau: Knöpfe und Abschluss */
   --kaschmir:#BDB2A5;    /* Kaschmirgrau hinter der Skulptur */
-  --bronze:#7F705B;      /* matte Bronze, Kopfzeile */
+  --bronze:#7A5748;      /* Kupferbronze, Kopfzeile */
   --tinte:#1E2329;       /* Text */
   --stein:#5A534B;       /* ruhiger Text */
   --messing:#745A2B;     /* nur Ziffern und Zeichen */
@@ -79,7 +79,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 
 /* 5 ---------- Kopfzeile */
-.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--bronze);color:#FFFCF7;transition:height .4s var(--kurve)}
+.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:url(../img/bronze.webp) 0 0/256px 256px repeat,linear-gradient(97deg,rgba(255,226,205,0) 8%,rgba(255,226,205,.10) 34%,rgba(255,226,205,0) 62%),linear-gradient(#866354,#6B473A),var(--bronze);background-blend-mode:soft-light,normal,normal;color:#FFFCF7;transition:height .4s var(--kurve)}
 /* Blau wäre auf der Bronze kaum zu sehen, deshalb ist der Knopf in der Kopfzeile hell */
 @media (min-width:820px){.kopf .knopf{border-color:var(--hell);background:var(--hell);color:var(--nacht)}.kopf .knopf:hover{background:transparent;color:var(--hell)}}
 .kopf.kompakt{height:var(--oben)}
