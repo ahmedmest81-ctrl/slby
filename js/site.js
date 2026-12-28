@@ -20,23 +20,4 @@
   document.querySelectorAll('[data-termin]').forEach((b) => b.addEventListener('click', () => { menue(false); termin.showModal(); }));
   $('#termin-zu').addEventListener('click', () => termin.close());
   termin.addEventListener('click', (e) => { if (e.target === termin || e.target.closest('a')) termin.close(); });
-
-  // Nächster Ordinationstag aus den festen Wochenzeiten (später: Calendly).
-  // Feiertage und Urlaub sind hier noch nicht berücksichtigt.
-  const ZEITEN = [ // Wochentag (0 = Sonntag), von, bis, Ort
-    [1, '08:30', '13:00', 'Schwindgasse 6, 1040 Wien'],
-    [1, '14:30', '19:00', 'Oberlaa, 1100 Wien'],
-    [2, '08:30', '20:00', 'Schwindgasse 6, 1040 Wien'],
-    [6, '08:30', '20:00', 'Schwindgasse 6, 1040 Wien'],
-  ];
-  const wien = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Vienna' }));
-  const jetzt = String(wien.getHours()).padStart(2, '0') + ':' + String(wien.getMinutes()).padStart(2, '0');
-  for (let i = 0; i < 8; i++) {
-    const tag = new Date(wien.getFullYear(), wien.getMonth(), wien.getDate() + i);
-    const z = ZEITEN.find(([t, , bis]) => t === tag.getDay() && (i > 0 || bis > jetzt));
-    if (!z) continue;
-    const name = tag.toLocaleDateString('de-AT', { weekday: 'long' });
-    $('#naechster-tag').textContent = `${name}, ${tag.getDate()}.${tag.getMonth() + 1}. · ${z[3]} · ${z[1]} bis ${z[2]}`;
-    break;
-  }
 }

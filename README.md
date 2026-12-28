@@ -4,7 +4,7 @@ Statische Demo in Sandton (#EADED2, Wandfarbe), Tiefblau und Gold. Kein Build-Sc
 
 - `index.html`: Inhalt der Seite
 - `css/site.css`: Farben (Variablen ganz oben), Kopfzeile, Preisliste, Handy-Ansicht
-- `js/site.js`: Menü, Preisliste, Terminfenster, nächster Ordinationstag
+- `js/site.js`: Menü, Preisliste, Terminfenster
 - `img/`, `fonts/`: Bilder und selbst gehostete Schriften (Source Sans 3, Source Serif 4, SIL Open Font License)
 
 Die Seite ist auf `noindex` gestellt, damit Suchmaschinen sie nicht aufnehmen.
