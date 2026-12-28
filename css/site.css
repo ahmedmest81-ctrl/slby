@@ -79,7 +79,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 
 /* 5 ---------- Kopfzeile */
-.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:url(../img/bronze.webp) 0 0/256px 256px repeat,linear-gradient(97deg,rgba(255,226,205,0) 8%,rgba(255,226,205,.10) 34%,rgba(255,226,205,0) 62%),linear-gradient(#866354,#6B473A),var(--bronze);background-blend-mode:soft-light,normal,normal;color:#FFFCF7;transition:height .4s var(--kurve)}
+.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;--glanz:34%;--glanzbreite:24%;background:url(../img/bronze.webp) 0 0/512px 256px repeat,radial-gradient(ellipse var(--glanzbreite) 190% at var(--glanz) -20%,rgba(255,224,200,.46),rgba(255,224,200,.20) 45%,rgba(255,224,200,0)),linear-gradient(#866354,#7A5748 45%,#623F2F),var(--bronze);background-blend-mode:soft-light,normal,normal,normal;box-shadow:inset 0 1px rgba(255,228,208,.34),inset 0 -1px rgba(45,24,15,.45);color:#FFFCF7;transition:height .4s var(--kurve)}
 /* Blau wäre auf der Bronze kaum zu sehen, deshalb ist der Knopf in der Kopfzeile hell */
 @media (min-width:820px){.kopf .knopf{border-color:var(--hell);background:var(--hell);color:var(--nacht)}.kopf .knopf:hover{background:transparent;color:var(--hell)}}
 .kopf.kompakt{height:var(--oben)}
@@ -204,6 +204,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 }
 @media (max-width:1000px){
   :root{--kopf:68px;--oben:60px}
+  .kopf{--glanz:69%;--glanzbreite:21%}
   .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font-weight:600}
   .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--putz);background-blend-mode:soft-light;color:var(--tinte);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
   .kompakt .menue{top:var(--oben)}
