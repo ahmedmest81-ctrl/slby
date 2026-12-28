@@ -81,14 +81,15 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* 5 ---------- Kopfzeile */
 .kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;--glanz:34%;--glanzbreite:24%;background:url(../img/bronze.webp) 0 0/512px 256px repeat,radial-gradient(ellipse var(--glanzbreite) 190% at var(--glanz) -20%,rgba(255,224,200,.46),rgba(255,224,200,.20) 45%,rgba(255,224,200,0)),linear-gradient(#866354,#7A5748 45%,#623F2F),var(--bronze);background-blend-mode:soft-light,normal,normal,normal;box-shadow:inset 0 1px rgba(255,228,208,.34),inset 0 -1px rgba(45,24,15,.45);color:#FFFCF7;transition:height .4s var(--kurve)}
 /* Dunkle Bronze wäre auf der Kopfzeile kaum zu sehen, deshalb ist der Knopf in der Kopfzeile hell */
-@media (min-width:820px){.kopf .knopf{border-color:var(--hell);background:var(--hell);color:var(--nacht)}.kopf .knopf:hover{background:transparent;color:var(--hell)}}
+@media (min-width:1001px){.kopf .knopf{border-color:var(--hell);background:var(--hell);color:var(--nacht)}.kopf .knopf:hover{background:transparent;color:var(--hell)}}
 .kopf.kompakt{height:var(--oben)}
 .marke{display:flex;align-items:center;gap:13px;text-decoration:none;white-space:nowrap}
 .marke .monogramm{width:51px;height:51px}
-.wortmarke{font:500 1.375rem/1 var(--serif);letter-spacing:-.01em}
+/* Name und Menü in der Schrift der Überschriften: feiner Schnitt für große Grade */
+.wortmarke{font:400 1.625rem/1 var(--serif);font-variation-settings:"opsz" 48;letter-spacing:-.018em}
 .menue,.menue nav,.menue-termin{display:flex;align-items:center}
 .menue{gap:clamp(20px,2.6vw,40px)}.menue nav{gap:clamp(16px,2.2vw,34px)}
-.menue nav a{padding:12px 0;font-size:1.0625rem;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
+.menue nav a{padding:12px 0;font:400 1.1875rem/1.62 var(--serif);font-variation-settings:"opsz" 30;letter-spacing:-.008em;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
 .menue nav a:hover{background-size:100% 1px}
 .menue .knopf{min-height:46px;padding:8px 22px}
 .menue-tel,.menue-knopf{display:none}
@@ -206,7 +207,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:1000px){
   :root{--kopf:68px;--oben:60px}
   .kopf{--glanz:69%;--glanzbreite:21%}
-  .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font-weight:600}
+  .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font:400 1.25rem/1.2 var(--serif);font-variation-settings:"opsz" 30;letter-spacing:-.008em}
   .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--putz);background-blend-mode:soft-light;color:var(--tinte);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
   .kompakt .menue{top:var(--oben)}
   .menue-offen .menue{visibility:visible;opacity:1}.menue-offen{overflow:hidden}
@@ -252,7 +253,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:600px){
   html{font-size:85%;scroll-padding-top:56px}
   :root{--t-text:1.1765rem;--t-klein:1.07rem;--t-3:1.5rem;--luft:80px;--kopf:62px;--oben:56px}
-  .marke{gap:11px}.marke .monogramm{width:41px;height:41px}.wortmarke{font-size:1.4rem}.menue-knopf{font-size:1.1765rem}
+  .kopf{gap:8px}.marke{gap:11px}.marke .monogramm{width:41px;height:41px}.wortmarke{font-size:1.65rem}.menue-knopf{font-size:1.4rem}
   .menue nav a{font-size:clamp(1.875rem,6.9vw,2.4rem)}
   .knopf{min-height:48px;padding:8px 24px;font-size:1.1765rem}.menue .knopf{min-height:50px}
   :root{--vorschau:74px}.hero-unten p{margin-top:12px}.hero-oben{margin-top:8px}.hero-unten .aktionen{margin-block:16px 20px}
@@ -278,4 +279,5 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   #termin[open]{animation:fenster .35s var(--kurve)}@keyframes fenster{from{opacity:0;transform:translateY(14px)}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}
+@media (max-width:359px){.marke{gap:9px}.marke .monogramm{width:37px;height:37px}.wortmarke{font-size:1.45rem}.menue-knopf{font-size:1.3rem;padding-left:10px}}
 @media print{.kopf,.nacht,#termin,body::before{display:none}}
