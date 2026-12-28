@@ -93,7 +93,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* 6 ---------- Abschnitte */
 /* Hero: alle Maße hängen an der Höhe --h, damit Titel und Bild zueinander passen */
 .hero{--h:clamp(560px,min(100svh - var(--kopf) - var(--vorschau),62vw),980px);--k:45vw;--s:min(6.6vw,calc(var(--h)*.118),6.75rem);position:relative;height:var(--h);margin-top:var(--kopf)}
-.hero-bild{position:absolute;inset:0 0 0 var(--k);overflow:hidden;background:url(../img/kalkputz.webp) 0 0/900px 900px repeat,var(--kaschmir);background-blend-mode:soft-light}
+.hero-bild{position:absolute;inset:0 0 0 var(--k);overflow:hidden;background:url(../img/wandputz.webp) 0 0/720px 720px repeat,var(--kaschmir);background-blend-mode:soft-light}
 .hero-bild img{position:absolute;right:0;top:calc(var(--h)*-.075);width:auto;height:calc(var(--h)*1.27);max-width:none}
 .hero-satz{position:absolute;left:var(--rand);top:calc(var(--h)*.687 - var(--s)*1.52);font:300 var(--s)/1.02 var(--serif);letter-spacing:-.034em;white-space:nowrap;color:var(--tinte)}
 .hero-satz span,.hero-satz em{display:block}
