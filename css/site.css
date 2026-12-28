@@ -15,7 +15,7 @@
   --papier:#F3EDE4;      /* hellere Fläche */
   --nacht:#14212E;       /* Mitternachtsblau: Knöpfe und Abschluss */
   --kaschmir:#BDB2A5;    /* Kaschmirgrau hinter der Skulptur */
-  --bronze:#67573F;      /* matte Bronze, Kopfzeile */
+  --bronze:#7F705B;      /* matte Bronze, Kopfzeile */
   --tinte:#1E2329;       /* Text */
   --stein:#5A534B;       /* ruhiger Text */
   --messing:#745A2B;     /* nur Ziffern und Zeichen */
@@ -79,15 +79,15 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 
 /* 5 ---------- Kopfzeile */
-.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--bronze);color:var(--hell);transition:height .4s var(--kurve)}
+.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--bronze);color:#FFFCF7;transition:height .4s var(--kurve)}
 /* Blau wäre auf der Bronze kaum zu sehen, deshalb ist der Knopf in der Kopfzeile hell */
 @media (min-width:820px){.kopf .knopf{border-color:var(--hell);background:var(--hell);color:var(--nacht)}.kopf .knopf:hover{background:transparent;color:var(--hell)}}
 .kopf.kompakt{height:var(--oben)}
 .marke{display:flex;align-items:center;gap:13px;text-decoration:none;white-space:nowrap}
-.wortmarke{font:400 1.375rem/1 var(--serif);letter-spacing:-.01em}
+.wortmarke{font:500 1.375rem/1 var(--serif);letter-spacing:-.01em}
 .menue,.menue nav,.menue-termin{display:flex;align-items:center}
 .menue{gap:clamp(20px,2.6vw,40px)}.menue nav{gap:clamp(16px,2.2vw,34px)}
-.menue nav a{padding:12px 0;font-size:1.0625rem;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
+.menue nav a{padding:12px 0;font-size:1.0625rem;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
 .menue nav a:hover{background-size:100% 1px}
 .menue .knopf{min-height:46px;padding:8px 22px}
 .menue-tel,.menue-knopf{display:none}
