@@ -1,6 +1,6 @@
 # Website Dr. Ahmad Sleiby (Demo)
 
-Statische Demo im Design „Helles Steingrau“. Kein Build-Schritt: `index.html` im Browser öffnen oder über GitHub Pages ausliefern.
+Statische Demo in Sandton (#EADED2, Wandfarbe), Tiefblau und Gold. Kein Build-Schritt: `index.html` im Browser öffnen oder über GitHub Pages ausliefern.
 
 - `index.html`: Inhalt der Seite
 - `css/site.css`: Farben (Variablen ganz oben), Kopfzeile, Preisliste, Handy-Ansicht
