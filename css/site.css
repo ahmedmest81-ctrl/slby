@@ -13,14 +13,14 @@
   /* Farben */
   --wand:#E8E0D5;        /* matter Putz, Seitenhintergrund */
   --papier:#F3EDE4;      /* hellere Fläche */
-  --nacht:#14212E;       /* Mitternachtsblau: Knöpfe und Abschluss */
+  --nacht:#56382B;       /* tiefe Bronze: Knöpfe und Abschluss (ersetzt das Blau) */
   --kaschmir:#BDB2A5;    /* Kaschmirgrau hinter der Skulptur */
   --bronze:#7A5748;      /* Kupferbronze, Kopfzeile */
   --tinte:#1E2329;       /* Text */
   --stein:#5A534B;       /* ruhiger Text */
   --messing:#745A2B;     /* nur Ziffern und Zeichen */
-  --hell:#F3EDE4; --hell-leise:#B9C0C6;
-  --linie:#C6BBAB; --linie-nacht:#35424F;
+  --hell:#F3EDE4; --hell-leise:#D9C8BC;
+  --linie:#C6BBAB; --linie-nacht:#7C5D4E;
   /* Schrift */
   --serif:"Source Serif 4",Georgia,serif;
   --sans:"Source Sans 3",Arial,sans-serif;
@@ -80,10 +80,11 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 /* 5 ---------- Kopfzeile */
 .kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;--glanz:34%;--glanzbreite:24%;background:url(../img/bronze.webp) 0 0/512px 256px repeat,radial-gradient(ellipse var(--glanzbreite) 190% at var(--glanz) -20%,rgba(255,224,200,.46),rgba(255,224,200,.20) 45%,rgba(255,224,200,0)),linear-gradient(#866354,#7A5748 45%,#623F2F),var(--bronze);background-blend-mode:soft-light,normal,normal,normal;box-shadow:inset 0 1px rgba(255,228,208,.34),inset 0 -1px rgba(45,24,15,.45);color:#FFFCF7;transition:height .4s var(--kurve)}
-/* Blau wäre auf der Bronze kaum zu sehen, deshalb ist der Knopf in der Kopfzeile hell */
+/* Dunkle Bronze wäre auf der Kopfzeile kaum zu sehen, deshalb ist der Knopf in der Kopfzeile hell */
 @media (min-width:820px){.kopf .knopf{border-color:var(--hell);background:var(--hell);color:var(--nacht)}.kopf .knopf:hover{background:transparent;color:var(--hell)}}
 .kopf.kompakt{height:var(--oben)}
 .marke{display:flex;align-items:center;gap:13px;text-decoration:none;white-space:nowrap}
+.marke .monogramm{width:51px;height:51px}
 .wortmarke{font:500 1.375rem/1 var(--serif);letter-spacing:-.01em}
 .menue,.menue nav,.menue-termin{display:flex;align-items:center}
 .menue{gap:clamp(20px,2.6vw,40px)}.menue nav{gap:clamp(16px,2.2vw,34px)}
@@ -187,7 +188,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 /* 7 ---------- Terminfenster */
 #termin{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:clamp(24px,4vw,44px);border:0;border-radius:0;background:var(--papier);color:var(--tinte)}
-#termin::backdrop{background:rgba(20,33,46,.78)}
+#termin::backdrop{background:rgba(48,30,22,.78)}
 .termin-kopf{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:22px}
 .termin-kopf h2{font-size:clamp(2rem,4vw,2.75rem)}
 #termin-zu{position:relative;flex:none;width:48px;height:48px;margin:-8px -14px 0 0;border:0;background:none}
@@ -213,7 +214,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .menue nav a{padding:clamp(9px,1.7vh,18px) 0;border-bottom:1px solid var(--linie);background:none;font:350 clamp(1.875rem,8vw,2.75rem)/1.15 var(--serif);letter-spacing:-.02em}
   .menue-termin{flex-direction:column;align-items:stretch;gap:10px}.menue .knopf{min-height:58px}
   .menue-tel{display:block;align-self:center}
-  .marke .monogramm{width:42px;height:42px}
+  .marke .monogramm{width:46px;height:46px}
   .preise-kopf{grid-column:1/-1;position:static}.preise-liste{grid-column:1/-1}
 }
 @media (max-width:819px){
@@ -251,7 +252,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:600px){
   html{font-size:85%;scroll-padding-top:56px}
   :root{--t-text:1.1765rem;--t-klein:1.07rem;--t-3:1.5rem;--luft:80px;--kopf:62px;--oben:56px}
-  .marke{gap:11px}.marke .monogramm{width:37px;height:37px}.wortmarke{font-size:1.4rem}.menue-knopf{font-size:1.1765rem}
+  .marke{gap:11px}.marke .monogramm{width:41px;height:41px}.wortmarke{font-size:1.4rem}.menue-knopf{font-size:1.1765rem}
   .menue nav a{font-size:clamp(1.875rem,6.9vw,2.4rem)}
   .knopf{min-height:48px;padding:8px 24px;font-size:1.1765rem}.menue .knopf{min-height:50px}
   :root{--vorschau:74px}.hero-unten p{margin-top:12px}.hero-oben{margin-top:8px}.hero-unten .aktionen{margin-block:16px 20px}
