@@ -76,14 +76,15 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .klappe-inhalt{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--kurve),visibility .5s}
 .klappe-inhalt > div{min-height:0;overflow:hidden}
 .js .klappe:has(> * > [aria-expanded=false]) > .klappe-inhalt{grid-template-rows:0fr;visibility:hidden}
-.monogramm{display:block;width:46px;height:46px;background:currentColor;-webkit-mask:url(../img/monogramm.png) center/contain no-repeat;mask:url(../img/monogramm.png) center/contain no-repeat}
+.monogramm{display:block;width:46px;height:46px;background:currentColor;-webkit-mask:url(../img/monogramm.svg) center/contain no-repeat;mask:url(../img/monogramm.svg) center/contain no-repeat}
 
 
 /* 5 ---------- Kopfzeile */
 .kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:url(../img/bronze.webp) 0 0/512px 256px repeat,var(--bronze);background-blend-mode:soft-light;color:#FFFCF7;transition:height .4s var(--kurve)}
 .kopf.kompakt{height:var(--oben)}
 .marke{display:flex;align-items:center;gap:13px;text-decoration:none;white-space:nowrap}
-.marke .monogramm{width:51px;height:51px}
+.marke .monogramm{width:64px;height:64px;transition:width .4s var(--kurve),height .4s var(--kurve)}
+.kompakt .marke .monogramm{width:52px;height:52px}
 /* Name und Menü in der Schrift der Überschriften: feiner Schnitt für große Grade */
 .wortmarke{font:400 1.625rem/1 var(--serif);font-variation-settings:"opsz" 48;letter-spacing:-.018em}
 .menue,.menue nav,.menue-termin{display:flex;align-items:center}
@@ -215,7 +216,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .menue nav a{padding:clamp(9px,1.7vh,18px) 0;border-bottom:1px solid var(--linie);background:none;font:350 clamp(1.875rem,8vw,2.75rem)/1.15 var(--serif);letter-spacing:-.02em}
   .menue-termin{flex-direction:column;align-items:stretch;gap:10px}.menue .knopf{min-height:58px}
   .menue-tel{display:block;align-self:center}
-  .marke .monogramm{width:46px;height:46px}
+  .marke .monogramm{width:54px;height:54px}.kompakt .marke .monogramm{width:48px;height:48px}
   .preise-kopf{grid-column:1/-1;position:static}.preise-liste{grid-column:1/-1}
 }
 @media (max-width:819px){
@@ -253,7 +254,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:600px){
   html{font-size:85%;scroll-padding-top:56px}
   :root{--t-text:1.1765rem;--t-klein:1.07rem;--t-3:1.5rem;--luft:80px;--kopf:62px;--oben:56px}
-  .kopf{gap:8px}.marke{gap:11px}.marke .monogramm{width:41px;height:41px}.wortmarke{font-size:1.65rem}.menue-knopf{font-size:1.4rem}
+  .kopf{gap:8px}.marke{gap:11px}.marke .monogramm{width:50px;height:50px}.kompakt .marke .monogramm{width:46px;height:46px}.wortmarke{font-size:1.65rem}.menue-knopf{font-size:1.4rem;padding-left:10px}
   .menue nav a{font-size:clamp(1.875rem,6.9vw,2.4rem)}
   .knopf{min-height:48px;padding:8px 24px;font-size:1.1765rem}.menue .knopf{min-height:50px}
   :root{--vorschau:74px}.hero-unten p{margin-top:12px}.hero-oben{margin-top:8px}.hero-unten .aktionen{margin-block:16px 20px}
@@ -279,5 +280,5 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   #termin[open]{animation:fenster .35s var(--kurve)}@keyframes fenster{from{opacity:0;transform:translateY(14px)}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}
-@media (max-width:359px){.marke{gap:9px}.marke .monogramm{width:37px;height:37px}.wortmarke{font-size:1.45rem}.menue-knopf{font-size:1.3rem;padding-left:10px}}
+@media (max-width:359px){.marke{gap:9px}.marke .monogramm,.kompakt .marke .monogramm{width:44px;height:44px}.wortmarke{font-size:1.45rem}.menue-knopf{font-size:1.3rem;padding-left:4px}}
 @media print{.kopf,.nacht,#termin,body::before{display:none}}
