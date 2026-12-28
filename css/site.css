@@ -29,12 +29,14 @@ a{color:#2A2A2A}a:hover{color:#7A5D22}
 .kopf-termin{min-height:48px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:24px;background:var(--blau);color:#FFFFFF;font:600 16px/1.2 var(--sans);white-space:nowrap;cursor:pointer}
 #menue-knopf{display:none;min-height:44px;padding:0 16px;border:1px solid #172738;background:none;color:var(--text);font:600 15px/1 var(--sans);cursor:pointer}
 
+/* Kleiner Strich statt Pfeil: zeigt an, dass etwas anklickbar ist */
+.strich{flex:0 0 auto;align-self:center;width:18px;height:2px;background:#B8964A;transform-origin:100% 50%;transition:transform .25s ease}
+a:hover > .strich,button:hover > .strich{transform:scaleX(1.6)}
+
 /* Preisliste */
 .pt{border-collapse:separate;border-spacing:0}
 .preis-bar{background:var(--taupe);color:var(--text)}
-.preis-bar .preis-ab{color:#4A4640}
 .preis-bar[aria-expanded=true]{background:var(--blau);color:#FFFFFF}
-.preis-bar[aria-expanded=true] .preis-ab{color:#B4C7D9}
 .preis-bar[aria-expanded=true] .plus{opacity:0}
 .preis-bar:focus-visible{outline-offset:-3px}
 .preis-inhalt[hidden]{display:none}
@@ -72,4 +74,4 @@ a{color:#2A2A2A}a:hover{color:#7A5D22}
   .hero-blend{background-image:linear-gradient(180deg,#FFFFFF 0%,#FBFAF9 30%,#F3F2EF 55%,#ECEAE7 75%,#ECEAE7 100%) !important}
   .hero-img{--maske:radial-gradient(ellipse 72% 80% at 58% 46%,#000 36%,rgba(0,0,0,.55) 62%,transparent 92%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.4) 14%,#000 40%),linear-gradient(0deg,transparent 0%,#000 30%);-webkit-mask-image:var(--maske) !important;mask-image:var(--maske) !important}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gold-line,.steel{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gold-line,.steel{animation:none}.strich{transition:none}}
