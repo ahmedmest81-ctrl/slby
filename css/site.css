@@ -1,0 +1,75 @@
+/* Dr. Ahmad Sleiby – Design "Helles Steingrau" */
+@font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-opsz-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+:root{
+  color-scheme:light;
+  --serif:"Source Serif 4",Georgia,serif;
+  --sans:"Source Sans 3",Arial,Helvetica,sans-serif;
+  --text:#2A2A2A; --text-weich:#5E5A54;
+  --blau:linear-gradient(160deg,#101C29 0%,#172738 38%,#22394F 50%,#18293A 62%,#0F1A26 100%) #172738;
+  --taupe:linear-gradient(160deg,#E6E3E0 0%,#ECEAE7 38%,#F8F7F5 50%,#EBE8E5 62%,#E3E0DD 100%) #ECEAE7;
+  --gold:linear-gradient(100deg,#8A6A2B 0%,#C9A55A 28%,#F0DDA0 48%,#C29A4B 68%,#8A6A2B 100%);
+  --gold-senkrecht:linear-gradient(180deg,#8A6A2B 0%,#C9A55A 28%,#F0DDA0 48%,#C29A4B 68%,#8A6A2B 100%);
+  --gold-linie:linear-gradient(90deg,#8A6A2B 0%,#C29A4B 22%,#F0DDA0 50%,#C29A4B 78%,#8A6A2B 100%);
+  --stahl:linear-gradient(100deg,#16283A 0%,#2C4760 26%,#5F7F9B 42%,#DCE7F0 50%,#5F7F9B 58%,#2C4760 74%,#16283A 100%);
+}
+html{scroll-behavior:smooth;scroll-padding-top:125px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFFFFF;color:var(--text);font-family:var(--sans)}
+a{color:#2A2A2A}a:hover{color:#7A5D22}
+:focus-visible{outline:3px solid #5F7F9B;outline-offset:2px}
+.seite{container-type:inline-size;background:#FFFFFF;color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.8}
+
+/* Kopfzeile */
+.site-header{position:sticky;top:0;z-index:20;background:var(--taupe);border-bottom:2px solid #B8964A;border-image:var(--gold-linie) 1}
+.kopf{min-height:105px;box-sizing:border-box;padding:16px 5.5%;display:flex;gap:14px 36px;align-items:center;justify-content:space-between}
+#hauptmenue{flex:1 1 auto;display:flex;gap:6px;white-space:nowrap;font-size:16px}
+#hauptmenue a{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;color:var(--text);text-decoration:none}
+#hauptmenue a:hover{color:#7A5D22}
+.kopf-termin{min-height:48px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:24px;background:var(--blau);color:#FFFFFF;font:600 16px/1.2 var(--sans);white-space:nowrap;cursor:pointer}
+#menue-knopf{display:none;min-height:44px;padding:0 16px;border:1px solid #172738;background:none;color:var(--text);font:600 15px/1 var(--sans);cursor:pointer}
+
+/* Preisliste */
+.pt{border-collapse:separate;border-spacing:0}
+.preis-bar{background:var(--taupe);color:var(--text)}
+.preis-bar .preis-ab{color:#4A4640}
+.preis-bar[aria-expanded=true]{background:var(--blau);color:#FFFFFF}
+.preis-bar[aria-expanded=true] .preis-ab{color:#B4C7D9}
+.preis-bar[aria-expanded=true] .plus{opacity:0}
+.preis-bar:focus-visible{outline-offset:-3px}
+.preis-inhalt[hidden]{display:none}
+
+/* Terminfenster */
+#termin{width:calc(100% - 40px);max-width:570px;box-sizing:border-box;padding:clamp(28px,3vw,40px);background:#FFFFFF;color:var(--text);border:1px solid #D9D8D3;font-size:15px;line-height:1.8}
+#termin::backdrop{background:rgba(16,28,41,.85)}
+.termin-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-size:12px;letter-spacing:1.45px;text-transform:uppercase;color:#7A5D22}
+#termin-zu{width:44px;height:44px;margin:-10px -10px 0 0;border:0;background:none;font-size:26px;line-height:1;color:var(--text);cursor:pointer}
+#termin h2{margin:10px 0 22px;font:400 32px/1.18 var(--serif)}
+#termin p{margin:0 0 20px;color:var(--text-weich)}
+#termin a{display:block;padding:17px 0;border-top:1px solid #D9D8D3;text-decoration:none}
+
+/* Linien, die beim Scrollen aus der Mitte wachsen */
+.gold-line{transform-origin:50% 50%}
+@keyframes linie-wachsen{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports (animation-timeline:view()){.gold-line{animation:linie-wachsen linear both;animation-timeline:view();animation-range:entry 0% cover 50%}}
+.steel{background-size:240% 100% !important;animation:stahlglanz 5s ease-in-out infinite}
+@keyframes stahlglanz{0%,100%{background-position:100% 0}50%{background-position:0% 0}}
+
+@media (max-width:1080px){
+  html{scroll-padding-top:100px}
+  .preis-lead{position:static !important}
+  .kopf{min-height:0;padding-block:12px;flex-wrap:wrap}
+  #menue-knopf{display:block}
+  #hauptmenue,.kopf-termin{display:none}
+  .menue-offen #hauptmenue{display:flex;flex:1 0 100%;flex-direction:column;gap:0}
+  .menue-offen #hauptmenue a{min-height:48px;padding:0;border-top:1px solid #D9D5D2;font-size:17px}
+  .menue-offen .kopf-termin{display:inline-flex;flex:1 0 100%}
+}
+@media (max-width:760px){
+  .kopf{gap:12px}
+  .kopf > a{flex:1 1 0;min-width:0;gap:12px !important}
+  .kopf > a > span > span:last-child{font-size:12.5px !important;letter-spacing:.02em !important;line-height:1.35 !important}
+  .hero-blend{background-image:linear-gradient(180deg,#FFFFFF 0%,#FBFAF9 30%,#F3F2EF 55%,#ECEAE7 75%,#ECEAE7 100%) !important}
+  .hero-img{--maske:radial-gradient(ellipse 72% 80% at 58% 46%,#000 36%,rgba(0,0,0,.55) 62%,transparent 92%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.4) 14%,#000 40%),linear-gradient(0deg,transparent 0%,#000 30%);-webkit-mask-image:var(--maske) !important;mask-image:var(--maske) !important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gold-line,.steel{animation:none}}

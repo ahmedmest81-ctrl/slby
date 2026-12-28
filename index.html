@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Dr. Ahmad Sleiby</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Dr. Ahmad Sleiby, Wien: Ästhetische Medizin, Dermatologie und Allgemeinmedizin. Designentwurf.">
+<link rel="icon" href="img/monogramm.png">
+<link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="seite">
+
+<div style="background: var(--blau); color: #FFFFFF; font-size: 14px">
+<div style="padding: 8px 5.5%; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between">
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; line-height: 1.5">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: #FFFFFF"></span>
+<span style="color: #B4C7D9">Nächster Ordinationstag:</span>
+<span id="naechster-tag" style="font-weight: 600">Montag, Dienstag und Samstag in Wien</span>
+</p>
+<div style="display: flex; gap: 4px; align-items: center">
+<a href="#top" aria-current="true" style="min-height: 44px; padding: 0 8px; display: inline-flex; align-items: center; color: #FFFFFF; text-decoration: underline">DE</a>
+<span lang="en" title="folgt" style="min-height: 44px; padding: 0 8px; display: inline-flex; align-items: center; color: #FFFFFF; text-decoration: none">EN</span>
+<span lang="ar" title="folgt" style="min-height: 44px; padding: 0 8px; display: inline-flex; align-items: center; color: #FFFFFF; text-decoration: none">عربي</span>
+</div>
+</div>
+</div>
+
+<header class="site-header">
+<div class="kopf">
+<a href="#top" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: #2A2A2A">
+<img src="img/monogramm.png" alt="AS – Monogramm von Dr. Ahmad Sleiby im feinen Kreis" style="width: clamp(52px, 5cqw, 68px); height: auto; aspect-ratio: 1; object-fit: contain; flex-shrink: 0">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2cqw, 27px); line-height: 1.1; letter-spacing: -0.005em">Dr. Ahmad Sleiby</span>
+<span style="font-size: 13px; letter-spacing: 0.08em; line-height: 1.5; color: #5E5A54">Ästhetik · Dermatologie · Allgemeinmedizin</span>
+</span>
+</a>
+<button type="button" id="menue-knopf" aria-expanded="false" aria-controls="hauptmenue">Menü</button>
+<nav aria-label="Hauptnavigation" id="hauptmenue">
+<a href="#leistungen">Leistungen</a>
+<a href="#preise">Preise</a>
+<a href="#standorte">Standorte und Zeiten</a>
+<a href="#persoenlich">Über mich</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+<button type="button" data-termin class="kopf-termin">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>
+Termin vereinbaren</button>
+</div>
+</header>
+
+<section id="top" class="hero-blend" style="display: flex; flex-wrap: wrap; background: #ECEAE7; background-image: linear-gradient(90deg, #FFFFFF 0%, #FBFAF9 22%, #F3F2EF 44%, #ECEAE7 64%, #ECEAE7 100%); color: #2A2A2A">
+<div style="flex: 1.1 1 420px; min-width: 0; box-sizing: border-box; padding: clamp(48px, 5.6cqw, 77px) 8% clamp(40px, 5.4cqw, 75px); display: flex; flex-direction: column; justify-content: center">
+<span style="display: flex; align-items: center; gap: 15px; font-size: 11px; letter-spacing: 1.45px; text-transform: uppercase; color: #7A5D22"><span aria-hidden="true" style="width: 34px; height: 1px; background: var(--gold)"></span>Ästhetische Medizin in Wien</span>
+<h1 style="margin: 30px 0 24px; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 3.8cqw, 54px); line-height: 1.16; letter-spacing: -1.15px">Medizin trifft Ästhetik.</h1>
+<p style="margin: 0; max-width: 390px; font-size: 15px; line-height: 1.95; color: #5E5A54">Hautqualität verbessern, die Haut verjüngen und natürliche Konturen unterstreichen – mit individuell abgestimmten ästhetischen Behandlungen und ärztlicher Beratung.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 18px 23px; align-items: center; margin-top: 31px">
+<a href="#schwerpunkte" style="min-height: 50px; padding: 0 23px; display: inline-flex; align-items: center; gap: 29px; border: 1px solid #172738; background: var(--blau); color: #FFFFFF; text-decoration: none; font-size: 13px; letter-spacing: 0.3px">Ästhetik entdecken <span aria-hidden="true" style="font-size: 17px">↗</span></a>
+<a href="#dermatologie" style="min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid #B8964A; border-image: var(--gold) 1; color: #2A2A2A; text-decoration: none; font-size: 13px">Dermatologie</a>
+<a href="#allgemeinmedizin" style="min-height: 44px; display: inline-flex; align-items: center; gap: 12px; border-bottom: 1px solid #B8964A; border-image: var(--gold) 1; color: #2A2A2A; text-decoration: none; font-size: 13px">Allgemeinmedizin <span aria-hidden="true" style="font-size: 17px">↗</span></a>
+</div>
+<p style="margin: 48px 0 0; max-width: 420px; font-size: 12px; line-height: 1.7; letter-spacing: 0.7px; color: #5E5A54">ARZT FÜR ALLGEMEINMEDIZIN · IN FACHARZTAUSBILDUNG FÜR DERMATOLOGIE</p>
+</div>
+<div role="img" aria-label="Skulpturale Gesichtskontur als künstlerisches Motiv" style="flex: 1 1 380px; min-width: 0; position: relative; overflow: hidden; min-height: clamp(330px, 50cqw, 680px); background: transparent">
+<img class="hero-img" src="img/hero-skulptur.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; filter: grayscale(1) contrast(0.78) brightness(1.5); opacity: 0.9; -webkit-mask-image: radial-gradient(ellipse 72% 80% at 58% 46%, #000 36%, rgba(0,0,0,0.55) 62%, transparent 92%), linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.4) 14%, #000 40%), linear-gradient(0deg, transparent 0%, #000 30%); -webkit-mask-composite: source-in; mask-image: radial-gradient(ellipse 72% 80% at 58% 46%, #000 36%, rgba(0,0,0,0.55) 62%, transparent 92%), linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.4) 14%, #000 40%), linear-gradient(0deg, transparent 0%, #000 30%); mask-composite: intersect">
+<div style="position: absolute; left: 35px; right: 35px; bottom: 35px; display: flex; justify-content: space-between; gap: 20px; font-size: 11px; letter-spacing: 0.8px; line-height: 1.6; color: #2A2A2A">
+<span>FORM. BALANCE. NATÜRLICHKEIT.</span><span>WIEN</span>
+</div>
+</div>
+</section>
+
+<section id="schwerpunkte" style="padding: clamp(64px, 7.4cqw, 100px) 5.5%; position: relative">
+<div class="gold-line" aria-hidden="true" style="width: min(640px, 70%); height: 2px; margin: 0 auto clamp(48px, 5cqw, 72px); background: var(--gold-linie)"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 45px; margin-bottom: 44px">
+<div style="flex: 1 1 380px; max-width: 640px">
+<span style="display: flex; align-items: center; gap: 13px; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #7A5D22"><span aria-hidden="true" style="width: 30px; height: 2px; background: var(--gold)"></span>Schwerpunkte</span>
+<h2 style="margin: 17px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 3.5cqw, 50px); line-height: 1.18; letter-spacing: -1.2px">Drei Schwerpunkte, ein Arzt.</h2>
+</div>
+<p style="margin: 0; flex: 0 1 340px; padding-left: 22px; border-left: 2px solid #B8964A; border-image: var(--gold-senkrecht) 1; font-size: 15px; font-weight: 500; line-height: 1.8; color: #5E5A54">Ästhetische Medizin, Dermatologie und Allgemeinmedizin, jeweils an einem eigenen Standort in Wien.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; border-left: 1px solid #D9D8D3">
+
+<article style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; background: var(--taupe); border-right: 1px solid #D9D8D3; border-bottom: 1px solid #D9D8D3; display: flex; flex-direction: column">
+<div aria-hidden="true" style="height: 2px; background: var(--gold)"></div>
+<div style="flex: 1 1 auto; padding: 32px 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #7A5D22">01 / Ästhetik</span>
+<h3 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: 29px; line-height: 1.17; letter-spacing: -0.8px; color: #2A2A2A">Ästhetische Medizin</h3>
+<p style="margin: 0; font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.5; color: #5E5A54">Hautqualität · Verjüngung · Kontur</p>
+<img loading="lazy" src="img/karlskirche.webp" alt="Karlskirche nahe der Ordination in der Schwindgasse" style="display: block; width: 100%; height: 210px; margin: 8px 0 6px; object-fit: cover; background: #FFFFFF">
+<p style="margin: 0; font-size: 16px; line-height: 1.75; color: #4A4640">Hautqualität, Hautverjüngung und harmonische Konturen – mit individuell abgestimmten Behandlungen und ärztlicher Beratung.</p>
+<div style="margin-top: 4px; display: flex; gap: 10px; align-items: flex-start">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8843A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 3px"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+<p style="margin: 0; display: flex; flex-direction: column; line-height: 1.5"><span style="font-size: 15px; font-weight: 600">Schwindgasse 6 · 1040 Wien</span><span style="font-family: var(--serif); font-style: italic; font-size: 14px; color: #5E5A54">Schwindgasse · nahe der Karlskirche</span></p>
+</div>
+<ul style="margin: 0; padding: 12px 0 0 18px; border-top: 1px solid #D9D5D2; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6">
+<li>Botox und Hyaluron-Filler</li>
+<li>Biostimulation, Skinbooster und PRP</li>
+<li>CO₂-Laser und Ultherapy®</li>
+</ul>
+<a href="#leistungen-aesthetik" style="margin-top: auto; min-height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; gap: 12px; border-radius: 0; background: var(--blau); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">Leistungen Ästhetik <span aria-hidden="true">↓</span></a>
+</div>
+</article>
+
+<article id="dermatologie" style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; background: var(--taupe); border-right: 1px solid #D9D8D3; border-bottom: 1px solid #D9D8D3; display: flex; flex-direction: column">
+<div aria-hidden="true" style="height: 2px; background: var(--gold)"></div>
+<div style="flex: 1 1 auto; padding: 32px 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #7A5D22">02 / Dermatologie</span>
+<h3 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: 29px; line-height: 1.17; letter-spacing: -0.8px; color: #2A2A2A">Dermatologie</h3>
+<p style="margin: 0; font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.5; color: #5E5A54">Facharztausbildung · Wien 19</p>
+<img loading="lazy" src="img/kompetenzzentrum.webp" alt="MED Kompetenzzentrum im 19. Wiener Bezirk" style="display: block; width: 100%; height: 210px; margin: 8px 0 6px; object-fit: cover; object-position: 50% 30%; background: #FFFFFF">
+<p style="margin: 0; font-size: 16px; line-height: 1.75; color: #4A4640">Im Rahmen meiner Facharztausbildung für Dermatologie bin ich im Kompetenzzentrum im 19. Bezirk tätig.</p>
+<div style="margin-top: 4px; display: flex; gap: 10px; align-items: flex-start">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8843A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 3px"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+<p style="margin: 0; display: flex; flex-direction: column; line-height: 1.5"><span style="font-size: 15px; font-weight: 600">Kompetenzzentrum · 1190 Wien</span><span style="font-family: var(--serif); font-style: italic; font-size: 14px; color: #5E5A54">Kompetenzzentrum · Wien 19</span></p>
+</div>
+<ul style="margin: 0; padding: 12px 0 0 18px; border-top: 1px solid #D9D5D2; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6">
+<li>In Facharztausbildung für Dermatologie</li>
+<li>Termine über das Kompetenzzentrum</li>
+</ul>
+<a href="#leistungen-dermatologie" style="margin-top: auto; min-height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; gap: 12px; border-radius: 0; background: var(--blau); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">Mehr zur Dermatologie <span aria-hidden="true">↓</span></a>
+</div>
+</article>
+
+<article id="allgemeinmedizin" style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; background: var(--taupe); border-right: 1px solid #D9D8D3; border-bottom: 1px solid #D9D8D3; display: flex; flex-direction: column">
+<div aria-hidden="true" style="height: 2px; background: var(--gold)"></div>
+<div style="flex: 1 1 auto; padding: 32px 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #7A5D22">03 / Allgemeinmedizin</span>
+<h3 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: 29px; line-height: 1.17; letter-spacing: -0.8px; color: #2A2A2A">Allgemeinmedizin</h3>
+<p style="margin: 0; font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.5; color: #5E5A54">Beratung · Vorsorge · Begleitung</p>
+<img loading="lazy" src="img/oberlaa.webp" alt="Therme Wien in Oberlaa als Umgebungsmotiv des Standorts Allgemeinmedizin" style="display: block; width: 100%; height: 210px; margin: 8px 0 6px; object-fit: cover; background: #FFFFFF">
+<p style="margin: 0; font-size: 16px; line-height: 1.75; color: #4A4640">Ob Beschwerden, Vorsorge oder Fragen zu Ihrer Gesundheit: Ich nehme mir Zeit und begleite Sie bei medizinischen Entscheidungen.</p>
+<div style="margin-top: 4px; display: flex; gap: 10px; align-items: flex-start">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8843A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 3px"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+<p style="margin: 0; display: flex; flex-direction: column; line-height: 1.5"><span style="font-size: 15px; font-weight: 600">Privatambulatorium · 1100 Wien</span><span style="font-family: var(--serif); font-style: italic; font-size: 14px; color: #5E5A54">Oberlaa · Umgebung Therme Wien</span></p>
+</div>
+<ul style="margin: 0; padding: 12px 0 0 18px; border-top: 1px solid #D9D5D2; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6">
+<li>Medizinische Beratung</li>
+<li>Vorsorge</li>
+<li>Ärztliche Begleitung</li>
+</ul>
+<a href="#leistungen-allgemeinmedizin" style="margin-top: auto; min-height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; gap: 12px; border-radius: 0; background: var(--blau); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">Leistungen Allgemeinmedizin <span aria-hidden="true">↓</span></a>
+</div>
+</article>
+
+</div>
+<div class="gold-line" aria-hidden="true" style="width: min(640px, 70%); height: 2px; margin: clamp(48px, 5cqw, 72px) auto 0; background: var(--gold-linie)"></div>
+</section>
+
+<section id="leistungen" style="padding: 20px 5.5% clamp(64px, 7.4cqw, 100px); position: relative">
+<div style="margin-bottom: 50px; max-width: 700px">
+<span style="display: flex; align-items: center; gap: 13px; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #1F3548"><span class="steel" aria-hidden="true" style="width: 30px; height: 2px; background: var(--stahl)"></span>Meine Leistungen</span>
+
+</div>
+
+<div style="border: 1px solid #CDD6DE; border-top: 0; background: #FFFFFF">
+
+<div id="leistungen-aesthetik" style="display: flex; flex-direction: column">
+<div style="align-self: stretch; padding: 26px clamp(20px, 2.6cqw, 36px) 22px; border-top: 1px solid #0F1A26; background: var(--blau); color: #FFFFFF">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1.2px; color: #B4C7D9">01 / Ästhetik</span>
+<h3 style="margin: 8px 0 0; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.3">Ästhetische Medizin</h3>
+</div>
+<div style="display: flex; flex-direction: column">
+
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Faltenbehandlung</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #5E5A54">Botulinumtoxin (Botox) bei mimischen Falten, Hyaluron-Filler für Volumen und Kontur.</p>
+</div>
+
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Lippenbehandlung</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #5E5A54">Hyaluron-Filler zur Betonung der Lippenkontur und zum dezenten Volumenaufbau.</p>
+</div>
+
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Hautqualität &amp; Hautverjüngung</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #5E5A54">Skinbooster, Biostimulatoren oder Eigenplasma (PRP).</p>
+</div>
+
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Gesichtslifting und Gesichtskonturen</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #5E5A54">Minimalinvasive Behandlung mit Biostimulatoren und Fillern.</p>
+</div>
+
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Haarausfall</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #5E5A54">Behandlung therapierbarer Mangelzustände, Eigenplasma (PRP), Microneedling.</p>
+</div>
+
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Laser- &amp; Narbenbehandlung</h4>
+<ul style="margin: 0; padding: 0 0 0 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 40px; font-size: 15px; line-height: 1.7; color: #5E5A54">
+<li><strong style="font-weight: 600; color: #2A2A2A">Fraktionierter CO₂-Laser</strong> – Zur Verbesserung von Hautstruktur, feinen Falten und ausgewählten Narben.</li>
+<li><strong style="font-weight: 600; color: #2A2A2A">Aknenarbenbehandlung</strong> – Individuell abgestimmte Behandlung zur Verbesserung des Hautreliefs.</li>
+<li><strong style="font-weight: 600; color: #2A2A2A">Behandlung weiterer Narben</strong> – Abhängig von Narbentyp, Hautbeschaffenheit und Behandlungsziel.</li>
+</ul>
+</div>
+
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Hautstraffung mit Ultraschall</h4>
+<ul style="margin: 0; padding: 0 0 0 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 40px; font-size: 15px; line-height: 1.7; color: #5E5A54">
+<li><strong style="font-weight: 600; color: #2A2A2A">Ultherapy®</strong> – Mikrofokussierter Ultraschall zur nichtoperativen Hautstraffung geeigneter Gesichts- und Halsbereiche.</li>
+</ul>
+</div>
+
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Medizinische Botulinumtoxin-Behandlungen</h4>
+<ul style="margin: 0; padding: 0 0 0 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 40px; font-size: 15px; line-height: 1.7; color: #5E5A54">
+<li><strong style="font-weight: 600; color: #2A2A2A">Chronische Migräne</strong> – Behandlung nach entsprechender Diagnostik und individueller Indikationsstellung.</li>
+<li><strong style="font-weight: 600; color: #2A2A2A">Hyperhidrose</strong> – Behandlung übermäßigen Schwitzens.</li>
+</ul>
+</div>
+
+</div>
+<p style="margin: 0; padding: 18px clamp(20px, 2.6cqw, 36px) 22px; border-top: 1px solid #CDD6DE; font-size: 15px; line-height: 1.75; color: #5E5A54">Welche Behandlung zu Ihnen passt, klären wir in einem persönlichen ärztlichen Beratungsgespräch.</p>
+</div>
+
+<article id="leistungen-dermatologie" style="display: flex; flex-direction: column; align-items: flex-start">
+<div style="align-self: stretch; padding: 26px clamp(20px, 2.6cqw, 36px) 22px; border-top: 1px solid #0F1A26; background: var(--blau); color: #FFFFFF">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1.2px; color: #B4C7D9">02 / Dermatologie</span>
+<h3 style="margin: 8px 0 0; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.3">Dermatologie</h3>
+</div>
+<div style="align-self: stretch; padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4">In Facharztausbildung für Dermatologie</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #5E5A54">Meine dermatologische Tätigkeit erfolgt im Rahmen meiner Facharztausbildung im Kompetenzzentrum im 19. Wiener Bezirk.</p>
+</div>
+<div style="align-self: stretch; padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4">Ihr Anliegen rund um die Haut</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #5E5A54">Für dermatologische Anliegen und Informationen zur Terminvereinbarung wenden Sie sich bitte an das Kompetenzzentrum.</p>
+</div>
+<div style="align-self: stretch; padding: 18px clamp(20px, 2.6cqw, 36px) 22px; border-top: 1px solid #CDD6DE">
+<a href="#standort-dermatologie" style="display: inline-flex; gap: 35px; padding-bottom: 9px; border-bottom: 1px solid #2C4760; border-image: var(--stahl) 1; color: #2A2A2A; text-decoration: none; font-size: 13px; font-weight: 600">Zum Standort Dermatologie</a>
+</div>
+</article>
+
+<article id="leistungen-allgemeinmedizin" style="display: flex; flex-direction: column">
+<div style="align-self: stretch; padding: 26px clamp(20px, 2.6cqw, 36px) 22px; border-top: 1px solid #0F1A26; background: var(--blau); color: #FFFFFF">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1.2px; color: #B4C7D9">03 / Allgemeinmedizin</span>
+<h3 style="margin: 8px 0 0; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.3">Allgemeinmedizin</h3>
+</div>
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4">Medizinische Beratung</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #5E5A54">Zeit für Ihre Beschwerden, gesundheitlichen Fragen und die nächsten sinnvollen Schritte.</p>
+</div>
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4">Vorsorge</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #5E5A54">Ihre Gesundheit im Blick – mit Beratung zur persönlichen Vorsorge.</p>
+</div>
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid #CDD6DE">
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4">Ärztliche Begleitung</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #5E5A54">Verständliche Erklärungen und gemeinsame Entscheidungen für Ihre weitere Betreuung.</p>
+</div>
+</article>
+
+</div>
+<div class="gold-line" aria-hidden="true" style="width: min(640px, 70%); height: 3px; margin: clamp(48px, 5cqw, 72px) auto 0"><div class="steel" style="height: 100%; background: var(--stahl)"></div></div>
+</section>
+
+<section id="preise" style="padding: clamp(56px, 7.4cqw, 100px) 5.5%">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 44px 64px">
+
+<div class="preis-lead" style="flex: 1 1 320px; min-width: 0; position: sticky; top: 135px; display: flex; flex-direction: column">
+<span style="display: flex; align-items: center; gap: 13px; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #7A5D22"><span aria-hidden="true" style="width: 30px; height: 2px; background: var(--gold)"></span>Ästhetische Medizin</span>
+<h2 style="margin: 17px 0 16px; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 3.5cqw, 50px); line-height: 1.18; letter-spacing: -1.2px">Preisliste</h2>
+<p style="margin: 0; max-width: 460px; font-size: 16px; line-height: 1.75; color: #5E5A54">Alle Preise sind Endpreise in Euro. Sie erfahren den genauen Preis immer vor der Behandlung.</p>
+
+<div style="margin-top: 32px; background: var(--taupe); border: 1px solid #D9D8D3; border-top: 2px solid #B8964A; border-image: var(--gold-linie) 1">
+<div style="padding: 26px 28px 28px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px">
+<h3 style="margin: 0; flex: 1 1 auto; min-width: 0; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.35">Ärztliches Beratungsgespräch mit Behandlungsplan</h3>
+<p style="margin: 0; flex: 0 0 auto; font-size: 26px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap">80 €</p>
+</div>
+<p style="margin: 14px 0 22px; font-size: 15px; line-height: 1.7; color: #4A4640">Bei einer Behandlung innerhalb von 3 Monaten wird das Beratungshonorar angerechnet.</p>
+<button type="button" class="preis-link" data-termin style="border: 0; font-family: inherit; cursor: pointer; text-align: left; min-height: 50px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--blau); color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Termin vereinbaren <span aria-hidden="true">↗</span></button>
+<a class="preis-link" href="tel:+4319418549" style="margin-top: 8px; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start; color: #2A2A2A; font-size: 15px; text-underline-offset: 4px">+43 1 941 85 49</a>
+</div>
+</div>
+</div>
+
+<div style="flex: 2.1 1 520px; min-width: 0">
+<div style="display: flex; justify-content: flex-end; margin-bottom: 10px">
+<button type="button" class="preis-link" id="preise-alle" style="min-height: 44px; padding: 0; border: 0; background: none; color: #2A2A2A; font-family: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: #B8964A; text-underline-offset: 6px; cursor: pointer">Alle Preise öffnen</button>
+</div>
+<div style="border: 1px solid #CDD6DE; border-bottom: 0">
+<div style="border-bottom: 1px solid #CDD6DE">
+<h3 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2cqw, 26px); line-height: 1.3">
+<button type="button" class="preis-bar" aria-expanded="true" aria-controls="preis-gruppe-1" style="width: 100%; min-height: 78px; box-sizing: border-box; padding: 18px clamp(20px, 2.6cqw, 36px); display: flex; align-items: center; gap: 16px; border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer">
+<span style="flex: 1 1 auto; min-width: 0">Mimikfalten (Muskelrelaxans)</span>
+<span class="preis-ab" style="flex: 0 0 auto; font-family: var(--sans); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; ">ab 160 €</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="flex: 0 0 auto"><path d="M5 12h14"></path><path d="M12 5v14" class="plus"></path></svg>
+</button>
+</h3>
+<div id="preis-gruppe-1" class="preis-inhalt" style="padding: 0 clamp(20px, 2.6cqw, 36px); background: #FFFFFF">
+<table class="pt" aria-label="Preise Mimikfalten" style="width: 100%; table-layout: fixed">
+<tbody>
+<tr>
+<th scope="row" style="width: 66%; padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">1 Zone</span></th>
+<td style="width: 34%; padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">190 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">2 Zonen</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">300 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">3 Zonen</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">390 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Feine Zone einzeln</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">Lip Flip, Nasenfältchen, Mundwinkel, Kinn, Zahnfleischlächeln</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">160 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Feine Zone als Ergänzung zu 1–3 Zonen</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">100 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Kaumuskel (Masseter), beide Seiten</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">390 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Hals und Kieferlinie</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">390 €</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 0; padding: 16px 0 22px; border-top: 1px solid #CDD6DE; font-size: 15px; line-height: 1.7; color: #5E5A54">Zonen sind Zornesfalte, Stirn und Krähenfüße. Die Kontrolle nach 14 Tagen und eine nötige Feinkorrektur der behandelten Zonen sind inbegriffen.</p>
+</div>
+</div>
+<div style="border-bottom: 1px solid #CDD6DE">
+<h3 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2cqw, 26px); line-height: 1.3">
+<button type="button" class="preis-bar" aria-expanded="false" aria-controls="preis-gruppe-2" style="width: 100%; min-height: 78px; box-sizing: border-box; padding: 18px clamp(20px, 2.6cqw, 36px); display: flex; align-items: center; gap: 16px; border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer">
+<span style="flex: 1 1 auto; min-width: 0">Hyaluron-Filler</span>
+<span class="preis-ab" style="flex: 0 0 auto; font-family: var(--sans); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; ">ab 350 €</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="flex: 0 0 auto"><path d="M5 12h14"></path><path d="M12 5v14" class="plus"></path></svg>
+</button>
+</h3>
+<div id="preis-gruppe-2" class="preis-inhalt" style="padding: 0 clamp(20px, 2.6cqw, 36px); background: #FFFFFF">
+<table class="pt" aria-label="Preise Hyaluron-Filler" style="width: 100%; table-layout: fixed">
+<tbody>
+<tr>
+<th scope="row" style="width: 66%; padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Lippen</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">1 Spritze</span></th>
+<td style="width: 34%; padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">350 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Kinn, Wangen, Nasolabial- oder Marionettenfalten</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">1 ml</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">390 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Tränenrinne</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">1 ml</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">420 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">2 ml in einer Sitzung</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">740 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">3 ml in einer Sitzung</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">1.050 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Jeder weitere ml</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">330 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Hyaluron auflösen</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">pro Sitzung</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">190 €</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 0; padding: 16px 0 22px; border-top: 1px solid #CDD6DE; font-size: 15px; line-height: 1.7; color: #5E5A54">Die Kieferlinie (Jawline) braucht meist mindestens 2 ml. Die 2- und 3-ml-Preise gelten auch, wenn mehrere Regionen behandelt werden.</p>
+</div>
+</div>
+<div style="border-bottom: 1px solid #CDD6DE">
+<h3 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2cqw, 26px); line-height: 1.3">
+<button type="button" class="preis-bar" aria-expanded="false" aria-controls="preis-gruppe-3" style="width: 100%; min-height: 78px; box-sizing: border-box; padding: 18px clamp(20px, 2.6cqw, 36px); display: flex; align-items: center; gap: 16px; border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer">
+<span style="flex: 1 1 auto; min-width: 0">Hautqualität und Kollagenaufbau</span>
+<span class="preis-ab" style="flex: 0 0 auto; font-family: var(--sans); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; ">ab 350 €</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="flex: 0 0 auto"><path d="M5 12h14"></path><path d="M12 5v14" class="plus"></path></svg>
+</button>
+</h3>
+<div id="preis-gruppe-3" class="preis-inhalt" style="padding: 0 clamp(20px, 2.6cqw, 36px); background: #FFFFFF">
+<table class="pt" aria-label="Preise Hautqualität und Kollagenaufbau" style="width: 100%; table-layout: fixed">
+<thead>
+<tr>
+<th scope="col" style="width: 52%; padding: 20px 12px 12px 0; text-align: left; vertical-align: bottom"><span style="font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.35; color: #2A2A2A">Behandlung</span></th>
+<th scope="col" style="width: 22%; padding: 20px 0 12px; text-align: right; vertical-align: bottom; font-size: 13px; font-weight: 600; line-height: 1.5; color: #1F3548">1 Sitzung</th>
+<th scope="col" style="width: 26%; padding: 20px 0 12px; text-align: right; vertical-align: bottom; font-size: 13px; font-weight: 600; line-height: 1.5; color: #1F3548">3 Sitzungen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Skinbooster</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">eine Region</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">350 €</td>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">960 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Polynukleotide</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">eine Region</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">370 €</td>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">1.020 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Kollagen-Biostimulation</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">Calciumhydroxylapatit, verdünnt, 1,5 ml</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">490 €</td>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">–</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 0; padding: 16px 0 22px; border-top: 1px solid #CDD6DE; font-size: 15px; line-height: 1.7; color: #5E5A54">Regionen sind Gesicht, Hals oder Dekolleté.</p>
+</div>
+</div>
+<div style="border-bottom: 1px solid #CDD6DE">
+<h3 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2cqw, 26px); line-height: 1.3">
+<button type="button" class="preis-bar" aria-expanded="false" aria-controls="preis-gruppe-4" style="width: 100%; min-height: 78px; box-sizing: border-box; padding: 18px clamp(20px, 2.6cqw, 36px); display: flex; align-items: center; gap: 16px; border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer">
+<span style="flex: 1 1 auto; min-width: 0">Microneedling und Eigenplasma (PRP)</span>
+<span class="preis-ab" style="flex: 0 0 auto; font-family: var(--sans); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; ">ab 250 €</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="flex: 0 0 auto"><path d="M5 12h14"></path><path d="M12 5v14" class="plus"></path></svg>
+</button>
+</h3>
+<div id="preis-gruppe-4" class="preis-inhalt" style="padding: 0 clamp(20px, 2.6cqw, 36px); background: #FFFFFF">
+<table class="pt" aria-label="Preise Medizinisches Microneedling" style="width: 100%; table-layout: fixed">
+<thead>
+<tr>
+<th scope="col" style="width: 52%; padding: 20px 12px 12px 0; text-align: left; vertical-align: bottom"><span style="font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.35; color: #2A2A2A">Medizinisches Microneedling</span></th>
+<th scope="col" style="width: 22%; padding: 20px 0 12px; text-align: right; vertical-align: bottom; font-size: 13px; font-weight: 600; line-height: 1.5; color: #1F3548">1 Sitzung</th>
+<th scope="col" style="width: 26%; padding: 20px 0 12px; text-align: right; vertical-align: bottom; font-size: 13px; font-weight: 600; line-height: 1.5; color: #1F3548">3 Sitzungen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Gesicht</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">250 €</td>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">690 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Gesicht und Hals</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">320 €</td>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">890 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Gesicht, Hals und Dekolleté</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">390 €</td>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">1.080 €</td>
+</tr>
+</tbody>
+</table>
+<table class="pt" aria-label="Preise PRP" style="width: 100%; table-layout: fixed">
+<thead>
+<tr>
+<th scope="col" style="width: 52%; padding: 20px 12px 12px 0; text-align: left; vertical-align: bottom"><span style="font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.35; color: #2A2A2A">Eigenplasma (PRP)</span></th>
+<th scope="col" style="width: 22%; padding: 20px 0 12px; text-align: right; vertical-align: bottom; font-size: 13px; font-weight: 600; line-height: 1.5; color: #1F3548">1 Sitzung</th>
+<th scope="col" style="width: 26%; padding: 20px 0 12px; text-align: right; vertical-align: bottom; font-size: 13px; font-weight: 600; line-height: 1.5; color: #1F3548">3 Sitzungen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Augenregion</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">290 €</td>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">800 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Gesicht</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">350 €</td>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">960 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Kopfhaut (Haare)</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">390 €</td>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">1.080 €</td>
+</tr>
+</tbody>
+</table>
+<table class="pt" aria-label="Preise Microneedling mit PRP" style="width: 100%; table-layout: fixed">
+<thead>
+<tr>
+<th scope="col" style="width: 52%; padding: 20px 12px 12px 0; text-align: left; vertical-align: bottom"><span style="font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.35; color: #2A2A2A">Microneedling mit PRP</span></th>
+<th scope="col" style="width: 22%; padding: 20px 0 12px; text-align: right; vertical-align: bottom; font-size: 13px; font-weight: 600; line-height: 1.5; color: #1F3548">1 Sitzung</th>
+<th scope="col" style="width: 26%; padding: 20px 0 12px; text-align: right; vertical-align: bottom; font-size: 13px; font-weight: 600; line-height: 1.5; color: #1F3548">3 Sitzungen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Gesicht</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">450 €</td>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">1.260 €</td>
+</tr>
+</tbody>
+</table>
+<div style="height: 14px"></div>
+</div>
+</div>
+<div style="border-bottom: 1px solid #CDD6DE">
+<h3 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2cqw, 26px); line-height: 1.3">
+<button type="button" class="preis-bar" aria-expanded="false" aria-controls="preis-gruppe-5" style="width: 100%; min-height: 78px; box-sizing: border-box; padding: 18px clamp(20px, 2.6cqw, 36px); display: flex; align-items: center; gap: 16px; border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer">
+<span style="flex: 1 1 auto; min-width: 0">Medizinische Behandlungen</span>
+<span class="preis-ab" style="flex: 0 0 auto; font-family: var(--sans); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; ">ab 650 €</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="flex: 0 0 auto"><path d="M5 12h14"></path><path d="M12 5v14" class="plus"></path></svg>
+</button>
+</h3>
+<div id="preis-gruppe-5" class="preis-inhalt" style="padding: 0 clamp(20px, 2.6cqw, 36px); background: #FFFFFF">
+<table class="pt" aria-label="Preise Medizinische Behandlungen" style="width: 100%; table-layout: fixed">
+<tbody>
+<tr>
+<th scope="row" style="width: 66%; padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Übermäßiges Schwitzen</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">beide Achseln</span></th>
+<td style="width: 34%; padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">650 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Übermäßiges Schwitzen</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">Hände oder Stirn</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; font-size: 15px; line-height: 1.6; color: #5E5A54">nach Beratung</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Chronische Migräne</span><span style="display: block; font-size: 14px; line-height: 1.5; color: #5E5A54">nach neurologischer Abklärung</span></th>
+<td style="padding: 14px 0; border-top: 1px solid #CDD6DE; vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">690 €</td>
+</tr>
+</tbody>
+</table>
+<div style="height: 10px"></div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div style="margin-top: clamp(48px, 5cqw, 72px)">
+<h3 style="margin: 0 0 24px; font-family: var(--serif); font-weight: 400; font-size: 29px; line-height: 1.2; letter-spacing: -0.5px">Gut zu wissen</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
+<div style="flex: 1 1 260px; min-width: 0; padding-top: 16px; border-top: 2px solid #B8964A; border-image: var(--gold) 1"><h4 style="margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.35; color: #2A2A2A">Termin verschieben</h4><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #5E5A54">Termine können Sie bis 24 Stunden vorher kostenlos verschieben. Danach verrechnen wir 50 €.</p></div>
+<div style="flex: 1 1 260px; min-width: 0; padding-top: 16px; border-top: 2px solid #B8964A; border-image: var(--gold) 1"><h4 style="margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.35; color: #2A2A2A">Drei Sitzungen</h4><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #5E5A54">Drei Sitzungen gelten 12 Monate ab der ersten Behandlung. Nicht verbrauchte Sitzungen werden erstattet, bereits erfolgte dabei zum Einzelpreis berechnet.</p></div>
+<div style="flex: 1 1 260px; min-width: 0; padding-top: 16px; border-top: 2px solid #B8964A; border-image: var(--gold) 1"><h4 style="margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.35; color: #2A2A2A">Eignung</h4><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #5E5A54">Ob eine Behandlung für Sie geeignet ist, entscheiden wir gemeinsam im Beratungsgespräch.</p></div>
+</div>
+</div>
+
+</section>
+
+<section id="persoenlich" style="padding: clamp(58px, 7cqw, 96px) 8%; background: var(--blau); color: #FFFFFF; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span style="display: flex; align-items: center; gap: 13px; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #B4C7D9"><span aria-hidden="true" style="width: 30px; height: 2px; background: var(--gold)"></span>Über mich</span>
+<h2 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.5cqw, 46px); line-height: 1.15; letter-spacing: -1px; color: #FFFFFF">Dr. Ahmad Sleiby</h2>
+<p style="margin: 0; max-width: 520px; font-family: var(--serif); font-size: clamp(22px, 2.2cqw, 28px); line-height: 1.4; letter-spacing: -0.3px; color: #FFFFFF">„Ich bin in Aleppo groß geworden und habe dort begonnen, Medizin zu studieren.“</p>
+<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.85; color: #DCE4EB">Meine drei Schwerpunkte verbindet dieselbe Haltung: genau hinsehen, zuhören und gemeinsam entscheiden. Als Arzt für Allgemeinmedizin mit Schwerpunkt ästhetische Medizin und in Facharztausbildung für Dermatologie steht für mich der Mensch im Mittelpunkt.</p>
+<dl style="margin: 6px 0 0; display: flex; flex-direction: column; font-size: 15px; line-height: 1.6">
+<div style="padding: 11px 0; border-top: 1px solid #3A4F64; display: flex; flex-wrap: wrap; gap: 2px 16px"><dt style="flex: 0 0 140px; color: #B4C7D9">Fachgebiet</dt><dd style="margin: 0; flex: 1 1 200px; color: #FFFFFF">Allgemeinmedizin, Ästhetische Medizin</dd></div>
+<div style="padding: 11px 0; border-top: 1px solid #3A4F64; display: flex; flex-wrap: wrap; gap: 2px 16px"><dt style="flex: 0 0 140px; color: #B4C7D9">Ausbildung</dt><dd style="margin: 0; flex: 1 1 200px; color: #FFFFFF">In Facharztausbildung für Dermatologie</dd></div>
+<div style="padding: 11px 0; border-top: 1px solid #3A4F64; display: flex; flex-wrap: wrap; gap: 2px 16px"><dt style="flex: 0 0 140px; color: #B4C7D9">Sprachen</dt><dd style="margin: 0; flex: 1 1 200px; color: #FFFFFF">Deutsch, Englisch, Arabisch [bestätigen]</dd></div>
+<div style="padding: 11px 0; border-top: 1px solid #3A4F64; display: flex; flex-wrap: wrap; gap: 2px 16px"><dt style="flex: 0 0 140px; color: #B4C7D9">Abrechnung</dt><dd style="margin: 0; flex: 1 1 200px; color: #FFFFFF">[Wahlarzt, Privatleistungen: bestätigen]</dd></div>
+<div style="padding: 11px 0; border-top: 1px solid #3A4F64; border-bottom: 1px solid #3A4F64; display: flex; flex-wrap: wrap; gap: 2px 16px"><dt style="flex: 0 0 140px; color: #B4C7D9">Mitgliedschaften</dt><dd style="margin: 0; flex: 1 1 200px; color: #FFFFFF">[Ärztekammer für Wien, Fachgesellschaften]</dd></div>
+</dl>
+<p style="margin: 0; max-width: 520px; font-size: 13px; line-height: 1.7; color: #B4C7D9">Der vollständige persönliche Vorstellungstext und Ihr Originalporträt werden in der finalen Website ergänzt.</p>
+</div>
+<div style="flex: 1.2 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px 40px">
+<div style="padding-top: 16px; border-top: 2px solid #B8964A; border-image: var(--gold) 1"><h3 style="margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.3; color: #FFFFFF">Der ganze Mensch</h3><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #DCE4EB">Beschwerden sehe ich mit Ihrem Alltag und Ihrer Vorgeschichte, nicht isoliert.</p></div>
+<div style="padding-top: 16px; border-top: 2px solid #B8964A; border-image: var(--gold) 1"><h3 style="margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.3; color: #FFFFFF">Zeit für Fragen</h3><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #DCE4EB">Die nächsten Schritte entscheiden wir gemeinsam, bis sie für Sie klar sind.</p></div>
+<div style="padding-top: 16px; border-top: 2px solid #B8964A; border-image: var(--gold) 1"><h3 style="margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.3; color: #FFFFFF">Vorbeugen</h3><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #DCE4EB">Vorsorge hat denselben Platz wie die akute Behandlung.</p></div>
+<div style="padding-top: 16px; border-top: 2px solid #B8964A; border-image: var(--gold) 1"><h3 style="margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.3; color: #FFFFFF">Natürlich bleiben</h3><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #DCE4EB">In der Ästhetik gilt: weniger, dafür passend, nach ärztlicher Abklärung.</p></div>
+</div>
+</section>
+
+<section id="standorte" style="padding: clamp(64px, 7.4cqw, 100px) 8%">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 30px 45px; margin-bottom: 50px">
+<div style="flex: 1 1 380px; max-width: 610px">
+<span style="display: flex; align-items: center; gap: 13px; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #7A5D22"><span aria-hidden="true" style="width: 30px; height: 2px; background: var(--gold)"></span>Hier finden Sie mich</span>
+<h2 style="margin: 17px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 3.5cqw, 50px); line-height: 1.18; letter-spacing: -1.2px">Drei Orte. Persönlich für Sie da.</h2>
+</div>
+<p style="margin: 0; flex: 0 1 310px; padding-left: 22px; border-left: 2px solid #B8964A; border-image: var(--gold-senkrecht) 1; font-size: 15px; font-weight: 500; line-height: 1.8; color: #5E5A54">Wählen Sie Ihren Standort passend zu Ihrem Anliegen.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-top: 2px solid #172738">
+
+<article style="flex: 1 1 260px; min-width: 0; box-sizing: border-box; min-height: 350px; padding: 32px 30px 30px 0; display: flex; flex-direction: column; align-items: flex-start">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1.7px; text-transform: uppercase; color: #7A5D22">Wien 04</span>
+<h3 style="margin: 24px 0 13px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.2; letter-spacing: -0.5px; color: #2A2A2A">Eigene Praxis<br>Schwindgasse</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #4A4640">Schwindgasse 6<br>1040 Wien</p>
+<p style="margin: 17px 0 28px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7A5D22">Ästhetische Medizin</p>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Schwindgasse+6+1040+Wien" style="margin-top: auto; display: inline-flex; gap: 35px; padding-bottom: 9px; border-bottom: 1px solid #B8964A; border-image: var(--gold) 1; color: #2A2A2A; text-decoration: none; font-size: 13px; font-weight: 600">Anfahrt ansehen <span aria-hidden="true">↗</span></a>
+</article>
+
+<article id="standort-dermatologie" style="flex: 1 1 260px; min-width: 0; box-sizing: border-box; min-height: 350px; padding: 32px 30px 30px; border-left: 1px solid #D9D8D3; display: flex; flex-direction: column; align-items: flex-start">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1.7px; text-transform: uppercase; color: #7A5D22">Wien 19</span>
+<h3 style="margin: 24px 0 13px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.2; letter-spacing: -0.5px; color: #2A2A2A">Kompetenzzentrum</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #4A4640">1190 Wien</p>
+<p style="margin: 17px 0 28px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7A5D22">Dermatologie</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A4640">In Facharztausbildung für Dermatologie</p>
+</article>
+
+<article id="standort-allgemein" style="flex: 1 1 260px; min-width: 0; box-sizing: border-box; min-height: 350px; padding: 32px 30px 30px; border-left: 1px solid #D9D8D3; display: flex; flex-direction: column; align-items: flex-start">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1.7px; text-transform: uppercase; color: #7A5D22">Wien 10</span>
+<h3 style="margin: 24px 0 13px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.2; letter-spacing: -0.5px; color: #2A2A2A">Privatambulatorium</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #4A4640">1100 Wien<br>Genaue Anschrift folgt</p>
+<p style="margin: 17px 0 28px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7A5D22">Allgemeinmedizin</p>
+<button type="button" data-termin style="margin-top: auto; display: inline-flex; gap: 35px; padding: 0 0 9px; border: 0; border-bottom: 1px solid #B8964A; border-image: var(--gold) 1; background: none; color: #2A2A2A; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Terminmöglichkeiten <span aria-hidden="true">↗</span></button>
+</article>
+
+</div>
+</section>
+
+<section id="kontakt" style="background: var(--blau); color: #FFFFFF">
+<div style="padding: clamp(56px, 6cqw, 80px) 8%; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.5cqw, 46px); line-height: 1.15; letter-spacing: -1px; color: #FFFFFF">Termin vereinbaren</h2>
+<p style="margin: 0; max-width: 480px; font-size: 16px; line-height: 1.8; color: #B4C7D9">Wählen Sie den passenden Weg. Fragen beantworte ich gern unter <a href="tel:+4319418549" style="color: #FFFFFF; white-space: nowrap">+43 1 941 85 49</a>.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<button type="button" data-termin style="border: 0; font-family: inherit; cursor: pointer; min-height: 54px; padding: 0 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-radius: 27px; background: #FFFFFF; color: #2A2A2A; text-decoration: none; font-size: 15px; font-weight: 600">Ästhetik über Calendly buchen <span aria-hidden="true">↗</span></button>
+<button type="button" data-termin style="min-height: 54px; padding: 0 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-radius: 27px; border: 1px solid #FFFFFF; background: none; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Standort wählen <span aria-hidden="true">↗</span></button>
+</div>
+</div>
+<footer style="border-top: 1px solid #3A4F64">
+<div style="padding: 28px 8%; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--serif); font-size: 20px; color: #FFFFFF">Dr. Ahmad Sleiby</span><span style="color: #B4C7D9">Ästhetische Medizin · Dermatologie · Allgemeinmedizin · Wien</span></div>
+<span style="max-width: 260px; font-size: 12px; letter-spacing: 0.4px; line-height: 1.6; color: #B4C7D9">DESIGNENTWURF · KONTAKT- UND BUCHUNGSDATEN FOLGEN</span>
+<nav aria-label="Rechtliches" style="display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center">
+<span style="color: #B4C7D9; padding-right: 8px">dr.sleiby-med.at</span>
+<span title="folgt" style="min-height: 44px; padding: 0 8px; display: inline-flex; align-items: center; color: #FFFFFF">Impressum</span>
+<span title="folgt" style="min-height: 44px; padding: 0 8px; display: inline-flex; align-items: center; color: #FFFFFF">Datenschutz</span>
+<span title="folgt" style="min-height: 44px; padding: 0 8px; display: inline-flex; align-items: center; color: #FFFFFF">Barrierefreiheit</span>
+</nav>
+</div>
+</footer>
+</section>
+<dialog id="termin" aria-labelledby="termin-titel">
+<div class="termin-kopf"><span>Ihr Termin</span><button type="button" id="termin-zu" aria-label="Schließen">×</button></div>
+<h2 id="termin-titel">Wo darf ich Sie begrüßen?</h2>
+<p>Dieser Entwurf zeigt die geplante Standortauswahl. Die direkten Buchungslinks werden noch ergänzt; hier wird keine Anfrage versendet.</p>
+<a href="#standorte">Ästhetik · Schwindgasse, 1040 Wien</a>
+<a href="#standort-dermatologie">Dermatologie · Kompetenzzentrum, 1190 Wien</a>
+<a href="#standort-allgemein">Allgemeinmedizin · Privatambulatorium, 1100 Wien</a>
+</dialog>
+<script src="js/site.js"></script>
+</body>
+</html>
