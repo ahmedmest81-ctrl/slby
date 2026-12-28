@@ -75,6 +75,8 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .js .klappe:has(> * > [aria-expanded=false]) > .klappe-inhalt{grid-template-rows:0fr;visibility:hidden}
 .monogramm{display:block;width:46px;height:46px;background:currentColor;-webkit-mask:url(../img/monogramm.png) center/contain no-repeat;mask:url(../img/monogramm.png) center/contain no-repeat}
 
+.bild{overflow:hidden;overflow:clip}.bild img{width:100%;height:100%;object-fit:cover}
+
 /* 5 ---------- Kopfzeile */
 .kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--putz);background-blend-mode:soft-light;transition:height .4s var(--kurve)}
 .kopf::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--linie);opacity:0;transition:opacity .4s}
@@ -119,8 +121,8 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .thema h3 a{text-decoration:none;transition:opacity .35s}
 .thema-text,.thema-ort{grid-column:2}.thema-text{max-width:31em;margin-top:6px;color:var(--stein)}
 .thema-ort{margin-top:2px}
-.thema img{position:absolute;right:0;top:0;width:34%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
-.thema.aktiv img{opacity:1}
+.thema .bild{position:absolute;right:0;top:0;width:34%;height:100%;opacity:0;transition:opacity .6s}
+.thema.aktiv .bild{opacity:1}
 
 /* Über mich */
 .person{padding-bottom:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,60px) var(--spalt)}
@@ -175,8 +177,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .orte{padding-bottom:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,7vw,112px) var(--spalt)}
 .orte h2{grid-column:1/-1;margin-bottom:calc(clamp(56px,7vw,112px)*-.42)}
 .ort-a{grid-column:1/8}.ort-b{grid-column:9/-1;margin-top:clamp(0px,5vw,84px)}.ort-c{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}
-.ort img{width:100%;object-fit:cover}
-.ort-b img{aspect-ratio:4/5}.ort-c img{grid-column:1/9;aspect-ratio:1000/361}.ort-c .ort-text{grid-column:9/-1;padding-top:0}
+.ort-a .bild{aspect-ratio:900/472}.ort-b .bild{aspect-ratio:4/5}.ort-c .bild{grid-column:1/9;aspect-ratio:1000/361}.ort-c .ort-text{grid-column:9/-1;padding-top:0}
 .ort-text{padding-top:20px;display:grid;gap:10px}
 .ort h3{font-size:var(--t-3)}
 .plz{display:block;font:300 clamp(3.25rem,5.6vw,5.25rem)/1 var(--serif);letter-spacing:-.035em;font-feature-settings:"lnum"}
@@ -261,15 +262,15 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .haltung{display:block}.haltung-text{margin:28px 0 0 auto;width:min(82%,27em)}
   .themen-liste{padding-right:0;min-height:0}
   .thema{grid-template-columns:52px minmax(0,1fr);padding:26px 0 30px}
-  .thema img{position:static;grid-column:1/-1;grid-row:1;width:100%;height:auto;aspect-ratio:3/2;margin-bottom:20px;opacity:1}
+  .thema .bild{position:static;grid-column:1/-1;grid-row:1;width:100%;height:auto;aspect-ratio:3/2;margin-bottom:20px;opacity:1}
   .thema:nth-child(1) img{object-position:50% 45%}.thema:nth-child(3) img{object-position:50% 30%}
   .thema{border-top:0;padding-top:0;padding-bottom:52px}.thema:last-child{border-bottom:0;padding-bottom:0}
   .person{display:block}.person > * + *{margin-top:28px}
   .zeile .klappe-inhalt > div{max-width:none}
   .orte{display:block}.ort{margin-top:56px;display:block}.orte h2{margin:0}
-  .ort-a img,.ort-c img{width:calc(100% + var(--rand));max-width:none;margin-left:calc(var(--rand)*-1);aspect-ratio:3/2}
+  .ort-a .bild,.ort-c .bild{width:calc(100% + var(--rand));margin-left:calc(var(--rand)*-1);aspect-ratio:3/2}
   .ort-c img{object-position:62% 50%}
-  .ort-b img{width:72%;margin-left:auto}
+  .ort-b .bild{width:72%;margin-left:auto}
   .ort-a .ort-text{grid-template-columns:minmax(0,1fr)}.ort dl{max-width:none}
   .kontakt{min-height:0;justify-content:flex-start;padding-block:96px 84vw}
   .kontakt img{width:108vw;right:-8vw;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%);mask-image:linear-gradient(180deg,transparent,#000 24%)}
@@ -284,10 +285,17 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .aktionen .knopf{width:100%}
 }
 
-/* 8 ---------- Bewegung: ein Auftritt beim Laden, sonst nur Antworten auf Eingaben */
+/* 8 ---------- Bewegung: ein Auftritt beim Laden, Fotos folgen dem Scrollen, sonst nur Antworten auf Eingaben */
 @media (prefers-reduced-motion:no-preference){
   @media (min-width:820px){.hero-bild{animation:kante 1s var(--kurve) both}@keyframes kante{from{clip-path:inset(0 0 0 62%)}to{clip-path:inset(0)}}}
-  @supports (animation-timeline:view()){.ort img{animation:enthuellen linear both;animation-timeline:view();animation-range:entry 0% entry 85%}@keyframes enthuellen{from{clip-path:inset(0 0 26% 0)}to{clip-path:inset(0)}}}
+  /* Fotos kommen beim Scrollen kaum merklich näher. Browser ohne Scroll-Animationen übernimmt js/site.js */
+  .hero-bild img{transform-origin:72% 45%}.kontakt img{transform-origin:100% 100%}
+  @supports (animation-timeline:view()){
+    @keyframes naeher{from{scale:1}to{scale:var(--zoom,1.08)}}
+    .bild,.kontakt{view-timeline:--foto block}
+    .bild img,.kontakt img{animation:naeher linear both;animation-timeline:--foto}
+    .hero-bild img{--zoom:1.06;animation:naeher linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+  }
   #termin[open]{animation:fenster .35s var(--kurve)}@keyframes fenster{from{opacity:0;transform:translateY(14px)}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}

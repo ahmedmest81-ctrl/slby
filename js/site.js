@@ -37,6 +37,23 @@
   const waehle = (t) => themen.forEach((x) => x.classList.toggle('aktiv', x === t));
   themen.forEach((t) => { t.addEventListener('pointerenter', () => waehle(t)); t.addEventListener('focusin', () => waehle(t)); });
 
+  // Fotos kommen beim Scrollen kaum merklich näher (nur für Browser ohne CSS-Scroll-Animationen)
+  if (!CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const fotos = $$('.hero-bild img, .bild img, .kontakt img').map((bild) => ({ bild, rahmen: bild.parentElement, held: !!bild.closest('.hero-bild') }));
+    let wartet = false;
+    const naeher = () => {
+      wartet = false;
+      fotos.forEach(({ bild, rahmen, held }) => {
+        const r = rahmen.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const weg = held ? scrollY / innerHeight : (innerHeight - r.top) / (innerHeight + r.height);
+        bild.style.scale = 1 + Math.min(1, Math.max(0, weg)) * (held ? .06 : .08);
+      });
+    };
+    const melde = () => { if (!wartet) { wartet = true; requestAnimationFrame(naeher); } };
+    addEventListener('scroll', melde, { passive: true }); addEventListener('resize', melde); naeher();
+  }
+
   // Terminfenster: öffnet sich mit dem passenden Anliegen
   const termin = $('#termin');
   $$('[data-termin]').forEach((b) => b.addEventListener('click', () => {
