@@ -4,25 +4,27 @@
 
 /* 1 ---------- Schriften */
 @font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
-@font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
-@font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-opsz-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Baskervville";src:url(../fonts/baskervville-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Baskervville";src:url(../fonts/baskervville-latin-wght-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
 
 /* 2 ---------- Variablen */
 :root{
   color-scheme:light;
   /* Farben */
-  --wand:#E8E0D5;        /* matter Putz, Seitenhintergrund */
-  --papier:#F3EDE4;      /* hellere Fläche */
-  --nacht:#302D2A;       /* Steingrau: Knöpfe und Abschluss */
-  --kaschmir:#BDB2A5;    /* Kaschmirgrau hinter der Skulptur */
-  --bronze:#7A5748;      /* Kupferbronze, Kopfzeile, ohne Lichtreflex */
-  --tinte:#1E2329;       /* Text */
-  --stein:#5A534B;       /* ruhiger Text */
-  --messing:#745A2B;     /* nur Ziffern und Zeichen */
-  --hell:#F3EDE4; --hell-leise:#C0BDB9;
-  --linie:#C6BBAB; --linie-nacht:#524F4C;
+  --kopfzeile:#54453E;         /* matte Bronze, einfarbig */
+  --termin-button:#54463F;
+  --schrift-auf-braun:#F8F3EF;
+  --wand:#F3F0ED;              /* Seitenhintergrund, mit feiner Putzstruktur */
+  --papier:#ECE8E4;            /* ruhige zweite Fläche: Preise, Terminfenster */
+  --ueberschrift:#211612;
+  --tinte:#211E1E;             /* Fließtext */
+  --stein:#554E4B;             /* ruhiger Text */
+  --linie:#DCD8D5;
+  --taupe:#968D87;             /* Hintergrund hinter dem Profil */
+  --nacht:#302D2A;             /* Steingrau: Abschluss */
+  --hell:var(--schrift-auf-braun); --hell-leise:#C0BDB9; --linie-nacht:#524F4C;
   /* Schrift */
-  --serif:"Source Serif 4",Georgia,serif;
+  --serif:"Baskervville","Baskerville","Baskerville Old Face","Times New Roman",serif;
   --sans:"Source Sans 3",Arial,sans-serif;
   --t-1:clamp(2.5rem,4.7vw,4.25rem);       /* Abschnitte */
   --t-2:clamp(1.75rem,2.9vw,2.75rem);      /* große Zeilen */
@@ -30,10 +32,10 @@
   --t-text:clamp(1.0625rem,1.2vw,1.1875rem);
   --t-klein:.9375rem;
   /* Raum und Raster */
-  --rand:max(clamp(20px,5.6vw,96px),calc((100vw - 1480px)/2));
+  --rand:max(clamp(20px,4.67vw,96px),calc((100vw - 1640px)/2));
   --luft:clamp(88px,12vw,184px);
   --spalt:clamp(16px,2.2vw,36px);
-  --kopf:84px; --oben:66px;   /* Kopfzeile oben auf der Seite und beim Scrollen */
+  --kopf:clamp(78px,5.86vw,104px); --oben:66px;   /* Kopfzeile oben auf der Seite und beim Scrollen */
   --vorschau:clamp(0px,calc(100svh - 700px),104px); /* so viel schaut vom nächsten Abschnitt hervor */
   /* Bewegung */
   --kurve:cubic-bezier(.2,.7,.1,1);
@@ -48,7 +50,7 @@ body{margin:0;background:var(--wand);color:var(--tinte);font:400 var(--t-text)/1
 body::before{content:"";position:fixed;z-index:-1;inset:0 0 auto;height:100vh;height:100lvh;background:var(--putz);background-blend-mode:soft-light;pointer-events:none}
 h1,h2,h3,h4,p,dl,dd,ul,blockquote,address{margin:0;padding:0}
 ul{list-style:none}address{font-style:normal}img{display:block;max-width:100%;height:auto}
-h1,h2,h3,h4,blockquote{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h1,h2,h3,h4,blockquote{color:var(--ueberschrift);font-family:var(--serif);font-weight:400;text-wrap:balance}
 h2{font-size:var(--t-1);font-weight:350;line-height:1.04;letter-spacing:-.022em}
 h3{font-size:var(--t-3);line-height:1.2;letter-spacing:-.008em}
 em{font-style:italic;letter-spacing:-.012em}b{font-weight:600}
@@ -60,12 +62,12 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .sprung:focus{top:12px}
 
 /* 4 ---------- Bausteine */
-.knopf{min-height:54px;padding:10px 28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--nacht);border-radius:0;background:var(--nacht);color:#FFFCF7;font:400 1.1875rem/1.2 var(--serif);font-variation-settings:"opsz" 30;letter-spacing:-.006em;text-decoration:none;text-align:center;transition:background-color .3s,color .3s}
-.knopf:hover{background:transparent;color:var(--nacht)}
+.knopf{min-height:54px;padding:10px 28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--termin-button);border-radius:0;background:var(--termin-button);color:var(--schrift-auf-braun);font:400 1.1875rem/1.2 var(--serif);letter-spacing:-.006em;text-decoration:none;text-align:center;transition:background-color .3s,color .3s}
+.knopf:hover{background:transparent;color:var(--termin-button)}
 .link{display:inline-block;padding:10px 0;border:0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/100% 1px no-repeat;text-decoration:none;text-align:left;transition:background-size .45s var(--kurve)}
 .link:hover{background-size:0 1px;background-position:100% calc(100% - 8px)}
 .aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
-.zeichen{position:relative;flex:none;width:17px;height:17px;color:var(--messing)}
+.zeichen{position:relative;flex:none;width:17px;height:17px;color:var(--termin-button)}
 .zeichen::before,.zeichen::after{content:"";position:absolute;left:0;top:8px;width:17px;height:1px;background:currentColor;transition:transform .45s var(--kurve)}
 .zeichen::after{transform:rotate(90deg)}
 [aria-expanded=true] > .zeichen::after,[open] > summary > .zeichen::after{transform:none}
@@ -79,16 +81,16 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 
 /* 5 ---------- Kopfzeile */
-.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:url(../img/bronze.webp) 0 0/512px 256px repeat,var(--bronze);background-blend-mode:soft-light;color:#FFFCF7;transition:height .4s var(--kurve)}
+.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--kopfzeile);color:var(--schrift-auf-braun);transition:height .4s var(--kurve)}
 .kopf.kompakt{height:var(--oben)}
 .marke{display:flex;align-items:center;gap:13px;text-decoration:none;white-space:nowrap}
 .marke .monogramm{width:61px;height:61px;transition:width .4s var(--kurve),height .4s var(--kurve)}
 .kompakt .marke .monogramm{width:49.5px;height:49.5px}
 /* Name und Menü in der Schrift der Überschriften: feiner Schnitt für große Grade */
-.wortmarke{font:400 1.625rem/1 var(--serif);font-variation-settings:"opsz" 48;letter-spacing:-.018em}
+.wortmarke{font:400 1.625rem/1 var(--serif);letter-spacing:-.018em}
 .menue,.menue nav,.menue-termin{display:flex;align-items:center}
 .menue{gap:clamp(20px,2.6vw,40px)}.menue nav{gap:clamp(16px,2.2vw,34px)}
-.menue nav a{padding:12px 0;font:400 1.1875rem/1.62 var(--serif);font-variation-settings:"opsz" 30;letter-spacing:-.008em;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
+.menue nav a{padding:12px 0;font:400 1.1875rem/1.62 var(--serif);letter-spacing:-.008em;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
 .menue nav a:hover{background-size:100% 1px}
 .menue .knopf{min-height:46px;padding:8px 22px}
 .menue-tel,.menue-knopf{display:none}
@@ -96,20 +98,19 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (min-width:1001px){.menue-termin{display:none}}
 
 /* 6 ---------- Abschnitte */
-/* Hero: alle Maße hängen an der Höhe --h, damit Titel und Bild zueinander passen */
-.hero{--h:clamp(560px,min(100svh - var(--kopf) - var(--vorschau),62vw),980px);--k:45vw;--s:min(6.6vw,calc(var(--h)*.118),6.75rem);position:relative;height:var(--h);margin-top:var(--kopf)}
-.hero-bild{position:absolute;inset:0 0 0 var(--k);overflow:hidden;background:url(../img/wandputz.webp) 0 0/720px 720px repeat,var(--kaschmir);background-blend-mode:soft-light}
-.hero-bild img{position:absolute;right:0;top:calc(var(--h)*-.075);width:auto;height:calc(var(--h)*1.27);max-width:none}
-.hero-satz{position:absolute;left:var(--rand);top:calc(var(--h)*.687 - var(--s)*1.52);font:300 var(--s)/1.02 var(--serif);letter-spacing:-.034em;white-space:nowrap;color:var(--tinte)}
-.hero-satz span,.hero-satz em{display:block}
-.hero-satz em{margin-left:calc(var(--k) - var(--rand) - 1.62em);letter-spacing:-.03em}
-.hero-bild .hero-satz{left:calc(var(--rand) - var(--k))}
-.hero-oben{position:absolute;left:var(--rand);top:clamp(20px,5vh,52px);width:calc(var(--k) - var(--rand) - 40px);display:grid;grid-template-columns:auto minmax(0,15.5em);justify-content:space-between;gap:28px}
-.hero-oben li .link{padding:5px 0;background-image:linear-gradient(var(--messing),var(--messing));background-position:0 calc(100% - 4px);font:400 1.25rem/1.4 var(--serif)}
-.hero-oben li .link:hover{background-position:100% calc(100% - 4px)}
-.hero-oben p{padding-top:6px;font-size:1.0625rem;line-height:1.5;color:var(--stein)}
-.hero-unten{position:absolute;left:var(--rand);top:calc(var(--h)*.687 + var(--s)*.72);width:min(27.5em,calc(var(--k) - var(--rand) - 40px))}
-.hero-unten .aktionen{margin-top:clamp(12px,2.2vh,26px)}
+/* Hero: Text links, die Skulptur groß am rechten Rand; ihr Hintergrund läuft weich in die Seite aus */
+.hero{--h:clamp(560px,min(100svh - var(--kopf) - var(--vorschau),60vw),960px);position:relative;height:var(--h);margin-top:var(--kopf);padding:clamp(26px,5.4svh,54px) var(--rand) calc(var(--h)*.1);display:flex;flex-direction:column;border-bottom:1px solid var(--linie)}
+.hero > *{position:relative}
+.hero-bild{position:absolute;z-index:0;inset:0 0 0 28%;overflow:hidden;background:url(../img/wandputz.webp) 0 0/720px 720px repeat,var(--taupe);background-blend-mode:soft-light;-webkit-mask-image:radial-gradient(ellipse 100% 150% at 100% 45%,rgba(0,0,0,1.000) 36.0%,rgba(0,0,0,0.997) 40.6%,rgba(0,0,0,0.977) 45.1%,rgba(0,0,0,0.931) 49.7%,rgba(0,0,0,0.855) 54.3%,rgba(0,0,0,0.754) 58.9%,rgba(0,0,0,0.632) 63.4%,rgba(0,0,0,0.500) 68.0%,rgba(0,0,0,0.368) 72.6%,rgba(0,0,0,0.246) 77.1%,rgba(0,0,0,0.145) 81.7%,rgba(0,0,0,0.069) 86.3%,rgba(0,0,0,0.023) 90.9%,rgba(0,0,0,0.003) 95.4%,rgba(0,0,0,0.000) 100.0%);mask-image:radial-gradient(ellipse 100% 150% at 100% 45%,rgba(0,0,0,1.000) 36.0%,rgba(0,0,0,0.997) 40.6%,rgba(0,0,0,0.977) 45.1%,rgba(0,0,0,0.931) 49.7%,rgba(0,0,0,0.855) 54.3%,rgba(0,0,0,0.754) 58.9%,rgba(0,0,0,0.632) 63.4%,rgba(0,0,0,0.500) 68.0%,rgba(0,0,0,0.368) 72.6%,rgba(0,0,0,0.246) 77.1%,rgba(0,0,0,0.145) 81.7%,rgba(0,0,0,0.069) 86.3%,rgba(0,0,0,0.023) 90.9%,rgba(0,0,0,0.003) 95.4%,rgba(0,0,0,0.000) 100.0%)}
+.hero-bild img{position:absolute;right:0;top:calc(var(--h)*-.05);width:auto;height:calc(var(--h)*1.32);max-width:none}
+.hero-titel,.hero-oben,.hero-unten{z-index:1}
+.hero-titel{order:2;margin-top:auto;font:400 min(5.05vw,calc(var(--h)*.125),5.5rem)/1.05 var(--serif);letter-spacing:-.025em;white-space:nowrap}
+.hero-oben{order:1;display:flex;align-items:stretch;gap:clamp(18px,2vw,34px)}
+.hero-oben li .link{padding:4px 0;background:none;font:400 1.1875rem/1.4 var(--serif)}
+.hero-oben li .link:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.hero-oben p{align-self:stretch;max-width:19em;padding:6px 0 6px clamp(18px,2vw,34px);border-left:1px solid #C9C3BF;font-size:1.0625rem;line-height:1.5;color:var(--stein)}
+.hero-unten{order:3;width:min(27em,40vw);margin:clamp(16px,2.6svh,28px) 0 0 2.15vw}
+.hero-unten .aktionen{margin-top:clamp(18px,3.6svh,38px)}
 
 /* Drei Schwerpunkte: Name links, Text und Leistungen rechts */
 .themen{padding-block:26px var(--luft)}
@@ -151,7 +152,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .tarif th small{display:block;color:var(--stein)}
 .tarif-3 td,.tarif-3 thead th + th{width:6.6em}
 .tarif-3 thead th{border:0;padding:16px 0 8px;font-size:var(--t-klein);color:var(--stein);vertical-align:bottom}
-.tarif-3 thead th:first-child{font:italic 400 1.1875rem/1.3 var(--serif);color:var(--messing)}
+.tarif-3 thead th:first-child{font:italic 400 1.1875rem/1.3 var(--serif);color:var(--termin-button)}
 .tarif-3 thead th + th{text-align:right}
 .tarif-3 tbody tr:first-child > *{border-top-color:var(--linie)}
 .tarif + .tarif{margin-top:20px}
@@ -164,6 +165,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .wissen dt{font-family:var(--serif);font-size:1.1em}.wissen dd{color:var(--stein)}.wissen dd b{color:var(--tinte)}
 
 /* Kontakt und Fußzeile */
+.nacht h2,.nacht h3{color:inherit}
 .nacht{position:relative;background:var(--nacht);color:var(--hell)}
 .kontakt{padding-block:var(--luft);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(40px,7vw,120px);align-items:start}
 .kontakt h2{max-width:8.6em;font-size:clamp(2.75rem,6.4vw,6rem);font-weight:300;letter-spacing:-.032em}
@@ -178,7 +180,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .zeiten dd{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ort-weg{display:flex;flex-wrap:wrap;gap:0 28px;color:var(--hell)}
 .ort-innen button.link{width:auto;min-height:0;display:inline-block;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/100% 1px no-repeat}
-.nacht .knopf{border-color:var(--hell)}.nacht .knopf:hover{border-color:var(--hell);background:var(--hell);color:var(--tinte)}
+.nacht .knopf{border-color:var(--hell);background:transparent}.nacht .knopf:hover{border-color:var(--hell);background:var(--hell);color:var(--tinte)}
 .kontakt-tel{padding:8px 0;font:400 var(--t-3)/1.3 var(--serif);font-feature-settings:"lnum";text-decoration:none;white-space:nowrap}
 .kontakt-tel:hover,.fuss a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .fuss{padding-block:40px 36px;display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,4.5vw,72px);font-size:1rem;line-height:1.6;color:var(--hell-leise)}
@@ -207,7 +209,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 }
 @media (max-width:1000px){
   :root{--kopf:68px;--oben:60px}
-  .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font:400 1.25rem/1.2 var(--serif);font-variation-settings:"opsz" 30;letter-spacing:-.008em}
+  .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font:400 1.25rem/1.2 var(--serif);letter-spacing:-.008em}
   .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--putz);background-blend-mode:soft-light;color:var(--tinte);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
   .kompakt .menue{top:var(--oben)}
   .menue-offen .menue{visibility:visible;opacity:1}.menue-offen{overflow:hidden}
@@ -220,20 +222,15 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 }
 @media (max-width:819px){
   /* Eigener Aufbau fürs Handy: Bild oben, der Titel in einer Zeile unter dem Kinn */
-  .hero{--s:calc((77vw - var(--rand))/8.73*.9);height:auto;min-height:min(calc(100svh - var(--kopf) - var(--vorschau)),calc(97vw + 222px))}
+  .hero{height:auto;padding:0;min-height:min(calc(100svh - var(--kopf) - var(--vorschau)),calc(97vw + 222px))}
   /* Das Foto füllt, was der Text übrig lässt; es hängt am unteren Rand, damit der Titel immer unter dem Kinn liegt */
-  .hero-bild{position:relative;inset:auto;flex:1 0 74vw;max-height:97vw}
+  .hero-bild{position:relative;inset:auto;order:1;flex:1 0 74vw;max-height:97vw;background:url(../img/wandputz.webp) 0 0/720px 720px repeat,radial-gradient(ellipse 125% 120% at 100% 42%,var(--taupe) 36%,#A79F99 60%,#C3BCB7 83%,#D3CDC8);background-blend-mode:soft-light,normal;-webkit-mask-image:none;mask-image:none}
   .hero-bild img{right:-7vw;top:auto;bottom:-52vw;width:100vw;height:auto}
-  .hero-bild .hero-satz{display:none}
-  .hero-satz{position:relative;z-index:2;left:auto;top:auto;margin-left:var(--rand);line-height:1.12}
-  /* Der ganze Titel in einer Zeile auf dem Blau, im Schatten unter dem Kinn */
-  .hero-satz{font-weight:500;letter-spacing:-.022em}.hero-satz span,.hero-satz em{display:inline;margin:0;font-style:normal;letter-spacing:inherit}
-  .hero{display:flex;flex-direction:column}
-  .hero-bild{order:1}h1.hero-satz{order:2;margin-block:-1.62em .5em}.hero-unten{order:3}.hero-oben{order:4}
+  .hero-titel{order:2;margin:-1.62em var(--rand) .5em;font-size:calc((77vw - var(--rand))/9.35);line-height:1.12}
   .hero-unten{display:contents}
   .hero-unten p,.hero-oben,.hero-unten .aktionen{order:3;margin-inline:var(--rand)}
   .hero-unten p{margin-top:16px;max-width:27em}
-  .hero-oben{position:static;width:auto;order:4;margin-top:10px;display:block}.hero-oben ul{display:none}.hero-oben p{padding:0}
+  .hero-oben{order:4;margin-top:10px;display:block}.hero-oben ul{display:none}.hero-oben p{max-width:none;padding:0;border:0}
   .hero-unten .aktionen{order:5;margin-block:20px 26px}.hero-unten .aktionen .link{display:none}
   .thema{display:flex;flex-direction:column;padding-block:28px}
   .person{display:block}.person > * + *{margin-top:28px}
@@ -269,7 +266,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 /* 8 ---------- Bewegung: ein Auftritt beim Laden, Fotos folgen dem Scrollen, sonst nur Antworten auf Eingaben */
 @media (prefers-reduced-motion:no-preference){
-  @media (min-width:820px){.hero-bild{animation:kante 1s var(--kurve) both}@keyframes kante{from{clip-path:inset(0 0 0 62%)}to{clip-path:inset(0)}}}
+  @media (min-width:820px){.hero-bild{animation:licht 1.1s ease-out both}@keyframes licht{from{opacity:0}}}
   /* Skulpturfotos kommen beim Scrollen kaum merklich näher, die Standorte stehen still. Browser ohne Scroll-Animationen übernimmt js/site.js */
   .hero-bild img{transform-origin:72% 45%}
   @supports (animation-timeline:view()){
@@ -279,5 +276,6 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   #termin[open]{animation:fenster .35s var(--kurve)}@keyframes fenster{from{opacity:0;transform:translateY(14px)}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}
-@media (max-width:359px){.marke{gap:9px}.marke .monogramm,.kompakt .marke .monogramm{width:42px;height:42px}.wortmarke{font-size:1.45rem}.menue-knopf{font-size:1.3rem;padding-left:4px}}
+@media (max-width:374px){.marke{gap:9px}.wortmarke{font-size:1.5rem}.menue-knopf{font-size:1.3rem}}
+@media (max-width:359px){.marke{gap:9px}.marke .monogramm,.kompakt .marke .monogramm{width:42px;height:42px}.wortmarke{font-size:1.32rem}.menue-knopf{font-size:1.2rem;padding-left:4px}}
 @media print{.kopf,.nacht,#termin,body::before{display:none}}

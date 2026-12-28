@@ -9,8 +9,8 @@ Wand und Fotografie treffen sich an einer harten Linie, und der Titel „Medizin
 - `index.html`: Inhalt
 - `css/site.css`: Schriften, Variablen (Farben, Schriftgrößen, Raum, Bewegung), Bausteine, Abschnitte
 - `js/site.js`: Kopfzeile, Handymenü, Aufklappen, Terminfenster. Ohne JavaScript sind alle Texte und Preise offen
-- `fonts/`: Source Serif 4 und Source Sans 3 (SIL Open Font License)
-- `img/`: `bronze.webp` ist die feine Metallkörnung der Kopfzeile; `skulptur*.webp` ist aus `hero-skulptur.webp` erstellt und freigestellt; dahinter liegt `wandputz.webp` auf `--kaschmir`; `karlskirche.webp`, `kompetenzzentrum.webp` und `oberlaa.webp` sind derzeit nicht eingebunden
+- `fonts/`: Baskervville und Source Sans 3 (SIL Open Font License)
+- `img/`: `skulptur*.webp` ist aus `hero-skulptur.webp` erstellt und freigestellt; dahinter liegt `wandputz.webp` auf `--taupe`; `karlskirche.webp`, `kompetenzzentrum.webp` und `oberlaa.webp` sind derzeit nicht eingebunden
 
 Die Seite ist auf `noindex` gestellt und bleibt das bis zur Freigabe.
 
