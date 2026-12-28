@@ -10,6 +10,7 @@
 <link rel="icon" href="img/monogramm.png">
 <link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>try{if(localStorage.getItem('grund')==='graubeige')document.documentElement.dataset.grund='graubeige'}catch(e){}</script>
 </head>
 <body>
 <div class="seite">
@@ -34,6 +35,10 @@
 <button type="button" data-termin class="kopf-termin">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>
 Termin vereinbaren</button>
+</div>
+<div class="grund-wahl" role="group" aria-label="Hintergrundfarbe zum Vergleichen">
+<button type="button" data-grund-wahl="sand" aria-pressed="true"><span class="probe" aria-hidden="true" style="background: #EADED2"></span>Sand</button>
+<button type="button" data-grund-wahl="graubeige" aria-pressed="false"><span class="probe" aria-hidden="true" style="background: #DAD6CD"></span>Graubeige</button>
 </div>
 </header>
 
@@ -61,8 +66,7 @@ Termin vereinbaren</button>
 <div class="gold-line" aria-hidden="true" style="width: min(640px, 70%); height: 2px; margin: 0 auto clamp(48px, 5cqw, 72px); background: var(--gold-linie)"></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 45px; margin-bottom: 44px">
 <div style="flex: 1 1 380px; max-width: 640px">
-<span style="display: flex; align-items: center; gap: 13px; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold-text)"><span aria-hidden="true" style="width: 30px; height: 2px; background: var(--gold)"></span>Schwerpunkte</span>
-<h2 style="margin: 17px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 3.5cqw, 50px); line-height: 1.18; letter-spacing: -1.2px">Drei Schwerpunkte, ein Arzt.</h2>
+<h2 style="margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 3.5cqw, 50px); line-height: 1.18; letter-spacing: -1.2px">Drei Schwerpunkte</h2>
 </div>
 <p style="margin: 0; flex: 0 1 340px; padding-left: 22px; border-left: 2px solid #B8964A; border-image: var(--gold-senkrecht) 1; font-size: 15px; font-weight: 500; line-height: 1.8; color: var(--text-weich)">Ästhetische Medizin, Dermatologie und Allgemeinmedizin, jeweils an einem eigenen Standort in Wien.</p>
 </div>
@@ -82,8 +86,8 @@ Termin vereinbaren</button>
 </div>
 <ul style="margin: 0; padding: 12px 0 0 18px; border-top: 1px solid var(--linie); display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6">
 <li>Botox und Hyaluron-Filler</li>
-<li>Biostimulation, Skinbooster und PRP</li>
-<li>CO₂-Laser und Ultherapy®</li>
+<li>Skinbooster und Kollagen-Biostimulation</li>
+<li>Microneedling und Eigenplasma (PRP)</li>
 </ul>
 <a href="#leistungen-aesthetik" style="margin-top: auto; min-height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; gap: 12px; border-radius: 0; background: var(--blau); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">Leistungen Ästhetik <span class="strich" aria-hidden="true"></span></a>
 </div>
@@ -161,33 +165,17 @@ Termin vereinbaren</button>
 
 <div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid var(--linie)">
 <h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Hautqualität &amp; Hautverjüngung</h4>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: var(--text-weich)">Skinbooster, Biostimulatoren oder Eigenplasma (PRP).</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: var(--text-weich)">Skinbooster, Polynukleotide, Kollagen-Biostimulation, Microneedling oder Eigenplasma (PRP).</p>
 </div>
 
 <div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid var(--linie)">
-<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Gesichtslifting und Gesichtskonturen</h4>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: var(--text-weich)">Minimalinvasive Behandlung mit Biostimulatoren und Fillern.</p>
+<h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Gesichtskonturen</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: var(--text-weich)">Hyaluron-Filler für Kinn, Wangen und Kieferlinie, Nefertiti-Lift für Hals und Kieferlinie.</p>
 </div>
 
 <div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid var(--linie)">
 <h4 style="margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Haarausfall</h4>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: var(--text-weich)">Behandlung therapierbarer Mangelzustände, Eigenplasma (PRP), Microneedling.</p>
-</div>
-
-<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid var(--linie)">
-<h4 style="margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Laser- &amp; Narbenbehandlung</h4>
-<ul style="margin: 0; padding: 0 0 0 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 40px; font-size: 15px; line-height: 1.7; color: var(--text-weich)">
-<li><strong style="font-weight: 600; color: #2A2A2A">Fraktionierter CO₂-Laser</strong> – Zur Verbesserung von Hautstruktur, feinen Falten und ausgewählten Narben.</li>
-<li><strong style="font-weight: 600; color: #2A2A2A">Aknenarbenbehandlung</strong> – Individuell abgestimmte Behandlung zur Verbesserung des Hautreliefs.</li>
-<li><strong style="font-weight: 600; color: #2A2A2A">Behandlung weiterer Narben</strong> – Abhängig von Narbentyp, Hautbeschaffenheit und Behandlungsziel.</li>
-</ul>
-</div>
-
-<div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid var(--linie)">
-<h4 style="margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; color: #2A2A2A">Hautstraffung mit Ultraschall</h4>
-<ul style="margin: 0; padding: 0 0 0 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 40px; font-size: 15px; line-height: 1.7; color: var(--text-weich)">
-<li><strong style="font-weight: 600; color: #2A2A2A">Ultherapy®</strong> – Mikrofokussierter Ultraschall zur nichtoperativen Hautstraffung geeigneter Gesichts- und Halsbereiche.</li>
-</ul>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: var(--text-weich)">Eigenplasma (PRP) für die Kopfhaut.</p>
 </div>
 
 <div style="padding: 22px clamp(20px, 2.6cqw, 36px); border-top: 1px solid var(--linie)">
@@ -252,16 +240,9 @@ Termin vereinbaren</button>
 <h2 style="margin: 17px 0 16px; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 3.5cqw, 50px); line-height: 1.18; letter-spacing: -1.2px">Preisliste</h2>
 <p style="margin: 0; max-width: 460px; font-size: 16px; line-height: 1.75; color: var(--text-weich)">Alle Preise sind Endpreise in Euro. Sie erfahren den genauen Preis immer vor der Behandlung.</p>
 
-<div style="margin-top: 32px; background: var(--flaeche); border: 1px solid var(--linie); border-top: 2px solid #B8964A; border-image: var(--gold-linie) 1">
-<div style="padding: 26px 28px 28px; display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px">
-<h3 style="margin: 0; flex: 1 1 auto; min-width: 0; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.35">Ärztliches Beratungsgespräch mit Behandlungsplan</h3>
-<p style="margin: 0; flex: 0 0 auto; font-size: 26px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap">80 €</p>
-</div>
-<p style="margin: 14px 0 22px; font-size: 15px; line-height: 1.7; color: #4A4640">Bei einer Behandlung innerhalb von 3 Monaten wird das Beratungshonorar angerechnet.</p>
-<button type="button" class="preis-link" data-termin style="border: 0; font-family: inherit; cursor: pointer; text-align: left; min-height: 50px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--blau); color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Termin vereinbaren <span class="strich" aria-hidden="true"></span></button>
-<a class="preis-link" href="tel:+4319418549" style="margin-top: 8px; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start; color: #2A2A2A; font-size: 15px; text-underline-offset: 4px">+43 1 941 85 49</a>
-</div>
+<div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px 30px">
+<button type="button" class="preis-link" data-termin style="min-height: 44px; display: inline-flex; align-items: center; gap: 14px; color: #2A2A2A; font-size: 15px; padding: 0; border: 0; border-bottom: 1px solid #B8964A; background: none; font-family: inherit; font-weight: 600; cursor: pointer">Termin vereinbaren <span class="strich" aria-hidden="true"></span></button>
+<a class="preis-link" href="tel:+4319418549" style="min-height: 44px; display: inline-flex; align-items: center; gap: 14px; color: #2A2A2A; font-size: 15px; text-underline-offset: 4px">+43 1 941 85 49</a>
 </div>
 </div>
 
@@ -270,6 +251,13 @@ Termin vereinbaren</button>
 <button type="button" class="preis-link" id="preise-alle" style="min-height: 44px; padding: 0; border: 0; background: none; color: #2A2A2A; font-family: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: #B8964A; text-underline-offset: 6px; cursor: pointer">Alle Preise öffnen</button>
 </div>
 <div style="border: 1px solid var(--linie); border-bottom: 0">
+<div style="padding: 22px clamp(20px, 2.6cqw, 36px) 20px; background: var(--flaeche); border-bottom: 1px solid var(--linie)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 20px">
+<h3 style="margin: 0; flex: 1 1 auto; min-width: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2cqw, 26px); line-height: 1.3">Ärztliches Beratungsgespräch mit Behandlungsplan</h3>
+<p style="margin: 0; flex: 0 0 auto; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">80 €</p>
+</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.7; color: var(--text-weich)">Bei einer Behandlung innerhalb von 3 Monaten wird das Beratungshonorar angerechnet.</p>
+</div>
 <div style="border-bottom: 1px solid var(--linie)">
 <h3 style="margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2cqw, 26px); line-height: 1.3">
 <button type="button" class="preis-bar" aria-expanded="true" aria-controls="preis-gruppe-1" style="width: 100%; min-height: 78px; box-sizing: border-box; padding: 18px clamp(20px, 2.6cqw, 36px); display: flex; align-items: center; gap: 16px; border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer">
@@ -282,35 +270,31 @@ Termin vereinbaren</button>
 <tbody>
 <tr>
 <th scope="row" style="width: 66%; padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">1 Zone</span></th>
-<td style="width: 34%; padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">190 €</td>
+<td style="width: 34%; padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">220 €</td>
 </tr>
 <tr>
 <th scope="row" style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">2 Zonen</span></th>
-<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">300 €</td>
+<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">330 €</td>
 </tr>
 <tr>
 <th scope="row" style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">3 Zonen</span></th>
-<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">390 €</td>
-</tr>
-<tr>
-<th scope="row" style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Feine Zone einzeln</span><span style="display: block; font-size: 14px; line-height: 1.5; color: var(--text-weich)">Lip Flip, Nasenfältchen, Mundwinkel, Kinn, Zahnfleischlächeln</span></th>
-<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">160 €</td>
-</tr>
-<tr>
-<th scope="row" style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Feine Zone als Ergänzung zu 1–3 Zonen</span></th>
-<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">100 €</td>
+<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">440 €</td>
 </tr>
 <tr>
 <th scope="row" style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Kaumuskel (Masseter), beide Seiten</span></th>
-<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">390 €</td>
+<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">400 €</td>
 </tr>
 <tr>
-<th scope="row" style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Hals und Kieferlinie</span></th>
-<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">390 €</td>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Nefertiti-Lift (Hals und Kieferlinie)</span><span style="display: block; font-size: 14px; line-height: 1.5; color: var(--text-weich)">je nach Anzahl der Halsstränge</span></th>
+<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">350–450 €</td>
 </tr>
 </tbody>
 </table>
-<p style="margin: 0; padding: 16px 0 22px; border-top: 1px solid var(--linie); font-size: 15px; line-height: 1.7; color: var(--text-weich)">Zonen sind Zornesfalte, Stirn und Krähenfüße. Die Kontrolle nach 14 Tagen und eine nötige Feinkorrektur der behandelten Zonen sind inbegriffen.</p>
+<div style="padding: 16px 0 22px; border-top: 1px solid var(--linie); display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.7; color: var(--text-weich)">
+<p style="margin: 0">Zonen sind Zornesfalte, Stirn und Krähenfüße. Die Kontrolle nach 14 Tagen und eine nötige Feinkorrektur der behandelten Zonen sind inbegriffen.</p>
+<p style="margin: 0">Beim Nefertiti-Lift wird der flache Halsmuskel entlang der Kieferlinie und an den senkrechten Halssträngen entspannt. Die Kieferlinie kann dadurch klarer wirken, und die Stränge treten weniger hervor. Bei wenigen Strängen kostet die Behandlung 350 €, bei vielen oder kräftigen Strängen bis 450 €. Den genauen Preis erfahren Sie vor der Behandlung. Waagrechte Halsfalten und schlaffe Haut brauchen eine andere Behandlung.</p>
+<p style="margin: 0">Feinere Bereiche wie Lip Flip, Nasenfältchen, Mundwinkel oder Kinn besprechen wir im Beratungsgespräch.</p>
+</div>
 </div>
 </div>
 <div style="border-bottom: 1px solid var(--linie)">
@@ -324,8 +308,12 @@ Termin vereinbaren</button>
 <table class="pt" aria-label="Preise Hyaluron-Filler" style="width: 100%; table-layout: fixed">
 <tbody>
 <tr>
-<th scope="row" style="width: 66%; padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Lippen</span><span style="display: block; font-size: 14px; line-height: 1.5; color: var(--text-weich)">1 Spritze</span></th>
+<th scope="row" style="width: 66%; padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Lippen</span><span style="display: block; font-size: 14px; line-height: 1.5; color: var(--text-weich)">0,7 ml</span></th>
 <td style="width: 34%; padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">350 €</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Lippen</span><span style="display: block; font-size: 14px; line-height: 1.5; color: var(--text-weich)">1 ml</span></th>
+<td style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; text-align: right; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: #2A2A2A">390 €</td>
 </tr>
 <tr>
 <th scope="row" style="padding: 14px 0; border-top: 1px solid var(--linie); vertical-align: top; padding-right: 12px; text-align: left; font-weight: 400"><span style="display: block; font-size: 16px; line-height: 1.5; color: #2A2A2A">Kinn, Wangen, Nasolabial- oder Marionettenfalten</span><span style="display: block; font-size: 14px; line-height: 1.5; color: var(--text-weich)">1 ml</span></th>

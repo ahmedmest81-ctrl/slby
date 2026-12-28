@@ -7,6 +7,17 @@
   knopf.addEventListener('click', () => menue(!kopf.classList.contains('menue-offen')));
   $('#hauptmenue').addEventListener('click', (e) => { if (e.target.closest('a')) menue(false); });
 
+  // Hintergrund umschalten (Sand / Graubeige), nur zum Vergleichen im Entwurf
+  const wahl = [...document.querySelectorAll('[data-grund-wahl]')], wurzel = document.documentElement;
+  const grund = (g) => {
+    if (g === 'graubeige') wurzel.dataset.grund = g; else delete wurzel.dataset.grund;
+    wahl.forEach((b) => b.setAttribute('aria-pressed', b.dataset.grundWahl === g));
+    $('meta[name=theme-color]').content = g === 'graubeige' ? '#DAD6CD' : '#EADED2';
+    try { localStorage.setItem('grund', g); } catch (e) {}
+  };
+  grund(wurzel.dataset.grund || 'sand');
+  wahl.forEach((b) => b.addEventListener('click', () => grund(b.dataset.grundWahl)));
+
   // Preisliste: Gruppen auf- und zuklappen
   const bars = [...document.querySelectorAll('.preis-bar')], alle = $('#preise-alle');
   const offen = (b) => b.getAttribute('aria-expanded') === 'true';
