@@ -109,7 +109,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* Drei Schwerpunkte: drei Einträge links, ein großes Bild rechts bis an den Rand */
 .themen{padding-block:26px var(--luft)}
 .themen-liste{position:relative;margin-top:26px;padding-right:calc(43% + var(--spalt)*1.5);min-height:clamp(480px,46vw,760px);display:grid;align-content:stretch}
-.thema{padding:clamp(24px,2.6vw,40px) 0;display:grid;align-content:center;border-top:1px solid var(--linie)}
+.thema{padding:clamp(24px,2.6vw,40px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,35%);grid-template-rows:auto 1fr auto;column-gap:var(--spalt);align-content:center;border-top:1px solid var(--linie)}
 .thema h3{font-size:var(--t-2);font-weight:350;line-height:1.12;letter-spacing:-.018em}
 .thema h3 a{text-decoration:none}
 .thema-ort{margin-top:2px}
@@ -117,6 +117,10 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* Das Bild bleibt neben der Liste stehen, wenn sie sich öffnet */
 .bildspalte{position:absolute;inset:0 calc(var(--rand)*-1) 0 auto;width:calc(43% + var(--rand))}
 .thema .bild{position:sticky;top:var(--oben);height:min(clamp(480px,46vw,760px),calc(100vh - var(--oben)))}
+/* Foto des Standorts, steht still */
+.ortsbild{grid-area:1/2/3/3;aspect-ratio:4/3;overflow:hidden}.ortsbild img{width:100%;height:100%;object-fit:cover}
+.ortsbild-dermatologie img{object-position:50% 16%}.ortsbild-allgemeinmedizin img{object-position:64% 50%}
+.thema .leistung{grid-column:1/-1}
 /* Leistungen je Schwerpunkt, zum Öffnen */
 .leistung{margin-top:16px;border-top:0}
 .leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px;font-weight:600}
@@ -242,6 +246,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .hero-unten .aktionen{order:5;margin-block:20px 26px}.hero-unten .aktionen .link{display:none}
   .themen-liste{padding-right:0;min-height:0;display:block}
   .thema{display:flex;flex-direction:column;padding-block:28px}.thema:first-child{border-top:0;padding-top:0}.thema:last-child{padding-bottom:0}
+  .ortsbild{margin:14px 0 8px;aspect-ratio:3/2}
   .bildspalte{order:-1;position:static;width:auto;margin:0 calc(var(--rand)*-1) 20px}
   .thema .bild{position:relative;top:0;height:auto;aspect-ratio:1;max-height:560px}
   .person{display:block}.person > * + *{margin-top:28px}
