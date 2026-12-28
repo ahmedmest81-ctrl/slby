@@ -105,18 +105,13 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .hero-unten{position:absolute;left:var(--rand);top:calc(var(--h)*.687 + var(--s)*.72);width:min(27.5em,calc(var(--k) - var(--rand) - 40px))}
 .hero-unten .aktionen{margin-top:clamp(12px,2.2vh,26px)}
 
-/* Drei Schwerpunkte: links Text und Leistungen, rechts das Foto des Standorts */
+/* Drei Schwerpunkte: Name links, Text und Leistungen rechts */
 .themen{padding-block:26px var(--luft)}
 .themen-liste{margin-top:26px}
-.thema{padding:clamp(24px,2.6vw,40px) 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(28px,5vw,80px);border-top:1px solid var(--linie)}
+.thema{padding:clamp(26px,3vw,46px) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--spalt);border-top:1px solid var(--linie)}
+.thema:last-child{border-bottom:1px solid var(--linie)}
 .thema h3{font-size:var(--t-2);font-weight:350;line-height:1.12;letter-spacing:-.018em}
-.thema h3 a{text-decoration:none}
-.thema-ort{margin-top:2px}
-.thema-text{max-width:31em;margin-top:6px;color:var(--stein)}
-/* Foto des Standorts, steht still */
-.ortsbild{grid-area:1/2/4/3;align-self:start;aspect-ratio:3/2;overflow:hidden}.ortsbild img{width:100%;height:100%;object-fit:cover}
-.ortsbild-dermatologie img{object-position:50% 16%}.ortsbild-allgemeinmedizin img{object-position:64% 50%}
-.thema-kopf,.thema-text,.thema .leistung{grid-column:1}
+.thema-text{max-width:33em;margin-top:.45em;color:var(--stein)}
 /* Leistungen je Schwerpunkt, zum Öffnen */
 .leistung{margin-top:16px;border-top:0}
 .leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px;font-weight:600}
@@ -234,8 +229,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .hero-unten p{margin-top:16px;max-width:27em}
   .hero-oben{position:static;width:auto;order:4;margin-top:10px;display:block}.hero-oben ul{display:none}.hero-oben p{padding:0}
   .hero-unten .aktionen{order:5;margin-block:20px 26px}.hero-unten .aktionen .link{display:none}
-  .thema{display:flex;flex-direction:column;padding-block:28px}.thema:last-child{padding-bottom:0}
-  .ortsbild{margin:14px 0 8px;aspect-ratio:3/2}
+  .thema{display:flex;flex-direction:column;padding-block:28px}
   .person{display:block}.person > * + *{margin-top:28px}
   .kontakt{grid-template-columns:minmax(0,1fr);gap:44px}
   .kontakt .aktionen{flex-direction:column;align-items:flex-start}

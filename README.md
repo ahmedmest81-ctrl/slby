@@ -10,7 +10,7 @@ Wand und Fotografie treffen sich an einer harten Linie, und der Titel „Medizin
 - `css/site.css`: Schriften, Variablen (Farben, Schriftgrößen, Raum, Bewegung), Bausteine, Abschnitte
 - `js/site.js`: Kopfzeile, Handymenü, Aufklappen, Terminfenster. Ohne JavaScript sind alle Texte und Preise offen
 - `fonts/`: Source Serif 4 und Source Sans 3 (SIL Open Font License)
-- `img/`: `skulptur*.webp` und `ort-*.webp` sind aus den Originalen `hero-skulptur.webp`, `karlskirche.webp`, `kompetenzzentrum.webp` und `oberlaa.webp` erstellt
+- `img/`: `skulptur*.webp` ist aus `hero-skulptur.webp` erstellt; `karlskirche.webp`, `kompetenzzentrum.webp` und `oberlaa.webp` sind derzeit nicht eingebunden
 
 Die Seite ist auf `noindex` gestellt und bleibt das bis zur Freigabe.
 
