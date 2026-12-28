@@ -14,7 +14,8 @@
   --wand:#E8E0D5;        /* matter Putz, Seitenhintergrund */
   --papier:#F3EDE4;      /* hellere Fläche */
   --nacht:#14212E;       /* Mitternachtsblau: Knöpfe und Abschluss */
-  --kaschmir:#BDB2A5;    /* Kaschmirgrau: Kopfzeile und hinter der Skulptur */
+  --kaschmir:#BDB2A5;    /* Kaschmirgrau hinter der Skulptur */
+  --steingrau:#302D2A;   /* Kopfzeile */
   --tinte:#1E2329;       /* Text */
   --stein:#5A534B;       /* ruhiger Text */
   --messing:#745A2B;     /* nur Ziffern und Zeichen */
@@ -78,8 +79,9 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 
 /* 5 ---------- Kopfzeile */
-.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--kaschmir);transition:height .4s var(--kurve)}
-.kopf::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:#93877A}
+.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--steingrau);color:var(--hell);transition:height .4s var(--kurve)}
+/* Blau wäre auf dem dunklen Grau kaum zu sehen, deshalb ist der Knopf in der Kopfzeile hell */
+@media (min-width:820px){.kopf .knopf{border-color:var(--hell);background:var(--hell);color:var(--steingrau)}.kopf .knopf:hover{background:transparent;color:var(--hell)}}
 .kopf.kompakt{height:var(--oben)}
 .marke{display:flex;align-items:center;gap:13px;text-decoration:none;white-space:nowrap}
 .wortmarke{font:400 1.375rem/1 var(--serif);letter-spacing:-.01em}
@@ -203,7 +205,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:1000px){
   :root{--kopf:68px;--oben:60px}
   .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font-weight:600}
-  .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--putz);background-blend-mode:soft-light;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+  .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--putz);background-blend-mode:soft-light;color:var(--tinte);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
   .kompakt .menue{top:var(--oben)}
   .menue-offen .menue{visibility:visible;opacity:1}.menue-offen{overflow:hidden}
   .menue nav{flex-direction:column;align-items:stretch;gap:0}
