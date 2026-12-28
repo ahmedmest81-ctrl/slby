@@ -16,7 +16,7 @@
   --nacht:#56382B;       /* tiefe Bronze: Abschluss */
   --petrol:#57666D;      /* Petrol S491 (Tikkurila): alle Knöpfe */
   --kaschmir:#BDB2A5;    /* Kaschmirgrau hinter der Skulptur */
-  --bronze:#7A5748;      /* Kupferbronze, Kopfzeile */
+  --bronze:#7A5748;      /* Kupferbronze, Kopfzeile, ohne Lichtreflex */
   --tinte:#1E2329;       /* Text */
   --stein:#5A534B;       /* ruhiger Text */
   --messing:#745A2B;     /* nur Ziffern und Zeichen */
@@ -80,9 +80,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 
 /* 5 ---------- Kopfzeile */
-.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;--glanz:101%;--glanzbreite:26%;background:url(../img/bronze.webp) 0 0/512px 256px repeat,radial-gradient(ellipse var(--glanzbreite) 175% at var(--glanz) -25%,rgba(255,226,204,.62),rgba(255,224,200,.24) 45%,rgba(255,224,200,0)),linear-gradient(#866354,#7A5748 45%,#623F2F),var(--bronze);background-blend-mode:soft-light,normal,normal,normal;box-shadow:inset 0 1px rgba(255,228,208,.34),inset 0 -1px rgba(45,24,15,.45);color:#FFFCF7;transition:height .4s var(--kurve)}
-/* Auf Bronze hebt eine feine helle Linie den Petrol-Knopf ab */
-@media (min-width:1001px){.kopf .knopf{border-color:rgba(243,237,228,.55)}.kopf .knopf:hover{border-color:var(--hell);background:var(--hell);color:var(--tinte)}}
+.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:url(../img/bronze.webp) 0 0/512px 256px repeat,var(--bronze);background-blend-mode:soft-light;color:#FFFCF7;transition:height .4s var(--kurve)}
 .kopf.kompakt{height:var(--oben)}
 .marke{display:flex;align-items:center;gap:13px;text-decoration:none;white-space:nowrap}
 .marke .monogramm{width:51px;height:51px}
@@ -94,6 +92,8 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .menue nav a:hover{background-size:100% 1px}
 .menue .knopf{min-height:46px;padding:8px 22px}
 .menue-tel,.menue-knopf{display:none}
+/* Der Terminknopf steht nur im aufgeklappten Menü, nicht in der Leiste */
+@media (min-width:1001px){.menue-termin{display:none}}
 
 /* 6 ---------- Abschnitte */
 /* Hero: alle Maße hängen an der Höhe --h, damit Titel und Bild zueinander passen */
@@ -207,7 +207,6 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 }
 @media (max-width:1000px){
   :root{--kopf:68px;--oben:60px}
-  .kopf{--glanz:103%;--glanzbreite:36%}
   .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font:400 1.25rem/1.2 var(--serif);font-variation-settings:"opsz" 30;letter-spacing:-.008em}
   .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--putz);background-blend-mode:soft-light;color:var(--tinte);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
   .kompakt .menue{top:var(--oben)}
