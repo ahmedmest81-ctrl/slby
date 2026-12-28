@@ -106,21 +106,18 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .hero-unten{position:absolute;left:var(--rand);top:calc(var(--h)*.687 + var(--s)*.72);width:min(27.5em,calc(var(--k) - var(--rand) - 40px))}
 .hero-unten .aktionen{margin-top:clamp(12px,2.2vh,26px)}
 
-/* Drei Schwerpunkte: drei Einträge links, ein großes Bild rechts bis an den Rand */
+/* Drei Schwerpunkte: links Text und Leistungen, rechts das Foto des Standorts */
 .themen{padding-block:26px var(--luft)}
-.themen-liste{position:relative;margin-top:26px;padding-right:calc(43% + var(--spalt)*1.5);min-height:clamp(480px,46vw,760px);display:grid;align-content:stretch}
-.thema{padding:clamp(24px,2.6vw,40px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,35%);grid-template-rows:auto 1fr auto;column-gap:var(--spalt);align-content:center;border-top:1px solid var(--linie)}
+.themen-liste{margin-top:26px}
+.thema{padding:clamp(24px,2.6vw,40px) 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(28px,5vw,80px);border-top:1px solid var(--linie)}
 .thema h3{font-size:var(--t-2);font-weight:350;line-height:1.12;letter-spacing:-.018em}
 .thema h3 a{text-decoration:none}
 .thema-ort{margin-top:2px}
 .thema-text{max-width:31em;margin-top:6px;color:var(--stein)}
-/* Das Bild bleibt neben der Liste stehen, wenn sie sich öffnet */
-.bildspalte{position:absolute;inset:0 calc(var(--rand)*-1) 0 auto;width:calc(43% + var(--rand))}
-.thema .bild{position:sticky;top:var(--oben);height:min(clamp(480px,46vw,760px),calc(100vh - var(--oben)))}
 /* Foto des Standorts, steht still */
-.ortsbild{grid-area:1/2/3/3;aspect-ratio:4/3;overflow:hidden}.ortsbild img{width:100%;height:100%;object-fit:cover}
+.ortsbild{grid-area:1/2/4/3;align-self:start;aspect-ratio:3/2;overflow:hidden}.ortsbild img{width:100%;height:100%;object-fit:cover}
 .ortsbild-dermatologie img{object-position:50% 16%}.ortsbild-allgemeinmedizin img{object-position:64% 50%}
-.thema .leistung{grid-column:1/-1}
+.thema-kopf,.thema-text,.thema .leistung{grid-column:1}
 /* Leistungen je Schwerpunkt, zum Öffnen */
 .leistung{margin-top:16px;border-top:0}
 .leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px;font-weight:600}
@@ -244,11 +241,8 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .hero-unten p{margin-top:16px;max-width:27em}
   .hero-oben{position:static;width:auto;order:4;margin-top:10px;display:block}.hero-oben ul{display:none}.hero-oben p{padding:0}
   .hero-unten .aktionen{order:5;margin-block:20px 26px}.hero-unten .aktionen .link{display:none}
-  .themen-liste{padding-right:0;min-height:0;display:block}
-  .thema{display:flex;flex-direction:column;padding-block:28px}.thema:first-child{border-top:0;padding-top:0}.thema:last-child{padding-bottom:0}
+  .thema{display:flex;flex-direction:column;padding-block:28px}.thema:last-child{padding-bottom:0}
   .ortsbild{margin:14px 0 8px;aspect-ratio:3/2}
-  .bildspalte{order:-1;position:static;width:auto;margin:0 calc(var(--rand)*-1) 20px}
-  .thema .bild{position:relative;top:0;height:auto;aspect-ratio:1;max-height:560px}
   .person{display:block}.person > * + *{margin-top:28px}
   .orte{display:block}.ort{margin-top:56px;display:block}.orte h2{margin:0}
   .ort-a .bild,.ort-c .bild{width:calc(100% + var(--rand));margin-left:calc(var(--rand)*-1);aspect-ratio:3/2}
@@ -278,7 +272,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   :root{--vorschau:74px}.hero-unten p{margin-top:12px}.hero-oben{margin-top:8px}.hero-unten .aktionen{margin-block:16px 20px}
   .hero-oben p{font-size:1.1rem}
   .themen{padding-top:18px}.themen-liste{margin-top:18px}
-  .thema:not(:first-child){padding-top:22px}.thema:not(:last-child){padding-bottom:22px}
+  .thema{padding-top:22px}.thema:not(:last-child){padding-bottom:22px}
   .klappe button{min-height:52px;padding-block:13px}.zeichen{transform:scale(.88)}
   .tarif th,.tarif td{padding-block:12px}.wissen dl div{padding-block:13px}
   .ort{margin-top:46px}.ort-b .bild{width:62%}
@@ -294,8 +288,8 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .hero-bild img{transform-origin:72% 45%}.kontakt img{transform-origin:100% 100%}
   @supports (animation-timeline:view()){
     @keyframes naeher{from{scale:1}to{scale:var(--zoom,1.08)}}
-    .thema .bild,.kontakt{view-timeline:--foto block}
-    .thema .bild img,.kontakt img{animation:naeher linear both;animation-timeline:--foto}
+    .kontakt{view-timeline:--foto block}
+    .kontakt img{animation:naeher linear both;animation-timeline:--foto}
     .hero-bild img{--zoom:1.06;animation:naeher linear both;animation-timeline:scroll(root);animation-range:0 100svh}
   }
   #termin[open]{animation:fenster .35s var(--kurve)}@keyframes fenster{from{opacity:0;transform:translateY(14px)}}

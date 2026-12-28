@@ -34,7 +34,7 @@
 
   // Fotos kommen beim Scrollen kaum merklich näher (nur für Browser ohne CSS-Scroll-Animationen)
   if (!CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const fotos = $$('.hero-bild img, .thema .bild img, .kontakt img').map((bild) => ({ bild, rahmen: bild.parentElement, held: !!bild.closest('.hero-bild') }));
+    const fotos = $$('.hero-bild img, .kontakt img').map((bild) => ({ bild, rahmen: bild.parentElement, held: !!bild.closest('.hero-bild') }));
     let wartet = false;
     const naeher = () => {
       wartet = false;
