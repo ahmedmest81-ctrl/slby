@@ -32,10 +32,12 @@
   addEventListener('hashchange', zeige); zeige();
   $$('a[href^="#preis-"]').forEach((a) => a.addEventListener('click', () => { setze($(a.getAttribute('href') + ' button'), true); beschrifte(); }));
 
-  // Schwerpunkte: das Bild folgt der Zeile unter Maus oder Tastatur
-  const themen = $$('.thema');
-  const waehle = (t) => themen.forEach((x) => x.classList.toggle('aktiv', x === t));
-  themen.forEach((t) => { t.addEventListener('pointerenter', () => waehle(t)); t.addEventListener('focusin', () => waehle(t)); });
+  // Schwerpunkte liegen beim Scrollen übereinander: ein mit der Tastatur erreichtes Blatt nach oben holen
+  const liste = $('.themen-liste'), blaetter = $$('.thema');
+  blaetter.forEach((t, i) => t.addEventListener('focusin', (e) => {
+    if (!e.target.matches(':focus-visible') || getComputedStyle(t).position !== 'sticky') return;
+    scrollTo({ top: liste.getBoundingClientRect().top + scrollY + i * t.offsetHeight - parseFloat(getComputedStyle(t).top), behavior: 'instant' });
+  }));
 
   // Fotos kommen beim Scrollen kaum merklich näher (nur für Browser ohne CSS-Scroll-Animationen)
   if (!CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
