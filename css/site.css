@@ -11,10 +11,10 @@
   --wand-schatten:#DCCEC1; /* Schattenseite der Wand: geschlossene Preisleisten */
   --linie:#CDBCAC;
   --text:#2A2A2A; --text-weich:#544F49; --gold-text:#6A4F18;
-  --blau:#172738;
-  --gold:linear-gradient(100deg,#8A6A2B 0%,#C9A55A 28%,#F0DDA0 48%,#C29A4B 68%,#8A6A2B 100%);
-  --gold-senkrecht:linear-gradient(180deg,#8A6A2B 0%,#C9A55A 28%,#F0DDA0 48%,#C29A4B 68%,#8A6A2B 100%);
-  --gold-linie:linear-gradient(90deg,#8A6A2B 0%,#C29A4B 22%,#F0DDA0 50%,#C29A4B 78%,#8A6A2B 100%);
+  --blau:linear-gradient(160deg,#101C29 0%,#172738 38%,#22394F 50%,#18293A 62%,#0F1A26 100%) #172738;
+  --gold:linear-gradient(#B8964A,#B8964A);
+  --gold-senkrecht:linear-gradient(#B8964A,#B8964A);
+  --gold-linie:linear-gradient(#B8964A,#B8964A);
   --stahl:linear-gradient(#2C4760,#2C4760);
 }
 html{scroll-behavior:smooth;scroll-padding-top:125px;-webkit-text-size-adjust:100%}
