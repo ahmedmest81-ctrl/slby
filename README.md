@@ -1,20 +1,26 @@
 # Website Dr. Ahmad Sleiby (Demo)
 
-Statische Demo in Sandton (#EADED2, Wandfarbe) oder mattem Graubeige (#DAD6CD), umschaltbar unter der Kopfzeile, dazu Tiefblau und Gold. Kein Build-Schritt: `index.html` im Browser öffnen oder über GitHub Pages ausliefern.
+Statische Website ohne Build-Schritt: `index.html` im Browser öffnen oder über GitHub Pages ausliefern. Keine externen Abhängigkeiten.
 
-- `index.html`: Inhalt der Seite
-- `css/site.css`: Farben (Variablen ganz oben), Kopfzeile, Preisliste, Handy-Ansicht
-- `js/site.js`: Menü, Preisliste, Terminfenster
-- `img/`, `fonts/`: Bilder und selbst gehostete Schriften (Source Sans 3, Source Serif 4, SIL Open Font License)
+## Leitidee: Die Kante
 
-Die Seite ist auf `noindex` gestellt, damit Suchmaschinen sie nicht aufnehmen.
+Wand und Fotografie treffen sich an einer harten Linie, und der Titel „Medizin trifft Ästhetik.“ geht darüber hinweg: dunkel auf der Wand, hell im Schatten der Skulptur. Die Wand ist matter Putz und steht beim Scrollen still.
 
-## Offen vor dem Livegang
+- `index.html`: Inhalt
+- `css/site.css`: Schriften, Variablen (Farben, Schriftgrößen, Raum, Bewegung), Bausteine, Abschnitte
+- `js/site.js`: Kopfzeile, Handymenü, Aufklappen, Terminfenster. Ohne JavaScript sind alle Texte und Preise offen
+- `fonts/`: Source Serif 4 und Source Sans 3 (SIL Open Font License)
+- `img/`: `skulptur*.webp`, `detail-*.webp` und `ort-*.webp` sind aus den Originalen `hero-skulptur.webp`, `karlskirche.webp`, `kompetenzzentrum.webp` und `oberlaa.webp` erstellt
 
-- Hintergrundfarbe festlegen und den Umschalter `.grund-wahl` entfernen
-- Calendly-Link und haelsi-Buchungslink
+Die Seite ist auf `noindex` gestellt und bleibt das bis zur Freigabe.
+
+## Unbestätigt oder offen
+
+- Vorgeschlagene Texte, die Dr. Sleiby freigeben muss: „Gute ästhetische Medizin beginnt mit Zuhören.“ samt Absatz, der Einleitungssatz oben und „Ich nehme mir Zeit für Sie.“
+- Calendly-Link und Buchungslink für Allgemeinmedizin; gilt +43 1 941 85 49 auch für Allgemeinmedizin?
+- Genaue Anschrift des Privatambulatoriums in Oberlaa und des Kompetenzzentrums
+- Porträt von Dr. Sleiby, Fotos der eigenen Praxis, größere Fassung der Skulptur
+- Bildrechte, Zustimmung des Kompetenzzentrums zu Name und Foto
 - Impressum, Datenschutz, Barrierefreiheit
-- Englische und arabische Fassung
-- Angaben in eckigen Klammern (Sprachen, Abrechnung, Mitgliedschaften)
-- Bildrechte und Zustimmung des Kompetenzzentrums
 - Werbliche Formulierungen (z. B. „Botox“) mit der Ärztekammer klären
+- Englische und arabische Fassung

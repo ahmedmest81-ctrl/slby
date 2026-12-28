@@ -1,34 +1,49 @@
 {
-  const $ = (s) => document.querySelector(s);
+  const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
+  const wurzel = document.documentElement, kopf = $('#kopf');
 
-  // Handymenü
-  const kopf = $('.site-header'), knopf = $('#menue-knopf');
-  const menue = (offen) => { kopf.classList.toggle('menue-offen', offen); knopf.setAttribute('aria-expanded', offen); knopf.textContent = offen ? 'Schließen' : 'Menü'; };
-  knopf.addEventListener('click', () => menue(!kopf.classList.contains('menue-offen')));
-  $('#hauptmenue').addEventListener('click', (e) => { if (e.target.closest('a')) menue(false); });
+  // Kopfzeile wird beim Scrollen kompakter
+  const kompakt = () => kopf.classList.toggle('kompakt', scrollY > 24);
+  addEventListener('scroll', kompakt, { passive: true }); kompakt();
 
-  // Hintergrund umschalten (Sand / Graubeige), nur zum Vergleichen im Entwurf
-  const wahl = [...document.querySelectorAll('[data-grund-wahl]')], wurzel = document.documentElement;
-  const grund = (g) => {
-    if (g === 'graubeige') wurzel.dataset.grund = g; else delete wurzel.dataset.grund;
-    wahl.forEach((b) => b.setAttribute('aria-pressed', b.dataset.grundWahl === g));
-    $('meta[name=theme-color]').content = g === 'graubeige' ? '#DAD6CD' : '#EADED2';
-    try { localStorage.setItem('grund', g); } catch (e) {}
+  // Handymenü: deckt die Seite ab, der Rest ist solange nicht erreichbar
+  const knopf = $('#menue-knopf'), rest = $$('main, .nacht'), schmal = matchMedia('(max-width: 1000px)');
+  const menue = (auf) => {
+    wurzel.classList.toggle('menue-offen', auf);
+    knopf.setAttribute('aria-expanded', auf);
+    knopf.textContent = auf ? 'Schließen' : 'Menü';
+    rest.forEach((e) => { e.inert = auf; });
   };
-  grund(wurzel.dataset.grund || 'sand');
-  wahl.forEach((b) => b.addEventListener('click', () => grund(b.dataset.grundWahl)));
+  knopf.addEventListener('click', () => menue(!wurzel.classList.contains('menue-offen')));
+  $('#menue nav').addEventListener('click', (e) => { if (e.target.closest('a')) menue(false); });
+  $('.marke').addEventListener('click', () => menue(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && wurzel.classList.contains('menue-offen')) { menue(false); knopf.focus(); } });
+  schmal.addEventListener('change', () => menue(false));
 
-  // Preisliste: Gruppen auf- und zuklappen
-  const bars = [...document.querySelectorAll('.preis-bar')], alle = $('#preise-alle');
+  // Leistungen und Preise auf- und zuklappen
   const offen = (b) => b.getAttribute('aria-expanded') === 'true';
-  const setze = (b, o) => { b.setAttribute('aria-expanded', o); document.getElementById(b.getAttribute('aria-controls')).hidden = !o; };
-  const beschrifte = () => { alle.textContent = bars.every(offen) ? 'Alle Preise schließen' : 'Alle Preise öffnen'; };
-  bars.forEach((b) => { setze(b, offen(b)); b.addEventListener('click', () => { setze(b, !offen(b)); beschrifte(); }); });
-  alle.addEventListener('click', () => { const o = !bars.every(offen); bars.forEach((b) => setze(b, o)); beschrifte(); });
+  const setze = (b, auf) => b.setAttribute('aria-expanded', auf);
+  const preise = $$('.preise .klappe button'), alle = $('#preise-alle');
+  const beschrifte = () => { alle.textContent = preise.every(offen) ? 'Alle Preise schließen' : 'Alle Preise öffnen'; };
+  $$('.klappe button').forEach((b) => b.addEventListener('click', () => { setze(b, !offen(b)); beschrifte(); }));
+  alle.addEventListener('click', () => { const auf = !preise.every(offen); preise.forEach((b) => setze(b, auf)); beschrifte(); });
+  // Ein Link auf eine Preisgruppe öffnet sie auch
+  const zeige = () => { const b = /^#preis-\d$/.test(location.hash) && $(location.hash + ' button'); if (b) { setze(b, true); beschrifte(); } };
+  addEventListener('hashchange', zeige); zeige();
+  $$('a[href^="#preis-"]').forEach((a) => a.addEventListener('click', () => { setze($(a.getAttribute('href') + ' button'), true); beschrifte(); }));
 
-  // Terminfenster
+  // Schwerpunkte: das Bild folgt der Zeile unter Maus oder Tastatur
+  const themen = $$('.thema');
+  const waehle = (t) => themen.forEach((x) => x.classList.toggle('aktiv', x === t));
+  themen.forEach((t) => { t.addEventListener('pointerenter', () => waehle(t)); t.addEventListener('focusin', () => waehle(t)); });
+
+  // Terminfenster: öffnet sich mit dem passenden Anliegen
   const termin = $('#termin');
-  document.querySelectorAll('[data-termin]').forEach((b) => b.addEventListener('click', () => { menue(false); termin.showModal(); }));
+  $$('[data-termin]').forEach((b) => b.addEventListener('click', () => {
+    if (wurzel.classList.contains('menue-offen')) menue(false);
+    $$('details', termin).forEach((d) => { d.open = d.dataset.anliegen === b.dataset.termin; });
+    termin.showModal();
+  }));
   $('#termin-zu').addEventListener('click', () => termin.close());
-  termin.addEventListener('click', (e) => { if (e.target === termin || e.target.closest('a')) termin.close(); });
+  termin.addEventListener('click', (e) => { if (e.target === termin) termin.close(); });
 }
