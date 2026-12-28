@@ -53,7 +53,6 @@ em{font-style:italic;letter-spacing:-.012em}b{font-weight:600}
 p{text-wrap:pretty}small{font-size:var(--t-klein)}
 a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.fach,.ort,.preise .klappe{scroll-margin-top:28px}
 .rand{padding-inline:var(--rand)}
 .sprung{position:fixed;z-index:60;left:12px;top:-80px;padding:12px 18px;background:var(--nacht);color:var(--hell)}
 .sprung:focus{top:12px}
@@ -115,7 +114,17 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .thema h3 a{text-decoration:none}
 .thema-ort{margin-top:2px}
 .thema-text{max-width:31em;margin-top:6px;color:var(--stein)}
-.thema .bild{position:absolute;top:0;right:calc(var(--rand)*-1);width:calc(43% + var(--rand));height:100%}
+/* Das Bild bleibt neben der Liste stehen, wenn sie sich öffnet */
+.bildspalte{position:absolute;inset:0 calc(var(--rand)*-1) 0 auto;width:calc(43% + var(--rand))}
+.thema .bild{position:sticky;top:var(--oben);height:min(clamp(480px,46vw,760px),calc(100vh - var(--oben)))}
+/* Leistungen je Schwerpunkt, zum Öffnen */
+.leistung{margin-top:16px;border-top:0}
+.leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px;font-weight:600}
+.leistung ul{padding:10px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px var(--spalt)}
+.leistung h4{margin-bottom:4px;font-size:clamp(1.1875rem,1.45vw,1.375rem);line-height:1.25}
+.leistung ul p,.leistung li li,.leistung-schluss{color:var(--stein)}.leistung li a{color:var(--tinte)}
+.leistung li ul{padding:0;display:block}.leistung li li + li{margin-top:6px}
+.leistung-schluss{margin:20px 0 6px}
 
 /* Über mich */
 .person{padding-bottom:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,60px) var(--spalt)}
@@ -126,23 +135,8 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .person dl div{padding:11px 0;display:grid;grid-template-columns:8em minmax(0,1fr);gap:0 16px;border-top:1px solid var(--linie)}
 .person dt{color:var(--stein)}
 
-/* Leistungen: Name links, Text öffnet sich rechts daneben */
-.leistungen{padding-block:var(--luft);background:var(--papier)}
-.fach{margin-top:clamp(56px,6.5vw,100px)}
-/* Rangfolge: Abschnitt, Fach, Behandlung, Text. Jede Stufe ist deutlich kleiner als die darüber */
-.fach > h3{margin-bottom:clamp(14px,1.6vw,24px);font-size:clamp(1.9375rem,3.3vw,3.125rem);font-weight:350;line-height:1.1;letter-spacing:-.02em}
-.fach-liste > .klappe:first-child{border-top-color:var(--tinte)}
-.zeile{position:relative}
-.zeile button{padding-right:0}
-.zeile h4{font-size:clamp(1.3125rem,1.75vw,1.625rem);line-height:1.25;letter-spacing:-.008em}
-.zeile .klappe-inhalt > div{max-width:34em}
-.zeile .klappe-inhalt > div::after{content:"";display:block;height:24px}
-.zeile li + li{margin-top:8px}
-.fach-schluss{padding-top:20px;border-top:1px solid var(--linie);color:var(--stein)}
-.fach-liste > .klappe:last-child{border-bottom:1px solid var(--linie)}
-
 /* Preise */
-.preise{padding-block:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px var(--spalt)}
+.preise{padding-block:var(--luft);background:var(--papier);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px var(--spalt)}
 .preise-kopf{grid-column:1/5;align-self:start;position:sticky;top:118px}
 .preise-kopf p{margin:22px 0 14px;max-width:22em}
 .preise-liste{grid-column:6/-1}
@@ -169,7 +163,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .wissen dt{font-family:var(--serif);font-size:1.1em}.wissen dd{color:var(--stein)}.wissen dd b{color:var(--tinte)}
 
 /* Standorte: drei Formate, drei Bezirke */
-.orte{padding-bottom:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,7vw,112px) var(--spalt)}
+.orte{padding-block:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,7vw,112px) var(--spalt)}
 .orte h2{grid-column:1/-1;margin-bottom:calc(clamp(56px,7vw,112px)*-.42)}
 .ort-a{grid-column:1/8}.ort-b{grid-column:9/-1;margin-top:clamp(0px,5vw,84px)}.ort-c{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}
 .ort-a .bild{aspect-ratio:900/472}.ort-b .bild{aspect-ratio:4/5}.ort-c .bild{grid-column:1/9;aspect-ratio:1000/361}.ort-c .ort-text{grid-column:9/-1;padding-top:0}
@@ -229,18 +223,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .preise-kopf{grid-column:1/-1;position:static}.preise-liste{grid-column:1/-1}
   .ort-c{display:block}.ort-c .ort-text{padding-top:20px}
 }
-@media (min-width:820px){
-  /* Leistungen: Name links, Text öffnet sich rechts daneben, die ganze Zeile ist klickbar */
-  .zeile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-  .zeile h4 button{min-height:70px;padding:19px 24px 19px 0;justify-content:flex-start}
-  .zeile h4 button::before{content:"";position:absolute;inset:0}
-  .zeile .zeichen{position:absolute;right:0;top:26px}
-  .zeile .klappe-inhalt{position:relative;padding-right:56px;pointer-events:none}.zeile .klappe-inhalt a{pointer-events:auto}
-  .zeile .klappe-inhalt > div::before{content:"";display:block;height:20px}
-  .fach-schluss{padding-left:50%}
-}
 @media (max-width:819px){
-  .zeile button{min-height:60px;padding-block:15px}
   /* Eigener Aufbau fürs Handy: Bild oben, erste Titelzeile im Schatten unter dem Kinn, zweite auf der Wand */
   .hero{--s:calc((77vw - var(--rand))/8.73*.9);height:auto;min-height:min(calc(100svh - var(--kopf) - var(--vorschau)),calc(97vw + 222px))}
   /* Das Foto füllt, was der Text übrig lässt; es hängt am unteren Rand, damit der Titel immer im Schatten liegt */
@@ -259,9 +242,9 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .hero-unten .aktionen{order:5;margin-block:20px 26px}.hero-unten .aktionen .link{display:none}
   .themen-liste{padding-right:0;min-height:0;display:block}
   .thema{display:flex;flex-direction:column;padding-block:28px}.thema:first-child{border-top:0;padding-top:0}.thema:last-child{padding-bottom:0}
-  .thema .bild{order:-1;position:static;width:auto;height:auto;margin:0 calc(var(--rand)*-1) 20px;aspect-ratio:1;max-height:560px}
+  .bildspalte{order:-1;position:static;width:auto;margin:0 calc(var(--rand)*-1) 20px}
+  .thema .bild{position:relative;top:0;height:auto;aspect-ratio:1;max-height:560px}
   .person{display:block}.person > * + *{margin-top:28px}
-  .zeile .klappe-inhalt > div{max-width:none}
   .orte{display:block}.ort{margin-top:56px;display:block}.orte h2{margin:0}
   .ort-a .bild,.ort-c .bild{width:calc(100% + var(--rand));margin-left:calc(var(--rand)*-1);aspect-ratio:3/2}
   .ort-c img{object-position:62% 50%}
@@ -291,9 +274,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .hero-oben p{font-size:1.1rem}
   .themen{padding-top:18px}.themen-liste{margin-top:18px}
   .thema:not(:first-child){padding-top:22px}.thema:not(:last-child){padding-bottom:22px}
-  .fach{margin-top:46px}.fach > h3{font-size:2rem}.zeile h4{font-size:1.4rem}
-  .klappe button{min-height:52px;padding-block:13px}.zeile button{min-height:52px;padding-block:12px}.zeichen{transform:scale(.88)}
-  .zeile .klappe-inhalt > div::after{height:18px}.preise-liste .klappe-inhalt > div::after{height:20px}
+  .klappe button{min-height:52px;padding-block:13px}.zeichen{transform:scale(.88)}
   .tarif th,.tarif td{padding-block:12px}.wissen dl div{padding-block:13px}
   .ort{margin-top:46px}.ort-b .bild{width:62%}
   .kontakt{padding-block:76px 76vw}.kontakt img{width:98vw}.kontakt > p{margin:20px 0 26px}

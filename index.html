@@ -20,7 +20,7 @@
   <button type="button" class="menue-knopf" id="menue-knopf" aria-expanded="false" aria-controls="menue">Menü</button>
   <div class="menue" id="menue">
     <nav aria-label="Hauptnavigation">
-      <a href="#leistungen">Leistungen</a>
+      <a href="#schwerpunkte">Leistungen</a>
       <a href="#preise">Preise</a>
       <a href="#person">Über mich</a>
       <a href="#standorte">Standorte</a>
@@ -53,7 +53,7 @@
       <p>Ästhetische Medizin mit einem Blick für natürliche Proportionen, Individualität und das, was Sie ausmacht.</p>
       <div class="aktionen">
         <button type="button" class="knopf" data-termin="aesthetik">Termin vereinbaren</button>
-        <a class="link" href="#leistungen">Leistungen entdecken</a>
+        <a class="link" href="#schwerpunkte">Leistungen entdecken</a>
       </div>
     </div>
   </section>
@@ -62,27 +62,59 @@
   <section class="themen rand" id="schwerpunkte" aria-labelledby="themen-titel">
     <h2 id="themen-titel">Drei Schwerpunkte</h2>
     <div class="themen-liste">
-        <article class="thema">
+        <article class="thema" id="leistungen-aesthetik">
           <div class="thema-kopf">
-            <h3><a href="#leistungen-aesthetik">Ästhetische Medizin</a></h3>
+            <h3>Ästhetische Medizin</h3>
             <p class="thema-ort"><a class="link" href="#ort-1040">Schwindgasse, 1040 Wien</a></p>
           </div>
           <p class="thema-text">Behandlungen für Hautqualität, Falten, Lippen und Gesichtskonturen, nach ärztlicher Beratung.</p>
-          <div class="bild"><img src="img/detail-blick.webp" alt="Detail der Skulptur: Augenpartie und Wange" width="520" height="650" loading="lazy"></div>
+          <div class="klappe leistung">
+            <div><button type="button" aria-expanded="false" aria-controls="liste-aesthetik">Leistungen ansehen<span class="zeichen" aria-hidden="true"></span></button></div>
+            <div class="klappe-inhalt" id="liste-aesthetik"><div>
+              <ul>
+              <li><h4>Faltenbehandlung</h4><p>Botulinumtoxin (Botox) bei mimischen Falten, Hyaluron-Filler für Volumen und Kontur.</p><p><a class="link" href="#preis-1">Preise Mimikfalten</a></p></li>
+              <li><h4>Lippenbehandlung</h4><p>Hyaluron-Filler zur Betonung der Lippenkontur und zum dezenten Volumenaufbau.</p><p><a class="link" href="#preis-2">Preise Hyaluron-Filler</a></p></li>
+              <li><h4>Hautqualität &amp; Hautverjüngung</h4><p>Skinbooster, Polynukleotide, Kollagen-Biostimulation, Microneedling oder Eigenplasma (PRP).</p><p><a class="link" href="#preis-3">Preise Hautqualität</a></p></li>
+              <li><h4>Gesichtskonturen</h4><p>Hyaluron-Filler für Kinn, Wangen und Kieferlinie, Nefertiti-Lift für Hals und Kieferlinie.</p><p><a class="link" href="#preis-2">Preise Hyaluron-Filler</a></p></li>
+              <li><h4>Haarausfall</h4><p>Eigenplasma (PRP) für die Kopfhaut.</p><p><a class="link" href="#preis-4">Preise Eigenplasma (PRP)</a></p></li>
+              <li><h4>Medizinische Botulinumtoxin-Be&shy;handlungen</h4><ul><li><b>Chronische Migräne.</b> Behandlung nach entsprechender Diagnostik und individueller Indikationsstellung.</li><li><b>Hyperhidrose.</b> Behandlung übermäßigen Schwitzens.</li></ul><p><a class="link" href="#preis-5">Preise Medizinische Behandlungen</a></p></li>
+              </ul>
+            <p class="leistung-schluss">Welche Behandlung zu Ihnen passt, klären wir in einem persönlichen ärztlichen Beratungsgespräch.</p>
+            </div></div>
+          </div>
+          <div class="bildspalte"><div class="bild"><img src="img/detail-blick.webp" alt="Detail der Skulptur: Augenpartie und Wange" width="520" height="650" loading="lazy"></div></div>
         </article>
-        <article class="thema">
+        <article class="thema" id="leistungen-dermatologie">
           <div class="thema-kopf">
-            <h3><a href="#leistungen-dermatologie">Dermatologie</a></h3>
+            <h3>Dermatologie</h3>
             <p class="thema-ort"><a class="link" href="#ort-1190">Kompetenzzentrum, 1190 Wien</a></p>
           </div>
           <p class="thema-text">Im Rahmen meiner Facharztausbildung für Dermatologie bin ich im Kompetenzzentrum im 19. Bezirk tätig.</p>
+          <div class="klappe leistung">
+            <div><button type="button" aria-expanded="false" aria-controls="liste-dermatologie">Mehr zur Dermatologie<span class="zeichen" aria-hidden="true"></span></button></div>
+            <div class="klappe-inhalt" id="liste-dermatologie"><div>
+              <ul>
+              <li><h4>Ihr Anliegen rund um die Haut</h4><p>Für dermatologische Anliegen und Informationen zur Terminvereinbarung wenden Sie sich bitte an das Kompetenzzentrum.</p></li>
+              </ul>
+            </div></div>
+          </div>
         </article>
-        <article class="thema">
+        <article class="thema" id="leistungen-allgemeinmedizin">
           <div class="thema-kopf">
-            <h3><a href="#leistungen-allgemeinmedizin">Allgemein&shy;medizin</a></h3>
+            <h3>Allgemein&shy;medizin</h3>
             <p class="thema-ort"><a class="link" href="#ort-1100">Privatambulatorium, 1100 Wien</a></p>
           </div>
           <p class="thema-text">Ob Beschwerden, Vorsorge oder Fragen zu Ihrer Gesundheit: Ich nehme mir Zeit und begleite Sie bei medizinischen Entscheidungen.</p>
+          <div class="klappe leistung">
+            <div><button type="button" aria-expanded="false" aria-controls="liste-allgemeinmedizin">Leistungen ansehen<span class="zeichen" aria-hidden="true"></span></button></div>
+            <div class="klappe-inhalt" id="liste-allgemeinmedizin"><div>
+              <ul>
+              <li><h4>Medizinische Beratung</h4><p>Zeit für Ihre Beschwerden, gesundheitlichen Fragen und die nächsten sinnvollen Schritte.</p></li>
+              <li><h4>Vorsorge</h4><p>Beratung zu Ihrer persönlichen Vorsorge.</p></li>
+              <li><h4>Ärztliche Begleitung</h4><p>Verständliche Erklärungen und gemeinsame Entscheidungen für Ihre weitere Betreuung.</p></li>
+              </ul>
+            </div></div>
+          </div>
         </article>
     </div>
   </section>
@@ -92,72 +124,6 @@
     <blockquote>„Ich bin in <em>Aleppo</em> groß geworden und habe dort begonnen, Medizin zu studieren.“</blockquote>
     <p class="person-text">Heute bin ich Arzt für Allgemeinmedizin mit Schwerpunkt ästhetische Medizin und in Facharztausbildung für Dermatologie. In allen drei Bereichen arbeite ich gleich: genau hinsehen, zuhören und gemeinsam entscheiden.</p>
     <dl><div><dt>Fachgebiet</dt><dd>Allgemeinmedizin, Ästhetische Medizin</dd></div><div><dt>Ausbildung</dt><dd>In Facharztausbildung für Dermatologie</dd></div><div><dt>Sprachen</dt><dd>Deutsch, Englisch, Arabisch</dd></div></dl>
-  </section>
-
-  <section class="leistungen" id="leistungen" aria-labelledby="leistungen-titel">
-    <div class="rand">
-      <h2 id="leistungen-titel">Leistungen</h2>
-      <div class="fach" id="leistungen-aesthetik">
-        <h3>Ästhetische Medizin</h3>
-        <div class="fach-liste">
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="true" aria-controls="l-aesthetik-1">Faltenbehandlung<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-aesthetik-1"><div><p>Botulinumtoxin (Botox) bei mimischen Falten, Hyaluron-Filler für Volumen und Kontur.</p><p><a class="link" href="#preis-1">Preise Mimikfalten</a></p></div></div>
-          </div>
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="false" aria-controls="l-aesthetik-2">Lippenbehandlung<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-aesthetik-2"><div><p>Hyaluron-Filler zur Betonung der Lippenkontur und zum dezenten Volumenaufbau.</p><p><a class="link" href="#preis-2">Preise Hyaluron-Filler</a></p></div></div>
-          </div>
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="false" aria-controls="l-aesthetik-3">Hautqualität &amp; Hautverjüngung<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-aesthetik-3"><div><p>Skinbooster, Polynukleotide, Kollagen-Biostimulation, Microneedling oder Eigenplasma (PRP).</p><p><a class="link" href="#preis-3">Preise Hautqualität</a></p></div></div>
-          </div>
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="false" aria-controls="l-aesthetik-4">Gesichtskonturen<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-aesthetik-4"><div><p>Hyaluron-Filler für Kinn, Wangen und Kieferlinie, Nefertiti-Lift für Hals und Kieferlinie.</p><p><a class="link" href="#preis-2">Preise Hyaluron-Filler</a></p></div></div>
-          </div>
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="false" aria-controls="l-aesthetik-5">Haarausfall<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-aesthetik-5"><div><p>Eigenplasma (PRP) für die Kopfhaut.</p><p><a class="link" href="#preis-4">Preise Eigenplasma (PRP)</a></p></div></div>
-          </div>
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="false" aria-controls="l-aesthetik-6">Medizinische Botulinumtoxin-Be&shy;handlungen<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-aesthetik-6"><div><ul><li><b>Chronische Migräne.</b> Behandlung nach entsprechender Diagnostik und individueller Indikationsstellung.</li><li><b>Hyperhidrose.</b> Behandlung übermäßigen Schwitzens.</li></ul><p><a class="link" href="#preis-5">Preise Medizinische Behandlungen</a></p></div></div>
-          </div>
-          <p class="fach-schluss">Welche Behandlung zu Ihnen passt, klären wir in einem persönlichen ärztlichen Beratungsgespräch.</p>
-        </div>
-      </div>
-      <div class="fach" id="leistungen-dermatologie">
-        <h3>Dermatologie</h3>
-        <div class="fach-liste">
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="false" aria-controls="l-dermatologie-1">In Facharzt&shy;ausbildung für Dermatologie<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-dermatologie-1"><div><p>Meine dermatologische Tätigkeit erfolgt im Rahmen meiner Facharztausbildung im Kompetenzzentrum im 19. Wiener Bezirk.</p></div></div>
-          </div>
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="false" aria-controls="l-dermatologie-2">Ihr Anliegen rund um die Haut<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-dermatologie-2"><div><p>Für dermatologische Anliegen und Informationen zur Terminvereinbarung wenden Sie sich bitte an das Kompetenzzentrum.</p></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="fach" id="leistungen-allgemeinmedizin">
-        <h3>Allgemein&shy;medizin</h3>
-        <div class="fach-liste">
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="false" aria-controls="l-allgemeinmedizin-1">Medizinische Beratung<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-allgemeinmedizin-1"><div><p>Zeit für Ihre Beschwerden, gesundheitlichen Fragen und die nächsten sinnvollen Schritte.</p></div></div>
-          </div>
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="false" aria-controls="l-allgemeinmedizin-2">Vorsorge<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-allgemeinmedizin-2"><div><p>Beratung zu Ihrer persönlichen Vorsorge.</p></div></div>
-          </div>
-          <div class="klappe zeile">
-            <h4><button type="button" aria-expanded="false" aria-controls="l-allgemeinmedizin-3">Ärztliche Begleitung<span class="zeichen" aria-hidden="true"></span></button></h4>
-            <div class="klappe-inhalt" id="l-allgemeinmedizin-3"><div><p>Verständliche Erklärungen und gemeinsame Entscheidungen für Ihre weitere Betreuung.</p></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
 
   <section class="preise rand" id="preise" aria-labelledby="preise-titel">
@@ -320,7 +286,7 @@
     <span class="monogramm" aria-hidden="true"></span>
     <p>Dr. Ahmad Sleiby<br>Arzt für Allgemeinmedizin, in Facharztausbildung für Dermatologie</p>
     <p><a href="tel:+4319418549">+43 1 941 85 49</a><br>dr.sleiby-med.at</p>
-    <nav aria-label="Fußzeile"><a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="#person">Über mich</a><a href="#standorte">Standorte</a><a href="#kontakt">Kontakt</a></nav>
+    <nav aria-label="Fußzeile"><a href="#schwerpunkte">Leistungen</a><a href="#preise">Preise</a><a href="#person">Über mich</a><a href="#standorte">Standorte</a><a href="#kontakt">Kontakt</a></nav>
     <p class="fuss-recht"><span>Impressum, Datenschutz und Barrierefreiheit folgen.</span> <span>Designentwurf. Buchungslinks folgen.</span></p>
   </footer>
 </div>

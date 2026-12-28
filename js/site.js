@@ -27,10 +27,10 @@
   const beschrifte = () => { alle.textContent = preise.every(offen) ? 'Alle Preise schließen' : 'Alle Preise öffnen'; };
   $$('.klappe button').forEach((b) => b.addEventListener('click', () => { setze(b, !offen(b)); beschrifte(); }));
   alle.addEventListener('click', () => { const auf = !preise.every(offen); preise.forEach((b) => setze(b, auf)); beschrifte(); });
-  // Ein Link auf eine Preisgruppe öffnet sie auch
-  const zeige = () => { const b = /^#preis-\d$/.test(location.hash) && $(location.hash + ' button'); if (b) { setze(b, true); beschrifte(); } };
-  addEventListener('hashchange', zeige); zeige();
-  $$('a[href^="#preis-"]').forEach((a) => a.addEventListener('click', () => { setze($(a.getAttribute('href') + ' button'), true); beschrifte(); }));
+  // Ein Link auf eine Preisgruppe oder einen Schwerpunkt öffnet auch die Liste dort
+  const oeffne = (h) => { const b = /^#(preis-\d|leistungen-\w+)$/.test(h) && $(`${h} button[aria-expanded]`); if (b) { setze(b, true); beschrifte(); } };
+  addEventListener('hashchange', () => oeffne(location.hash)); oeffne(location.hash);
+  $$('a[href^="#preis-"], a[href^="#leistungen-"]').forEach((a) => a.addEventListener('click', () => oeffne(a.getAttribute('href'))));
 
   // Fotos kommen beim Scrollen kaum merklich näher (nur für Browser ohne CSS-Scroll-Animationen)
   if (!CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
