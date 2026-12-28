@@ -241,46 +241,42 @@
     </div>
   </section>
 
-  <section class="orte rand" id="standorte" aria-labelledby="orte-titel">
-    <h2 id="orte-titel">Standorte</h2>
-    <article class="ort ort-a" id="ort-1040">
-      <div class="bild"><img src="img/ort-schwindgasse.webp" width="900" height="472" loading="lazy" alt="Die Karlskirche, nahe der Praxis in der Schwindgasse"></div>
-      <div class="ort-text">
-        <h3><span class="plz">1040</span> Ästhetische Medizin</h3>
-        <address>Praxis Schwindgasse<br>Schwindgasse 6, 1040 Wien<br>Nahe der Karlskirche</address>
-        <dl><div><dt>Montag</dt><dd>08:30–13:00</dd></div><div><dt>Dienstag</dt><dd>08:30–20:00</dd></div><div><dt>Samstag</dt><dd>08:30–20:00</dd></div></dl>
-        <p class="ort-weg"><button type="button" class="link" data-termin="aesthetik">Termin vereinbaren</button> <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Schwindgasse+6+1040+Wien">Anfahrt ansehen</a></p>
-      </div>
-    </article>
-    <article class="ort ort-b" id="ort-1190">
-      <div class="bild"><img src="img/ort-kompetenzzentrum.webp" width="800" height="1000" loading="lazy" alt="Hausfassade mit dem Schild des MED Kompetenzzentrums"></div>
-      <div class="ort-text">
-        <h3><span class="plz">1190</span> Dermatologie</h3>
-        <address>Kompetenzzentrum<br>1190 Wien</address>
-        <p>In Facharztausbildung für Dermatologie. Termine erhalten Sie über das Kompetenzzentrum.</p>
-      </div>
-    </article>
-    <article class="ort ort-c" id="ort-1100">
-      <div class="bild"><img src="img/ort-oberlaa.webp" width="1000" height="361" loading="lazy" alt="Die Therme Wien in Oberlaa am Abend, in der Umgebung des Ambulatoriums"></div>
-      <div class="ort-text">
-        <h3><span class="plz">1100</span> Allgemein&shy;medizin</h3>
-        <address>Privatambulatorium<br>Oberlaa, 1100 Wien<br>Genaue Anschrift folgt</address>
-        <dl><div><dt>Montag</dt><dd>14:30–19:00</dd></div></dl>
-        <p class="ort-weg"><button type="button" class="link" data-termin="allgemeinmedizin">Termin vereinbaren</button></p>
-      </div>
-    </article>
-  </section>
-
 </main>
 
 <div class="nacht">
   <section class="kontakt rand" id="kontakt" aria-labelledby="kontakt-titel">
-    <img src="img/skulptur-schulter.webp" width="924" height="724" alt="" loading="lazy">
-    <h2 id="kontakt-titel">Ich nehme mir Zeit <em>für Sie.</em></h2>
-    <p>Wählen Sie den Standort zu Ihrem Anliegen oder rufen Sie an. Auch Fragen beantworte ich gern am Telefon.</p>
-    <div class="aktionen">
-      <button type="button" class="knopf" data-termin>Termin vereinbaren</button>
-      <a class="kontakt-tel" href="tel:+4319418549">+43 1 941 85 49</a>
+    <div class="kontakt-text">
+      <h2 id="kontakt-titel">Ich nehme mir Zeit <em>für Sie.</em></h2>
+      <p>Wählen Sie den Standort zu Ihrem Anliegen oder rufen Sie an. Auch Fragen beantworte ich gern am Telefon.</p>
+      <div class="aktionen">
+        <button type="button" class="knopf" data-termin>Termin vereinbaren</button>
+        <a class="kontakt-tel" href="tel:+4319418549">+43 1 941 85 49</a>
+      </div>
+    </div>
+    <div class="standorte" id="standorte" role="group" aria-label="Standorte und Zeiten">
+      <div class="klappe" id="ort-1040">
+        <h3><button type="button" aria-expanded="false" aria-controls="ort-1040-inhalt"><span class="plz">1040</span><span>Ästhetische Medizin</span><span class="zeichen" aria-hidden="true"></span></button></h3>
+        <div class="klappe-inhalt" id="ort-1040-inhalt"><div><div class="ort-innen">
+            <address>Praxis Schwindgasse<br>Schwindgasse 6, 1040 Wien<br>Nahe der Karlskirche</address>
+            <dl class="zeiten"><div><dt>Montag</dt><dd>08:30–13:00</dd></div><div><dt>Dienstag</dt><dd>08:30–20:00</dd></div><div><dt>Samstag</dt><dd>08:30–20:00</dd></div></dl>
+            <p class="ort-weg"><button type="button" class="link" data-termin="aesthetik">Termin vereinbaren</button> <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Schwindgasse+6+1040+Wien">Anfahrt ansehen</a></p>
+        </div></div></div>
+      </div>
+      <div class="klappe" id="ort-1190">
+        <h3><button type="button" aria-expanded="false" aria-controls="ort-1190-inhalt"><span class="plz">1190</span><span>Dermatologie</span><span class="zeichen" aria-hidden="true"></span></button></h3>
+        <div class="klappe-inhalt" id="ort-1190-inhalt"><div><div class="ort-innen">
+            <address>Kompetenzzentrum<br>1190 Wien</address>
+            <p>In Facharztausbildung für Dermatologie. Termine erhalten Sie über das Kompetenzzentrum.</p>
+        </div></div></div>
+      </div>
+      <div class="klappe" id="ort-1100">
+        <h3><button type="button" aria-expanded="false" aria-controls="ort-1100-inhalt"><span class="plz">1100</span><span>Allgemein&shy;medizin</span><span class="zeichen" aria-hidden="true"></span></button></h3>
+        <div class="klappe-inhalt" id="ort-1100-inhalt"><div><div class="ort-innen">
+            <address>Privatambulatorium<br>Oberlaa, 1100 Wien<br>Genaue Anschrift folgt</address>
+            <dl class="zeiten"><div><dt>Montag</dt><dd>14:30–19:00</dd></div></dl>
+            <p class="ort-weg"><button type="button" class="link" data-termin="allgemeinmedizin">Termin vereinbaren</button></p>
+        </div></div></div>
+      </div>
     </div>
   </section>
 

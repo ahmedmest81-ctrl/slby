@@ -25,16 +25,18 @@
   const setze = (b, auf) => b.setAttribute('aria-expanded', auf);
   const preise = $$('.preise .klappe button'), alle = $('#preise-alle');
   const beschrifte = () => { alle.textContent = preise.every(offen) ? 'Alle Preise schließen' : 'Alle Preise öffnen'; };
-  $$('.klappe button').forEach((b) => b.addEventListener('click', () => { setze(b, !offen(b)); beschrifte(); }));
+  const orte = $$('.standorte h3 button');
+  const schalte = (b, auf) => { if (auf && orte.includes(b)) orte.forEach((o) => setze(o, false)); setze(b, auf); beschrifte(); };
+  $$('.klappe button[aria-expanded]').forEach((b) => b.addEventListener('click', () => schalte(b, !offen(b))));
   alle.addEventListener('click', () => { const auf = !preise.every(offen); preise.forEach((b) => setze(b, auf)); beschrifte(); });
-  // Ein Link auf eine Preisgruppe oder einen Schwerpunkt öffnet auch die Liste dort
-  const oeffne = (h) => { const b = /^#(preis-\d|leistungen-\w+)$/.test(h) && $(`${h} button[aria-expanded]`); if (b) { setze(b, true); beschrifte(); } };
+  // Ein Link auf eine Preisgruppe, einen Schwerpunkt oder einen Standort öffnet auch die Liste dort
+  const oeffne = (h) => { const b = /^#(preis-\d|leistungen-\w+|ort-\d+)$/.test(h) && $(`${h} button[aria-expanded]`); if (b) schalte(b, true); };
   addEventListener('hashchange', () => oeffne(location.hash)); oeffne(location.hash);
-  $$('a[href^="#preis-"], a[href^="#leistungen-"]').forEach((a) => a.addEventListener('click', () => oeffne(a.getAttribute('href'))));
+  $$('a[href^="#preis-"], a[href^="#leistungen-"], a[href^="#ort-"]').forEach((a) => a.addEventListener('click', () => oeffne(a.getAttribute('href'))));
 
   // Fotos kommen beim Scrollen kaum merklich näher (nur für Browser ohne CSS-Scroll-Animationen)
   if (!CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const fotos = $$('.hero-bild img, .kontakt img').map((bild) => ({ bild, rahmen: bild.parentElement, held: !!bild.closest('.hero-bild') }));
+    const fotos = $$('.hero-bild img').map((bild) => ({ bild, rahmen: bild.parentElement, held: !!bild.closest('.hero-bild') }));
     let wartet = false;
     const naeher = () => {
       wartet = false;
