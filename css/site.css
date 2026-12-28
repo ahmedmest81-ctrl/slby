@@ -13,7 +13,8 @@
   /* Farben */
   --wand:#E8E0D5;        /* matter Putz, Seitenhintergrund */
   --papier:#F3EDE4;      /* hellere Fläche */
-  --nacht:#14212E;       /* Mitternachtsblau, auch Hintergrund der Skulptur */
+  --nacht:#14212E;       /* Mitternachtsblau: Knöpfe und Abschluss */
+  --kaschmir:#BDB2A5;    /* Kaschmirgrau hinter der Skulptur */
   --tinte:#1E2329;       /* Text */
   --stein:#5A534B;       /* ruhiger Text */
   --messing:#745A2B;     /* nur Ziffern und Zeichen */
@@ -92,12 +93,12 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* 6 ---------- Abschnitte */
 /* Hero: alle Maße hängen an der Höhe --h, damit Titel und Bild zueinander passen */
 .hero{--h:clamp(560px,min(100svh - var(--kopf) - var(--vorschau),62vw),980px);--k:45vw;--s:min(6.6vw,calc(var(--h)*.118),6.75rem);position:relative;height:var(--h);margin-top:var(--kopf)}
-.hero-bild{position:absolute;inset:0 0 0 var(--k);overflow:hidden;background:var(--nacht)}
-.hero-bild img{position:absolute;right:0;top:calc(var(--h)*-.075);width:auto;height:calc(var(--h)*1.27);max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
+.hero-bild{position:absolute;inset:0 0 0 var(--k);overflow:hidden;background:url(../img/kalkputz.webp) 0 0/900px 900px repeat,var(--kaschmir);background-blend-mode:soft-light}
+.hero-bild img{position:absolute;right:0;top:calc(var(--h)*-.075);width:auto;height:calc(var(--h)*1.27);max-width:none}
 .hero-satz{position:absolute;left:var(--rand);top:calc(var(--h)*.687 - var(--s)*1.52);font:300 var(--s)/1.02 var(--serif);letter-spacing:-.034em;white-space:nowrap;color:var(--tinte)}
 .hero-satz span,.hero-satz em{display:block}
 .hero-satz em{margin-left:calc(var(--k) - var(--rand) - 1.62em);letter-spacing:-.03em}
-.hero-bild .hero-satz{left:calc(var(--rand) - var(--k));color:var(--hell)}
+.hero-bild .hero-satz{left:calc(var(--rand) - var(--k))}
 .hero-oben{position:absolute;left:var(--rand);top:clamp(20px,5vh,52px);width:calc(var(--k) - var(--rand) - 40px);display:grid;grid-template-columns:auto minmax(0,15.5em);justify-content:space-between;gap:28px}
 .hero-oben li .link{padding:5px 0;background-image:linear-gradient(var(--messing),var(--messing));background-position:0 calc(100% - 4px);font:400 1.25rem/1.4 var(--serif)}
 .hero-oben li .link:hover{background-position:100% calc(100% - 4px)}
@@ -213,15 +214,15 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .preise-kopf{grid-column:1/-1;position:static}.preise-liste{grid-column:1/-1}
 }
 @media (max-width:819px){
-  /* Eigener Aufbau fürs Handy: Bild oben, erste Titelzeile im Schatten unter dem Kinn, zweite auf der Wand */
+  /* Eigener Aufbau fürs Handy: Bild oben, der Titel in einer Zeile unter dem Kinn */
   .hero{--s:calc((77vw - var(--rand))/8.73*.9);height:auto;min-height:min(calc(100svh - var(--kopf) - var(--vorschau)),calc(97vw + 222px))}
-  /* Das Foto füllt, was der Text übrig lässt; es hängt am unteren Rand, damit der Titel immer im Schatten liegt */
+  /* Das Foto füllt, was der Text übrig lässt; es hängt am unteren Rand, damit der Titel immer unter dem Kinn liegt */
   .hero-bild{position:relative;inset:auto;flex:1 0 74vw;max-height:97vw}
   .hero-bild img{right:-7vw;top:auto;bottom:-52vw;width:100vw;height:auto}
   .hero-bild .hero-satz{display:none}
   .hero-satz{position:relative;z-index:2;left:auto;top:auto;margin-left:var(--rand);line-height:1.12}
   /* Der ganze Titel in einer Zeile auf dem Blau, im Schatten unter dem Kinn */
-  .hero-satz{color:var(--hell);font-weight:500;letter-spacing:-.022em}.hero-satz span,.hero-satz em{display:inline;margin:0;font-style:normal;letter-spacing:inherit}
+  .hero-satz{font-weight:500;letter-spacing:-.022em}.hero-satz span,.hero-satz em{display:inline;margin:0;font-style:normal;letter-spacing:inherit}
   .hero{display:flex;flex-direction:column}
   .hero-bild{order:1}h1.hero-satz{order:2;margin-block:-1.62em .5em}.hero-unten{order:3}.hero-oben{order:4}
   .hero-unten{display:contents}
