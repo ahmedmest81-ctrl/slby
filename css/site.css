@@ -79,15 +79,15 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 
 /* 5 ---------- Kopfzeile */
-.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--steingrau);color:var(--hell);transition:height .4s var(--kurve)}
+.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--steingrau);color:#FFFCF7;transition:height .4s var(--kurve)}
 /* Blau wäre auf dem dunklen Grau kaum zu sehen, deshalb ist der Knopf in der Kopfzeile hell */
 @media (min-width:820px){.kopf .knopf{border-color:var(--hell);background:var(--hell);color:var(--steingrau)}.kopf .knopf:hover{background:transparent;color:var(--hell)}}
 .kopf.kompakt{height:var(--oben)}
 .marke{display:flex;align-items:center;gap:13px;text-decoration:none;white-space:nowrap}
-.wortmarke{font:400 1.375rem/1 var(--serif);letter-spacing:-.01em}
+.wortmarke{font:600 1.5rem/1 var(--serif);letter-spacing:-.012em}
 .menue,.menue nav,.menue-termin{display:flex;align-items:center}
 .menue{gap:clamp(20px,2.6vw,40px)}.menue nav{gap:clamp(16px,2.2vw,34px)}
-.menue nav a{padding:12px 0;font-size:1.0625rem;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
+.menue nav a{padding:12px 0;font-size:1.0625rem;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
 .menue nav a:hover{background-size:100% 1px}
 .menue .knopf{min-height:46px;padding:8px 22px}
 .menue-tel,.menue-knopf{display:none}
@@ -250,7 +250,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:600px){
   html{font-size:85%;scroll-padding-top:56px}
   :root{--t-text:1.1765rem;--t-klein:1.07rem;--t-3:1.5rem;--luft:80px;--kopf:62px;--oben:56px}
-  .marke{gap:11px}.marke .monogramm{width:37px;height:37px}.wortmarke{font-size:1.4rem}.menue-knopf{font-size:1.1765rem}
+  .marke{gap:11px}.marke .monogramm{width:37px;height:37px}.wortmarke{font-size:1.5rem}.menue-knopf{font-size:1.1765rem}
   .menue nav a{font-size:clamp(1.875rem,6.9vw,2.4rem)}
   .knopf{min-height:48px;padding:8px 24px;font-size:1.1765rem}.menue .knopf{min-height:50px}
   :root{--vorschau:74px}.hero-unten p{margin-top:12px}.hero-oben{margin-top:8px}.hero-unten .aktionen{margin-block:16px 20px}
