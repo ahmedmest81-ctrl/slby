@@ -107,23 +107,18 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .hero-unten{position:absolute;left:var(--rand);top:calc(var(--h)*.687 + var(--s)*.72);width:min(27.5em,calc(var(--k) - var(--rand) - 40px))}
 .hero-unten .aktionen{margin-top:clamp(12px,2.2vh,26px)}
 
-/* Drei Schwerpunkte: drei Blätter, Text auf der Wand, Bild bis an den Rand. Beim Scrollen legt sich jedes über das vorige */
-.themen{position:relative;z-index:1;padding-block:26px var(--luft);background:var(--putz);background-blend-mode:soft-light}
-/* Einstieg bleibt liegen, bis er überdeckt ist. --halt setzt js/site.js, damit nichts ungelesen verschwindet */
-@media (prefers-reduced-motion:no-preference){.hero{position:sticky;top:var(--halt,auto)}}
-.themen-liste{--blatt:min(calc(100svh - var(--oben)),780px);margin-top:26px}
-.thema{position:relative;margin-inline:calc(var(--rand)*-1);padding-left:var(--rand);display:grid;grid-template-columns:clamp(56px,7vw,112px) minmax(0,1fr) calc((100vw - 2*var(--rand))*.43 + var(--rand));grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);background:var(--putz);background-blend-mode:soft-light}
+/* Drei Schwerpunkte: Text auf der Wand, Bild bis an den Rand. Schließt direkt an den Einstieg an */
+.themen{padding-block:26px var(--luft)}
+.themen-liste{margin-top:26px}
+.thema{position:relative;margin-inline:calc(var(--rand)*-1);padding-left:var(--rand);display:grid;grid-template-columns:clamp(56px,7vw,112px) minmax(0,1fr) calc((100vw - 2*var(--rand))*.43 + var(--rand));grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr)}
 .thema::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--linie)}
 .nr{grid-row:2;font:300 var(--t-2)/1.12 var(--serif);font-feature-settings:"lnum";color:var(--messing)}
 .thema h3{font-size:var(--t-2);font-weight:350;line-height:1.12;letter-spacing:-.018em}
 .thema h3 a{text-decoration:none}
 .thema-kopf{grid-area:2/2}.thema-ort{margin-top:2px}
 .thema-text{grid-area:3/2;max-width:29em;margin-top:6px;padding-right:var(--spalt);color:var(--stein)}
-.thema .bild{position:relative;grid-area:1/3/-1/4;min-height:min(62vw,560px)}
+.thema .bild{position:relative;grid-area:1/3/-1/4;min-height:clamp(420px,42vw,680px)}
 .thema .bild img{position:absolute;inset:0}
-@media (min-height:520px) and (prefers-reduced-motion:no-preference){
-  .thema{position:sticky;top:var(--oben);height:var(--blatt)}.thema .bild{min-height:0}
-}
 
 /* Über mich */
 .person{padding-bottom:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,60px) var(--spalt)}
@@ -264,11 +259,10 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .hero-unten p{margin-top:16px;max-width:27em}
   .hero-oben{position:static;width:auto;order:4;margin-top:10px;display:block}.hero-oben ul{display:none}.hero-oben p{padding:0}
   .hero-unten .aktionen{order:5;margin-block:20px 26px}.hero-unten .aktionen .link{display:none}
-  .themen-liste{--blatt:min(calc(100svh - var(--oben)),760px)}
   .thema{padding-right:var(--rand);grid-template-columns:52px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;padding-bottom:34px}.thema::before{display:none}
   .thema-kopf,.nr{grid-row:2}.thema-text{padding-right:0}
   /* Bilder über die ganze Bildschirmbreite */
-  .thema .bild{grid-area:1/1/2/-1;margin-inline:calc(var(--rand)*-1);margin-bottom:20px;min-height:100vw}
+  .thema .bild{grid-area:1/1/2/-1;margin-inline:calc(var(--rand)*-1);margin-bottom:20px;min-height:min(100vw,560px)}
   .thema:nth-child(3) img{object-position:50% 30%}
   .person{display:block}.person > * + *{margin-top:28px}
   .zeile .klappe-inhalt > div{max-width:none}
@@ -300,8 +294,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   :root{--vorschau:74px}.hero{--s:9.6vw}.hero-bild img{width:94vw;right:0;bottom:-48.5vw}.hero-unten p{margin-top:12px}.hero-oben{margin-top:8px}.hero-unten .aktionen{margin-block:16px 20px}
   .hero-oben p{font-size:1.1rem}
   .themen{padding-top:18px}.themen-liste{margin-top:18px}
-  .themen-liste{--blatt:min(calc(100svh - var(--oben)),640px)}
-  .thema{grid-template-columns:44px minmax(0,1fr);padding-bottom:30px}.thema .bild{margin-bottom:18px}
+  .thema{grid-template-columns:44px minmax(0,1fr);padding-bottom:44px}.thema:last-child{padding-bottom:0}.thema .bild{margin-bottom:18px}
   .fach{margin-top:46px}.fach > h3{font-size:2rem}.zeile h4{font-size:1.4rem}
   .klappe button{min-height:52px;padding-block:13px}.zeile button{min-height:52px;padding-block:12px}.zeichen{transform:scale(.88)}
   .zeile .klappe-inhalt > div::after{height:18px}.preise-liste .klappe-inhalt > div::after{height:20px}
@@ -311,8 +304,6 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .fuss{font-size:1.1rem;padding-block:32px 28px}.fuss .monogramm{width:54px;height:54px}
   #termin summary{min-height:54px}
 }
-
-@media (max-width:819px) and (min-height:520px) and (prefers-reduced-motion:no-preference){.thema .bild{min-height:0}}
 
 /* 8 ---------- Bewegung: ein Auftritt beim Laden, Fotos folgen dem Scrollen, sonst nur Antworten auf Eingaben */
 @media (prefers-reduced-motion:no-preference){

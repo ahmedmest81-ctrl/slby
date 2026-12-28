@@ -32,19 +32,6 @@
   addEventListener('hashchange', zeige); zeige();
   $$('a[href^="#preis-"]').forEach((a) => a.addEventListener('click', () => { setze($(a.getAttribute('href') + ' button'), true); beschrifte(); }));
 
-  // Einstieg bleibt liegen, während die Schwerpunkte darüberfahren; ist er höher als der Bildschirm, erst nach dem Ende
-  const einstieg = $('.hero');
-  const halte = () => einstieg.style.setProperty('--halt', Math.min(parseFloat(getComputedStyle(wurzel).getPropertyValue('--oben')), innerHeight - einstieg.offsetHeight) + 'px');
-  new ResizeObserver(halte).observe(einstieg); addEventListener('resize', halte); halte();
-  einstieg.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) scrollTo({ top: 0, behavior: 'instant' }); });
-
-  // Schwerpunkte liegen beim Scrollen übereinander: ein mit der Tastatur erreichtes Blatt nach oben holen
-  const liste = $('.themen-liste'), blaetter = $$('.thema');
-  blaetter.forEach((t, i) => t.addEventListener('focusin', (e) => {
-    if (!e.target.matches(':focus-visible') || getComputedStyle(t).position !== 'sticky') return;
-    scrollTo({ top: liste.getBoundingClientRect().top + scrollY + i * t.offsetHeight - parseFloat(getComputedStyle(t).top), behavior: 'instant' });
-  }));
-
   // Fotos kommen beim Scrollen kaum merklich näher (nur für Browser ohne CSS-Scroll-Animationen)
   if (!CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const fotos = $$('.hero-bild img, .thema .bild img, .kontakt img').map((bild) => ({ bild, rahmen: bild.parentElement, held: !!bild.closest('.hero-bild') }));
