@@ -20,7 +20,7 @@
   --tinte:#211E1E;             /* Fließtext */
   --stein:#554E4B;             /* ruhiger Text */
   --linie:#DCD8D5;
-  --taupe:#968D87;             /* Hintergrund hinter dem Profil */
+  --sand:#DCC9BD;              /* Sandbeige mit Pfirsich hinter dem Profil */
   --nacht:#302D2A;             /* Steingrau: Abschluss */
   --hell:var(--schrift-auf-braun); --hell-leise:#C0BDB9; --linie-nacht:#524F4C;
   /* Schrift */
@@ -101,7 +101,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* Hero: Text links, die Skulptur groß am rechten Rand; ihr Hintergrund läuft weich in die Seite aus */
 .hero{--h:clamp(560px,min(100svh - var(--kopf) - var(--vorschau),60vw),960px);position:relative;height:var(--h);margin-top:var(--kopf);padding:clamp(26px,5.4svh,54px) var(--rand) calc(var(--h)*.1);display:flex;flex-direction:column;border-bottom:1px solid var(--linie)}
 .hero > *{position:relative}
-.hero-bild{position:absolute;z-index:0;inset:0 0 0 28%;overflow:hidden;background:url(../img/wandputz.webp) 0 0/720px 720px repeat,var(--taupe);background-blend-mode:soft-light;-webkit-mask-image:radial-gradient(ellipse 100% 150% at 100% 45%,rgba(0,0,0,1.000) 36.0%,rgba(0,0,0,0.997) 40.6%,rgba(0,0,0,0.977) 45.1%,rgba(0,0,0,0.931) 49.7%,rgba(0,0,0,0.855) 54.3%,rgba(0,0,0,0.754) 58.9%,rgba(0,0,0,0.632) 63.4%,rgba(0,0,0,0.500) 68.0%,rgba(0,0,0,0.368) 72.6%,rgba(0,0,0,0.246) 77.1%,rgba(0,0,0,0.145) 81.7%,rgba(0,0,0,0.069) 86.3%,rgba(0,0,0,0.023) 90.9%,rgba(0,0,0,0.003) 95.4%,rgba(0,0,0,0.000) 100.0%);mask-image:radial-gradient(ellipse 100% 150% at 100% 45%,rgba(0,0,0,1.000) 36.0%,rgba(0,0,0,0.997) 40.6%,rgba(0,0,0,0.977) 45.1%,rgba(0,0,0,0.931) 49.7%,rgba(0,0,0,0.855) 54.3%,rgba(0,0,0,0.754) 58.9%,rgba(0,0,0,0.632) 63.4%,rgba(0,0,0,0.500) 68.0%,rgba(0,0,0,0.368) 72.6%,rgba(0,0,0,0.246) 77.1%,rgba(0,0,0,0.145) 81.7%,rgba(0,0,0,0.069) 86.3%,rgba(0,0,0,0.023) 90.9%,rgba(0,0,0,0.003) 95.4%,rgba(0,0,0,0.000) 100.0%)}
+.hero-bild{position:absolute;z-index:0;inset:0 0 0 28%;overflow:hidden;background:url(../img/wandputz.webp) 0 0/720px 720px repeat,url(../img/morgenlicht.webp) 0 0/100% 100% no-repeat,var(--sand);background-blend-mode:soft-light,normal;-webkit-mask-image:radial-gradient(ellipse 100% 150% at 100% 45%,rgba(0,0,0,1.000) 36.0%,rgba(0,0,0,0.997) 40.6%,rgba(0,0,0,0.977) 45.1%,rgba(0,0,0,0.931) 49.7%,rgba(0,0,0,0.855) 54.3%,rgba(0,0,0,0.754) 58.9%,rgba(0,0,0,0.632) 63.4%,rgba(0,0,0,0.500) 68.0%,rgba(0,0,0,0.368) 72.6%,rgba(0,0,0,0.246) 77.1%,rgba(0,0,0,0.145) 81.7%,rgba(0,0,0,0.069) 86.3%,rgba(0,0,0,0.023) 90.9%,rgba(0,0,0,0.003) 95.4%,rgba(0,0,0,0.000) 100.0%);mask-image:radial-gradient(ellipse 100% 150% at 100% 45%,rgba(0,0,0,1.000) 36.0%,rgba(0,0,0,0.997) 40.6%,rgba(0,0,0,0.977) 45.1%,rgba(0,0,0,0.931) 49.7%,rgba(0,0,0,0.855) 54.3%,rgba(0,0,0,0.754) 58.9%,rgba(0,0,0,0.632) 63.4%,rgba(0,0,0,0.500) 68.0%,rgba(0,0,0,0.368) 72.6%,rgba(0,0,0,0.246) 77.1%,rgba(0,0,0,0.145) 81.7%,rgba(0,0,0,0.069) 86.3%,rgba(0,0,0,0.023) 90.9%,rgba(0,0,0,0.003) 95.4%,rgba(0,0,0,0.000) 100.0%)}
 .hero-bild img{position:absolute;right:0;top:calc(var(--h)*-.05);width:auto;height:calc(var(--h)*1.32);max-width:none}
 .hero-titel,.hero-oben,.hero-unten{z-index:1}
 .hero-titel{order:2;margin-top:auto;font:400 min(5.05vw,calc(var(--h)*.125),5.5rem)/1.05 var(--serif);letter-spacing:-.025em;white-space:nowrap}
@@ -224,7 +224,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   /* Eigener Aufbau fürs Handy: Bild oben, der Titel in einer Zeile unter dem Kinn */
   .hero{height:auto;padding:0;min-height:min(calc(100svh - var(--kopf) - var(--vorschau)),calc(97vw + 222px))}
   /* Das Foto füllt, was der Text übrig lässt; es hängt am unteren Rand, damit der Titel immer unter dem Kinn liegt */
-  .hero-bild{position:relative;inset:auto;order:1;flex:1 0 74vw;max-height:97vw;background:url(../img/wandputz.webp) 0 0/720px 720px repeat,radial-gradient(ellipse 125% 120% at 100% 42%,var(--taupe) 36%,#A79F99 60%,#C3BCB7 83%,#D3CDC8);background-blend-mode:soft-light,normal;-webkit-mask-image:none;mask-image:none}
+  .hero-bild{position:relative;inset:auto;order:1;flex:1 0 74vw;max-height:97vw;-webkit-mask-image:none;mask-image:none}
   .hero-bild img{right:-7vw;top:auto;bottom:-52vw;width:100vw;height:auto}
   .hero-titel{order:2;margin:-1.62em var(--rand) .5em;font-size:calc((77vw - var(--rand))/9.35);line-height:1.12}
   .hero-unten{display:contents}
