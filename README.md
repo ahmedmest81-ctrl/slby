@@ -10,7 +10,7 @@ Wand und Fotografie treffen sich an einer harten Linie, und der Titel „Medizin
 - `css/site.css`: Schriften, Variablen (Farben, Schriftgrößen, Raum, Bewegung), Bausteine, Abschnitte
 - `js/site.js`: Kopfzeile, Handymenü, Aufklappen, Terminfenster. Ohne JavaScript sind alle Texte und Preise offen
 - `fonts/`: Baskervville (Überschriften), Cormorant Garamond (Startspruch und „Über mich“), Jost (alle kleinen Texte; zentral in `css/site.css` unter `--fliesstext` und `--hinweis`) (SIL Open Font License)
-- `img/`: `portraet*-hd.webp` ist das Foto von Dr. Sleiby; `skulptur*-hd.webp` ist aus `hero-skulptur.webp` erstellt und freigestellt; dahinter liegt `morgenlicht.webp` mit der Struktur von `wandputz.webp`; `standort-*-hd.webp` sind die Standortfotos (4:3, einheitlich warmer Ton), `karlskirche.webp`, `kompetenzzentrum.webp` und `oberlaa.webp` ältere Vorlagen
+- `img/`: `portraet*-hd.webp` ist das Foto von Dr. Sleiby; `skulptur*-hd.webp` ist aus `hero-skulptur.webp` erstellt und freigestellt; dahinter liegt `morgenlicht.webp` mit der Struktur von `wandputz.webp`; `standort-*.webp` sind die Standortfotos, unverändert wie geliefert, `karlskirche.webp`, `kompetenzzentrum.webp` und `oberlaa.webp` ältere Vorlagen
 
 Die Seite ist auf `noindex` gestellt und bleibt das bis zur Freigabe.
 

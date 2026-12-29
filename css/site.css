@@ -217,20 +217,27 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 #termin summary::-webkit-details-marker{display:none}
 #termin details > div{padding-bottom:24px;display:grid;gap:14px}#termin .knopf{justify-self:start}.leise{font:var(--hinweis)}
 
-/* Standorte: Bild, Schwerpunkt, Adresse, Route. Am Handy untereinander, ab 700 px nebeneinander mit gemeinsamen Zeilen */
+/* Standorte: Bild, Schwerpunkt, Adresse, Route. Die Fotos bleiben ganz und unverändert (kein Zuschnitt, kein Farbton).
+   Handy: untereinander. Tablet: Bild links, Text rechts. Ab 1100 px nebeneinander, Spalten im Seitenverhältnis der Fotos, dadurch gleich hoch */
 .orte{padding-bottom:var(--luft);color:var(--tinte)}
 .orte h2,.ort h3{font-family:var(--cormorant);font-weight:500;letter-spacing:-.012em;color:var(--tinte)}
 .orte h2{margin-bottom:clamp(28px,3.4vw,52px)}
 .ort + .ort{margin-top:48px}
-.ort img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ort img{width:100%;height:auto}
 .ort figure{margin:0}.ort figcaption{margin-top:8px;font:var(--hinweis)}
 .ort h3{margin-top:18px;font-size:clamp(1.625rem,2.15vw,2.125rem);line-height:1.15;letter-spacing:-.008em}
 .ort h3 span{font-size:.7em;letter-spacing:0;white-space:nowrap}
 .ort address{margin-top:8px;text-wrap:balance}
-@media (min-width:700px){
-  .orte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);column-gap:var(--spalt)}
-  .orte h2{grid-column:1/-1}
-  .ort{grid-row:2/span 4;display:grid;grid-template-rows:subgrid;align-items:start}.ort + .ort{margin-top:0}
+@media (min-width:700px) and (max-width:1099px){
+  .ort{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto auto 1fr;column-gap:var(--spalt)}
+  .ort figure{grid-row:1/span 3}.ort > :not(figure){grid-column:2}.ort h3{margin-top:0}
+  .ort img{width:auto;max-height:460px}
+}
+@media (min-width:1100px){
+  .orte{display:grid;grid-template-columns:1.5fr 2.7692fr .75fr;column-gap:var(--spalt)}
+  .orte h2{grid-column:1/-1}.ort{min-width:0}.ort + .ort{margin-top:0}
+  .ort figure:not(:has(figcaption))::after{content:"";display:block;height:28.8px}   /* Platz der fehlenden Bildunterschrift, damit die Überschriften fluchten */
+  .ort h3 span{display:block;margin-top:3px;font-size:clamp(.9rem,1.27vw,1.35rem)}
 }
 @media (max-width:699px){
   .orte h2{font-size:32px;line-height:1.15}
