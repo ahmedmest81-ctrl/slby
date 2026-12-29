@@ -137,6 +137,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px}
 /* Leistungen in allen drei Schwerpunkten: eine Spalte, feine Linie dazwischen, Namen in dunklem Grün */
 .leistung-liste{padding:6px 0 0;color:var(--tinte)}.leistung-vor{max-width:36em;padding-top:14px}.ganz{white-space:nowrap}
+.leistung-nach{max-width:36em;margin-top:20px}   /* mit den 4 px unter der letzten Leistung: 24 px */
 .leistung-liste li{padding:20px 0}.leistung-liste li + li{border-top:1px solid var(--linie)}.leistung-liste li:last-child{padding-bottom:4px}
 .leistung-liste h4{margin-bottom:6px;font:500 24px/1.25 var(--cormorant);color:var(--gruen)}
 .leistung-liste p{max-width:36em}
