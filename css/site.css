@@ -3,6 +3,9 @@
    1 Schriften  2 Variablen  3 Grundlagen  4 Bausteine  5 Kopfzeile  6 Abschnitte  7 Terminfenster  8 Bewegung */
 
 /* 1 ---------- Schriften */
+@font-face{font-family:"Cormorant Garamond";src:url(../fonts/cormorant-garamond-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(../fonts/cormorant-garamond-latin-wght-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url(../fonts/jost-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Baskervville";src:url(../fonts/baskervville-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Baskervville";src:url(../fonts/baskervville-latin-wght-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
@@ -132,15 +135,19 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 /* Über mich */
 .person{padding-bottom:var(--luft);display:grid;grid-template-rows:auto auto 1fr;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,60px) var(--spalt)}
-.person h2{grid-column:1/-1}
+/* Über mich: eigene Schriften nach Vorgabe vom 29.12.2026 */
+.person{--cormorant:"Cormorant Garamond",Garamond,Georgia,serif;--jost:"Jost","Century Gothic",Arial,sans-serif}
+.person h2{grid-column:1/-1;font-family:var(--cormorant);font-weight:500;letter-spacing:-.012em}
 .portraet{grid-column:1/6;grid-row:2;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .person-weg{grid-column:7/-1;grid-row:2/span 2;max-width:41rem}
-.person-weg p{max-width:36em;color:var(--stein)}.person-weg p + p:not(.person-auftakt + p){margin-top:1.05em}
-.person-weg .person-auftakt{margin-bottom:clamp(26px,3vw,42px);max-width:none;font:400 clamp(1.75rem,2.85vw,2.875rem)/1.2 var(--serif);letter-spacing:-.022em;text-wrap:balance;color:var(--ueberschrift)}
-.person-weg .person-gruss{margin-top:1.5em;font:italic 400 1.5rem/1.3 var(--serif);color:var(--ueberschrift)}
+.person-weg p{max-width:36em;font:400 17px/1.7 var(--jost);color:#2E2A26}.person-weg p + p:not(.person-auftakt + p){margin-top:1.05em}
+.person-weg .person-auftakt{margin-bottom:clamp(26px,3vw,42px);max-width:none;font:500 clamp(28px,3vw,48px)/1.16 var(--cormorant);letter-spacing:-.008em;text-wrap:balance;color:var(--ueberschrift)}
+.person-weg .person-gruss{margin-top:1.5em;font:italic 500 30px/1.25 var(--cormorant);color:var(--ueberschrift)}
 .person dl{grid-column:1/6;grid-row:3;align-self:start}
 .person dl div{padding:11px 0;display:grid;grid-template-columns:8em minmax(0,1fr);gap:0 16px;border-top:1px solid var(--linie)}
-.person dt{color:var(--stein)}
+.person dl div{align-items:baseline}
+.person dt{font:400 12px/1.6 var(--jost);letter-spacing:.16em;text-transform:uppercase;color:#6F6559}
+.person dd{font:400 17px/1.6 var(--jost);color:#2E2A26}
 
 /* Preise */
 .preise{padding-block:var(--luft);background:var(--papier);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px var(--spalt)}
@@ -252,7 +259,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:420px){
   .tarif th{overflow-wrap:break-word;hyphens:auto}
   .tarif-3 td,.tarif-3 thead th + th{width:5.1em}.tarif-3 thead th + th{width:5.4em;padding-left:12px;line-height:1.25}.tarif td{width:6.6em}
-  .wissen dl div,.person dl div{grid-template-columns:minmax(0,1fr)}
+  .wissen dl div,.person dl div{grid-template-columns:minmax(0,1fr)}.person dl div{gap:3px}
   .aktionen .knopf{width:100%}
 }
 
@@ -288,6 +295,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}
 /* Drei Schwerpunkte am Handy: feste Werte aus der Vorgabe vom 29.12.2026 */
 @media (max-width:819px){
+  .person h2{font-size:32px;line-height:1.15}
   .themen h2{font-size:34px;line-height:1.15}
   .thema h3{font-size:26px;line-height:1.2}
   .thema-text{margin-top:10px}.thema-text,.leistung ul p,.leistung li li,.leistung-schluss{font-size:17px;line-height:25px}
