@@ -127,10 +127,11 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* Drei Schwerpunkte: Name links, Text und Leistungen rechts */
 .themen{padding-block:26px var(--luft)}
 .themen-liste{margin-top:26px}
-.thema{padding:clamp(26px,3vw,46px) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--spalt);border-top:1px solid var(--linie)}
-.thema:last-child{border-bottom:1px solid var(--linie)}
-.themen h2,.thema h3{font-weight:400;color:#211B18}
-.thema h3{font-size:var(--t-2);line-height:1.12;letter-spacing:-.018em}
+.themen h2{font-size:clamp(56px,4.7vw,68px);font-weight:400;color:#211B18}
+.thema{padding-top:20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--spalt);border-top:2px solid var(--tinte)}
+.thema + .thema{margin-top:64px}
+.thema:last-child{padding-bottom:clamp(26px,3vw,46px);border-bottom:1px solid var(--linie)}
+.thema h3{font:600 44px/1.12 var(--cormorant);letter-spacing:-.012em;color:var(--tinte)}
 .thema-text{max-width:33em;margin-top:.45em}
 /* Leistungen je Schwerpunkt, zum Öffnen */
 .leistung{margin-top:16px;border-top:0}
@@ -139,7 +140,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .leistung-liste{padding:6px 0 0;color:var(--tinte)}.leistung-vor{max-width:36em;padding-top:14px}.ganz{white-space:nowrap}
 .leistung-nach{max-width:36em;margin-top:20px}   /* mit den 4 px unter der letzten Leistung: 24 px */
 .leistung-liste li{padding:20px 0}.leistung-liste li + li{border-top:1px solid var(--linie)}.leistung-liste li:last-child{padding-bottom:4px}
-.leistung-liste h4{margin-bottom:6px;font:500 24px/1.25 var(--cormorant);color:var(--gruen)}
+.leistung-liste h4{margin-bottom:6px;font:500 22px/1.25 var(--cormorant);color:var(--gruen)}
 .leistung-liste p{max-width:36em}
 
 /* Über mich */
@@ -282,7 +283,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .hero-worte{order:3;max-width:310px;margin:30px var(--rand) 0;font-size:21px}
   .hero-oben{display:none}
   .hero-unten .aktionen{order:5;margin:30px var(--rand) 26px}.hero-unten .aktionen .link{display:none}
-  .thema{display:flex;flex-direction:column;padding-block:28px}
+  .thema{display:flex;flex-direction:column}.thema:last-child{padding-bottom:28px}
   .person{display:block}.person > * + *{margin-top:28px}
   .kontakt{grid-template-columns:minmax(0,1fr);gap:44px}
   .kontakt .aktionen{flex-direction:column;align-items:flex-start}
@@ -305,7 +306,6 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .knopf{min-height:48px;padding:8px 24px}.menue .knopf{min-height:50px}
   :root{--vorschau:74px}.hero-unten .aktionen{margin-bottom:20px}
   .themen{padding-top:18px}.themen-liste{margin-top:18px}
-  .thema{padding-top:22px}.thema:not(:last-child){padding-bottom:22px}
   .klappe button{min-height:52px;padding-block:13px}.zeichen{transform:scale(.88)}
   .tarif th,.tarif td{padding-block:12px}.wissen dl div{padding-block:13px}
   .kontakt{padding-block:76px 64px;gap:36px}.kontakt-text > p{margin:20px 0 26px}.kontakt-text > p + p{margin-top:12px}.standorte .klappe h3 button{min-height:62px}.standorte h3{font-size:1.5rem}
@@ -328,8 +328,8 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* Drei Schwerpunkte am Handy: feste Werte aus der Vorgabe vom 29.12.2026 */
 @media (max-width:819px){
   .person h2{font-size:32px;line-height:1.15}
-  .themen h2{font-size:34px;line-height:1.15}
-  .thema h3{font-size:26px;line-height:1.2}
+  .themen h2{font-size:44px;line-height:1.08}
+  .thema h3{font-size:36px}
   .thema-text{margin-top:10px}
   .leistung{margin-top:8px}
 }
