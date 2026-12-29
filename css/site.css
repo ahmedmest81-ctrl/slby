@@ -23,6 +23,7 @@
   --hinweis:400 13px/1.6 var(--sans);       /* kleine Bezeichnungen, Hinweise, Fußnoten */
   --bedienung:400 17px/1.3 var(--sans);     /* Knöpfe und Menü */
   --tinte:#2E2A26;                          /* Textfarbe auf hellem Grund */
+  --gruen:#264A3F;                          /* nur für die Leistungsnamen in den drei Schwerpunkten */
   /* auf dunklem Grund gilt --hell, siehe unten */
   --linie:#DCD8D5;
   --sand:#DCC9BD;              /* Sandbeige mit Pfirsich hinter dem Profil */
@@ -134,13 +135,10 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* Leistungen je Schwerpunkt, zum Öffnen */
 .leistung{margin-top:16px;border-top:0}
 .leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px}
-.leistung ul{padding:10px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px var(--spalt)}
-.leistung h4{margin-bottom:4px;font-size:clamp(1.1875rem,1.45vw,1.375rem);line-height:1.25}
-.leistung li ul{padding:0;display:block}.leistung li li + li{margin-top:6px}
-/* Ästhetische Medizin: eine Spalte, feine Linie zwischen den Leistungen */
-.leistung .leistung-liste{padding:6px 0 0;display:block;color:var(--tinte)}
+/* Leistungen in allen drei Schwerpunkten: eine Spalte, feine Linie dazwischen, Namen in dunklem Grün */
+.leistung-liste{padding:6px 0 0;color:var(--tinte)}.leistung-vor{max-width:36em;padding-top:14px}.ganz{white-space:nowrap}
 .leistung-liste li{padding:20px 0}.leistung-liste li + li{border-top:1px solid var(--linie)}.leistung-liste li:last-child{padding-bottom:4px}
-.leistung .leistung-liste h4{margin-bottom:6px;font:500 24px/1.25 var(--cormorant);color:var(--tinte)}
+.leistung-liste h4{margin-bottom:6px;font:500 24px/1.25 var(--cormorant);color:var(--gruen)}
 .leistung-liste p{max-width:36em}
 
 /* Über mich */
