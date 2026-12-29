@@ -227,6 +227,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .orte h2{margin-bottom:clamp(28px,3.4vw,52px)}
 .ort + .ort{margin-top:48px}
 .ort img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ort figure{margin:0}.ort figcaption{margin-top:8px;font:var(--hinweis)}
 .ort h3{margin-top:18px;font-size:clamp(1.625rem,2.15vw,2.125rem);line-height:1.15;letter-spacing:-.008em}
 .ort h3 span{font-size:.7em;letter-spacing:0;white-space:nowrap}
 .ort address{margin-top:8px;text-wrap:balance}
