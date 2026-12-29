@@ -117,14 +117,16 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .themen-liste{margin-top:26px}
 .thema{padding:clamp(26px,3vw,46px) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--spalt);border-top:1px solid var(--linie)}
 .thema:last-child{border-bottom:1px solid var(--linie)}
-.thema h3{font-size:var(--t-2);font-weight:350;line-height:1.12;letter-spacing:-.018em}
-.thema-text{max-width:33em;margin-top:.45em;color:var(--stein)}
+.themen h2,.thema h3{font-weight:400;color:#211B18}
+.thema h3{font-size:var(--t-2);line-height:1.12;letter-spacing:-.018em}
+.thema-text{max-width:33em;margin-top:.45em;color:#3B3532}
 /* Leistungen je Schwerpunkt, zum Öffnen */
 .leistung{margin-top:16px;border-top:0}
-.leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px;font-weight:600}
+.leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px;font-weight:500;color:#645A53}
+.leistung button .zeichen{color:inherit}
 .leistung ul{padding:10px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px var(--spalt)}
 .leistung h4{margin-bottom:4px;font-size:clamp(1.1875rem,1.45vw,1.375rem);line-height:1.25}
-.leistung ul p,.leistung li li,.leistung-schluss{color:var(--stein)}.leistung li a{color:var(--tinte)}
+.leistung ul p,.leistung li li,.leistung-schluss{color:#3B3532}.leistung li a{color:var(--tinte)}
 .leistung li ul{padding:0;display:block}.leistung li li + li{margin-top:6px}
 .leistung-schluss{margin:20px 0 6px}
 
@@ -284,6 +286,13 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   #termin[open]{animation:fenster .35s var(--kurve)}@keyframes fenster{from{opacity:0;transform:translateY(14px)}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}
+/* Drei Schwerpunkte am Handy: feste Werte aus der Vorgabe vom 29.12.2026 */
+@media (max-width:819px){
+  .themen h2{font-size:34px;line-height:1.15}
+  .thema h3{font-size:26px;line-height:1.2}
+  .thema-text{margin-top:10px}.thema-text,.leistung ul p,.leistung li li,.leistung-schluss{font-size:17px;line-height:25px}
+  .leistung{margin-top:8px}.leistung button{font-size:16px;line-height:1.4}
+}
 @media (max-width:374px){.marke{gap:9px}.wortmarke{font-size:1.5rem}.menue-knopf{font-size:1.3rem}}
 @media (max-width:359px){.marke{gap:9px}.marke .monogramm,.kompakt .marke .monogramm{width:42px;height:42px}.wortmarke{font-size:1.32rem}.menue-knopf{font-size:1.2rem;padding-left:4px}}
 @media print{.kopf,.nacht,#termin,body::before{display:none}}
