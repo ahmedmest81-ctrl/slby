@@ -29,6 +29,7 @@
   --nacht:#302D2A;             /* der eine dunkle Ton: Kopfzeile, Menü, Knöpfe, Terminfenster, Abschluss */
   --hell:var(--schrift-auf-braun); --hell-leise:#C0BDB9; --linie-nacht:#6E6A66;
   /* Schrift */
+  --cormorant:"Cormorant Garamond",Garamond,Georgia,serif;   /* Startbereich und „Über mich“ */
   --serif:"Baskervville","Baskerville","Baskerville Old Face","Times New Roman",serif;
   --t-1:clamp(2.5rem,4.7vw,4.25rem);       /* Abschnitte */
   --t-2:clamp(1.75rem,2.9vw,2.75rem);      /* große Zeilen */
@@ -91,7 +92,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .marke .monogramm{width:61px;height:61px;transition:width .4s var(--kurve),height .4s var(--kurve)}
 .kompakt .marke .monogramm{width:49.5px;height:49.5px}
 /* Name und Menü in der Schrift der Überschriften: feiner Schnitt für große Grade */
-.wortmarke{font:400 1.625rem/1 var(--serif);letter-spacing:-.018em}
+.wortmarke{--wm:1.625rem;font:500 calc(var(--wm)*1.107)/var(--wm) var(--cormorant);letter-spacing:-.01em}
 .menue,.menue nav,.menue-termin{display:flex;align-items:center}
 .menue{gap:clamp(20px,2.6vw,40px)}.menue nav{gap:clamp(16px,2.2vw,34px)}
 .menue nav a{padding:12px 0;font:var(--fliesstext);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
@@ -108,14 +109,16 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .hero-bild{position:absolute;z-index:0;inset:0 0 0 28%;overflow:hidden;background:url(../img/wandputz.webp) 0 0/720px 720px repeat,url(../img/morgenlicht.webp) 0 0/100% 100% no-repeat,var(--sand);background-blend-mode:soft-light,normal;-webkit-mask-image:radial-gradient(ellipse 100% 150% at 100% 45%,rgba(0,0,0,1.000) 36.0%,rgba(0,0,0,0.997) 40.6%,rgba(0,0,0,0.977) 45.1%,rgba(0,0,0,0.931) 49.7%,rgba(0,0,0,0.855) 54.3%,rgba(0,0,0,0.754) 58.9%,rgba(0,0,0,0.632) 63.4%,rgba(0,0,0,0.500) 68.0%,rgba(0,0,0,0.368) 72.6%,rgba(0,0,0,0.246) 77.1%,rgba(0,0,0,0.145) 81.7%,rgba(0,0,0,0.069) 86.3%,rgba(0,0,0,0.023) 90.9%,rgba(0,0,0,0.003) 95.4%,rgba(0,0,0,0.000) 100.0%);mask-image:radial-gradient(ellipse 100% 150% at 100% 45%,rgba(0,0,0,1.000) 36.0%,rgba(0,0,0,0.997) 40.6%,rgba(0,0,0,0.977) 45.1%,rgba(0,0,0,0.931) 49.7%,rgba(0,0,0,0.855) 54.3%,rgba(0,0,0,0.754) 58.9%,rgba(0,0,0,0.632) 63.4%,rgba(0,0,0,0.500) 68.0%,rgba(0,0,0,0.368) 72.6%,rgba(0,0,0,0.246) 77.1%,rgba(0,0,0,0.145) 81.7%,rgba(0,0,0,0.069) 86.3%,rgba(0,0,0,0.023) 90.9%,rgba(0,0,0,0.003) 95.4%,rgba(0,0,0,0.000) 100.0%)}
 .hero-bild img{position:absolute;right:0;top:calc(var(--h)*-.05);width:auto;height:calc(var(--h)*1.32);max-width:none}
 .hero-titel,.hero-oben,.hero-unten{z-index:1}
-.hero-titel{order:2;margin-top:auto;font:400 min(5.05vw,calc(var(--h)*.125),5.5rem)/1.05 var(--serif);letter-spacing:-.025em;white-space:nowrap}
+/* --tg ist die Größe in der früheren Schrift; der Faktor gleicht Cormorant optisch an, damit Breite und Platz gleich bleiben */
+.hero-titel{--tg:min(5.05vw,calc(var(--h)*.125),5.5rem);order:2;margin-top:auto;font:500 calc(var(--tg)*1.09)/calc(var(--tg)*1.05) var(--cormorant);letter-spacing:-.015em;white-space:nowrap}
 .hero-oben{order:1;display:flex;align-items:stretch;gap:clamp(18px,2vw,34px)}
 .hero-oben li .link{padding:4px 0;background:none}
 .hero-oben li .link:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .hero-oben p{align-self:stretch;max-width:19em;padding:6px 0 6px clamp(18px,2vw,34px);border-left:1px solid #C9C3BF}
-.hero-unten{order:3;width:min(27em,40vw);margin:clamp(16px,2.6svh,28px) 0 0 2.15vw}
-.hero-worte{font:500 clamp(23px,1.55vw,26px)/1.35 "Cormorant Garamond",Garamond,Georgia,serif}.hero-worte p + p{margin-top:16px}
+.hero-unten{order:3;width:min(27em,40vw);min-height:calc(clamp(23px,1.55vw,26px)*5.4 + 98px);margin:clamp(16px,2.6svh,28px) 0 0 2.15vw}
+.hero-worte{font:500 24px/1.4 var(--cormorant);text-align:left;text-wrap:pretty}
 .hero-unten .aktionen{margin-top:28px}
+.hero .knopf,.menue-knopf{font:500 20px/1.2 var(--cormorant)}
 
 /* Drei Schwerpunkte: Name links, Text und Leistungen rechts */
 .themen{padding-block:26px var(--luft)}
@@ -136,7 +139,6 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* Über mich */
 .person{padding-bottom:var(--luft);display:grid;grid-template-rows:auto auto 1fr;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,60px) var(--spalt)}
 /* Über mich: eigene Schriften nach Vorgabe vom 29.12.2026 */
-.person{--cormorant:"Cormorant Garamond",Garamond,Georgia,serif}
 .person h2{grid-column:1/-1;font-family:var(--cormorant);font-weight:500;letter-spacing:-.012em;color:var(--tinte)}
 .portraet{grid-column:1/6;grid-row:2;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .person-weg{grid-column:7/-1;grid-row:2/span 2;max-width:41rem}
@@ -222,11 +224,11 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* Kleinere Bildschirme */
 @media (max-width:1180px){
   .hero-unten .aktionen{gap:8px 20px}.hero-unten .knopf{padding-inline:18px}
-  .menue nav{gap:16px}.menue{gap:18px}.wortmarke{font-size:1.25rem}.menue .knopf{padding-inline:16px}
+  .menue nav{gap:16px}.menue{gap:18px}.wortmarke{--wm:1.25rem}.menue .knopf{padding-inline:16px}
 }
 @media (max-width:1000px){
   :root{--kopf:68px;--oben:60px}
-  .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font:var(--bedienung)}
+  .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none}
   .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--nacht);color:var(--hell);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
   .kompakt .menue{top:var(--oben)}
   .menue-offen .menue{visibility:visible;opacity:1}.menue-offen{overflow:hidden}
@@ -243,7 +245,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   /* Das Foto füllt, was der Text übrig lässt; es hängt am unteren Rand, damit der Titel immer unter dem Kinn liegt */
   .hero-bild{position:relative;inset:auto;order:1;flex:none;height:clamp(74vw,calc(min(100svh - var(--kopf) - var(--vorschau),97vw + 222px) - var(--rest,221.8px)),97vw);-webkit-mask-image:none;mask-image:none}
   .hero-bild img{right:-7vw;top:auto;bottom:-52vw;width:100vw;height:auto}
-  .hero-titel{order:2;margin:-1.62em var(--rand) .5em;font-size:calc((77vw - var(--rand))/9.35);line-height:1.12}
+  .hero-titel{order:2;--tg:calc((77vw - var(--rand))/9.35);margin:calc(var(--tg)*-1.62) var(--rand) calc(var(--tg)*.5);line-height:calc(var(--tg)*1.12)}
   .hero-unten{display:contents}
   .hero-worte{order:3;margin:28px var(--rand) 0}
   .hero-oben{display:none}
@@ -266,7 +268,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:600px){
   html{font-size:85%;scroll-padding-top:56px}
   :root{--t-3:1.5rem;--luft:80px;--kopf:62px;--oben:56px}
-  .kopf{gap:8px}.marke{gap:11px}.marke .monogramm{width:47.5px;height:47.5px}.kompakt .marke .monogramm{width:43.5px;height:43.5px}.wortmarke{font-size:1.65rem}.menue-knopf{padding-left:10px}
+  .kopf{gap:8px}.marke{gap:11px}.marke .monogramm{width:47.5px;height:47.5px}.kompakt .marke .monogramm{width:43.5px;height:43.5px}.wortmarke{--wm:1.65rem}.menue-knopf{padding-left:10px}
   .menue nav a{font-size:clamp(1.875rem,6.9vw,2.4rem)}
   .knopf{min-height:48px;padding:8px 24px}.menue .knopf{min-height:50px}
   :root{--vorschau:74px}.hero-unten .aktionen{margin-bottom:20px}
@@ -299,7 +301,6 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .thema-text{margin-top:10px}
   .leistung{margin-top:8px}
 }
-@media (max-width:374px){.marke{gap:9px}.wortmarke{font-size:1.5rem}}
-@media (max-width:349px){.hero-worte{font-size:20.5px}}
-@media (max-width:359px){.marke{gap:9px}.marke .monogramm,.kompakt .marke .monogramm{width:42px;height:42px}.wortmarke{font-size:1.32rem}.menue-knopf{padding-left:4px}}
+@media (max-width:374px){.marke{gap:9px}.wortmarke{--wm:1.5rem}}
+@media (max-width:359px){.marke{gap:9px}.marke .monogramm,.kompakt .marke .monogramm{width:42px;height:42px}.wortmarke{--wm:1.32rem}.menue-knopf{padding-left:4px}}
 @media print{.kopf,.nacht,#termin,body::before{display:none}}
