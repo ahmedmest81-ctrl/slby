@@ -116,9 +116,8 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .hero-oben li .link:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .hero-oben p{align-self:stretch;max-width:19em;padding:6px 0 6px clamp(18px,2vw,34px);border-left:1px solid #C9C3BF}
 .hero-unten{order:3;width:min(27em,40vw);min-height:calc(clamp(23px,1.55vw,26px)*5.4 + 98px);margin:clamp(16px,2.6svh,28px) 0 0 2.15vw}
-.hero-worte{font:500 24px/1.4 var(--cormorant);text-align:left;text-wrap:pretty}
-@media (min-width:820px){.hero-worte{text-wrap:balance}}
-.hero-unten .aktionen{margin-top:28px}
+.hero-worte{font:italic 500 24px/1.5 var(--cormorant);letter-spacing:.01em;font-synthesis:none;text-align:left;text-wrap:balance}
+.hero-unten .aktionen{margin-top:30px}
 .hero .knopf,.menue-knopf{font:500 20px/1.2 var(--cormorant)}
 
 /* Drei Schwerpunkte: Name links, Text und Leistungen rechts */
@@ -248,9 +247,9 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .hero-bild img{right:-7vw;top:auto;bottom:-52vw;width:100vw;height:auto}
   .hero-titel{order:2;--tg:calc((77vw - var(--rand))/9.35);margin:calc(var(--tg)*-1.62) var(--rand) calc(var(--tg)*.5);line-height:calc(var(--tg)*1.12)}
   .hero-unten{display:contents}
-  .hero-worte{order:3;margin:28px var(--rand) 0}
+  .hero-worte{order:3;max-width:310px;margin:30px var(--rand) 0;font-size:21px}
   .hero-oben{display:none}
-  .hero-unten .aktionen{order:5;margin:28px var(--rand) 26px}.hero-unten .aktionen .link{display:none}
+  .hero-unten .aktionen{order:5;margin:30px var(--rand) 26px}.hero-unten .aktionen .link{display:none}
   .thema{display:flex;flex-direction:column;padding-block:28px}
   .person{display:block}.person > * + *{margin-top:28px}
   .kontakt{grid-template-columns:minmax(0,1fr);gap:44px}
