@@ -48,6 +48,9 @@
 /* 3 ---------- Grundlagen */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:65px;-webkit-text-size-adjust:100%}
+/* Volle Breite: die Seite lässt sich nicht seitlich verschieben, am Handy bleibt kein Streifen für die Bildlaufleiste frei */
+html{overflow-x:hidden;overscroll-behavior-x:none}
+@media (max-width:819px){html{scrollbar-width:none;touch-action:pan-y pinch-zoom}html::-webkit-scrollbar{display:none}}
 body{margin:0;background:var(--wand);color:var(--tinte);font:var(--fliesstext);overflow-x:clip}
 /* Die Wand steht fest, der Inhalt läuft darüber */
 body::before{content:"";position:fixed;z-index:-1;inset:0 0 auto;height:100vh;height:100lvh;background:var(--putz);background-blend-mode:soft-light;pointer-events:none}
@@ -128,11 +131,6 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .themen h2,.thema h3{font-weight:400;color:#211B18}
 .thema h3{font-size:var(--t-2);line-height:1.12;letter-spacing:-.018em}
 .thema-text{max-width:33em;margin-top:.45em}
-/* Ort unter dem Namen, führt zu „Standorte“. Die Tippfläche ist größer als die Zeile */
-.thema{grid-template-rows:auto 1fr}.thema-inhalt{grid-column:2;grid-row:1/span 2}
-.thema-ort{margin:4px 0 0;font:var(--hinweis)}
-.thema-ort a{position:relative;display:inline-block;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.thema-ort a::after{content:"";position:absolute;inset:-12px -10px}
 /* Leistungen je Schwerpunkt, zum Öffnen */
 .leistung{margin-top:16px;border-top:0}
 .leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px}
@@ -238,7 +236,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 }
 @media (max-width:699px){
   .orte h2{font-size:32px;line-height:1.15}
-  .ort img{width:100vw;max-width:none;margin-left:calc(var(--rand)*-1)}
+  .ort img{width:calc(100% + 2*var(--rand));max-width:none;margin-left:calc(var(--rand)*-1)}
   .ort h3{font-size:28px}
 }
 
