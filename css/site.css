@@ -217,7 +217,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 #termin details > div{padding-bottom:24px;display:grid;gap:14px}#termin .knopf{justify-self:start}.leise{font:var(--hinweis)}
 
 /* Standorte: drei Formate, drei Bezirke */
-.orte{padding-block:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,7vw,112px) var(--spalt)}
+.orte{padding-bottom:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,7vw,112px) var(--spalt)}
 .orte h2{grid-column:1/-1;margin-bottom:calc(clamp(56px,7vw,112px)*-.42);font-weight:400}
 .ort{scroll-margin-top:28px}.ort .bild{overflow:hidden}.ort .bild img{width:100%;height:100%;object-fit:cover}
 .ort-a{grid-column:1/8}.ort-b{grid-column:9/-1;margin-top:clamp(0px,5vw,84px)}.ort-c{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}
