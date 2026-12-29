@@ -6,7 +6,6 @@
 @font-face{font-family:"Cormorant Garamond";src:url(../fonts/cormorant-garamond-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(../fonts/cormorant-garamond-latin-wght-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
 @font-face{font-family:"Jost";src:url(../fonts/jost-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Baskervville";src:url(../fonts/baskervville-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Baskervville";src:url(../fonts/baskervville-latin-wght-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
 
@@ -18,20 +17,22 @@
   --wand:#F3F0ED;              /* Seitenhintergrund, mit feiner Putzstruktur */
   --papier:#ECE8E4;            /* ruhige zweite Fläche: Preise, Terminfenster */
   --ueberschrift:#211612;
-  --tinte:#211E1E;             /* Fließtext */
-  --stein:#554E4B;             /* ruhiger Text */
+  /* ===== Kleine Texte: Schrift, Größe und Farbe der ganzen Website, nur hier ändern ===== */
+  --sans:"Jost","Century Gothic",Arial,sans-serif;
+  --fliesstext:400 17px/1.75 var(--sans);   /* alle Fließtexte, Beschreibungen, Preise, Zeiten, Links */
+  --hinweis:400 13px/1.6 var(--sans);       /* kleine Bezeichnungen, Hinweise, Fußnoten */
+  --bedienung:400 17px/1.3 var(--sans);     /* Knöpfe und Menü */
+  --tinte:#2E2A26;                          /* Textfarbe auf hellem Grund */
+  /* auf dunklem Grund gilt --hell, siehe unten */
   --linie:#DCD8D5;
   --sand:#DCC9BD;              /* Sandbeige mit Pfirsich hinter dem Profil */
   --nacht:#302D2A;             /* der eine dunkle Ton: Kopfzeile, Menü, Knöpfe, Terminfenster, Abschluss */
   --hell:var(--schrift-auf-braun); --hell-leise:#C0BDB9; --linie-nacht:#6E6A66;
   /* Schrift */
   --serif:"Baskervville","Baskerville","Baskerville Old Face","Times New Roman",serif;
-  --sans:"Source Sans 3",Arial,sans-serif;
   --t-1:clamp(2.5rem,4.7vw,4.25rem);       /* Abschnitte */
   --t-2:clamp(1.75rem,2.9vw,2.75rem);      /* große Zeilen */
   --t-3:clamp(1.375rem,1.7vw,1.625rem);    /* Zwischentitel */
-  --t-text:clamp(1.0625rem,1.2vw,1.1875rem);
-  --t-klein:.9375rem;
   /* Raum und Raster */
   --rand:max(clamp(20px,4.67vw,96px),calc((100vw - 1640px)/2));
   --luft:clamp(88px,12vw,184px);
@@ -46,7 +47,7 @@
 /* 3 ---------- Grundlagen */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:65px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--wand);color:var(--tinte);font:400 var(--t-text)/1.62 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--wand);color:var(--tinte);font:var(--fliesstext);overflow-x:clip}
 /* Die Wand steht fest, der Inhalt läuft darüber */
 body::before{content:"";position:fixed;z-index:-1;inset:0 0 auto;height:100vh;height:100lvh;background:var(--putz);background-blend-mode:soft-light;pointer-events:none}
 h1,h2,h3,h4,p,dl,dd,ul,blockquote,address{margin:0;padding:0}
@@ -54,8 +55,8 @@ ul{list-style:none}address{font-style:normal}img{display:block;max-width:100%;he
 h1,h2,h3,h4,blockquote{color:var(--ueberschrift);font-family:var(--serif);font-weight:400;text-wrap:balance}
 h2{font-size:var(--t-1);font-weight:350;line-height:1.04;letter-spacing:-.022em}
 h3{font-size:var(--t-3);line-height:1.2;letter-spacing:-.008em}
-em{font-style:italic;letter-spacing:-.012em}b{font-weight:600}
-p{text-wrap:pretty}small{font-size:var(--t-klein)}
+em{font-style:italic;letter-spacing:-.012em}b{font-weight:inherit}
+p{text-wrap:pretty}small{font:var(--hinweis)}
 a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .rand{padding-inline:var(--rand)}
@@ -63,7 +64,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .sprung:focus{top:12px}
 
 /* 4 ---------- Bausteine */
-.knopf{min-height:54px;padding:10px 28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--nacht);border-radius:0;background:var(--nacht);color:var(--schrift-auf-braun);font:400 1.1875rem/1.2 var(--serif);letter-spacing:-.006em;font-feature-settings:"lnum";text-decoration:none;text-align:center;transition:background-color .3s,color .3s}
+.knopf{min-height:54px;padding:10px 28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--nacht);border-radius:0;background:var(--nacht);color:var(--schrift-auf-braun);font:var(--bedienung);text-decoration:none;text-align:center;transition:background-color .3s,color .3s}
 @media (hover:hover){.knopf:hover{background:transparent;color:var(--nacht)}}
 .link{display:inline-block;padding:10px 0;border:0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/100% 1px no-repeat;text-decoration:none;text-align:left;transition:background-size .45s var(--kurve)}
 .link:hover{background-size:0 1px;background-position:100% calc(100% - 8px)}
@@ -93,7 +94,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .wortmarke{font:400 1.625rem/1 var(--serif);letter-spacing:-.018em}
 .menue,.menue nav,.menue-termin{display:flex;align-items:center}
 .menue{gap:clamp(20px,2.6vw,40px)}.menue nav{gap:clamp(16px,2.2vw,34px)}
-.menue nav a{padding:12px 0;font:400 1.1875rem/1.62 var(--serif);letter-spacing:-.008em;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
+.menue nav a{padding:12px 0;font:var(--fliesstext);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .4s var(--kurve)}
 .menue nav a:hover{background-size:100% 1px}
 .menue .knopf{min-height:46px;padding:8px 22px}
 .menue-tel,.menue-knopf{display:none}
@@ -109,11 +110,11 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .hero-titel,.hero-oben,.hero-unten{z-index:1}
 .hero-titel{order:2;margin-top:auto;font:400 min(5.05vw,calc(var(--h)*.125),5.5rem)/1.05 var(--serif);letter-spacing:-.025em;white-space:nowrap}
 .hero-oben{order:1;display:flex;align-items:stretch;gap:clamp(18px,2vw,34px)}
-.hero-oben li .link{padding:4px 0;background:none;font:400 1.1875rem/1.4 var(--serif)}
+.hero-oben li .link{padding:4px 0;background:none}
 .hero-oben li .link:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-.hero-oben p{align-self:stretch;max-width:19em;padding:6px 0 6px clamp(18px,2vw,34px);border-left:1px solid #C9C3BF;font-size:1.0625rem;line-height:1.5;color:var(--stein)}
+.hero-oben p{align-self:stretch;max-width:19em;padding:6px 0 6px clamp(18px,2vw,34px);border-left:1px solid #C9C3BF}
 .hero-unten{order:3;width:min(27em,40vw);margin:clamp(16px,2.6svh,28px) 0 0 2.15vw}
-.hero-worte{font:500 clamp(23px,1.55vw,26px)/1.35 "Cormorant Garamond",Garamond,Georgia,serif;color:#2E2A26}.hero-worte p + p{margin-top:16px}
+.hero-worte{font:500 clamp(23px,1.55vw,26px)/1.35 "Cormorant Garamond",Garamond,Georgia,serif}.hero-worte p + p{margin-top:16px}
 .hero-unten .aktionen{margin-top:28px}
 
 /* Drei Schwerpunkte: Name links, Text und Leistungen rechts */
@@ -123,33 +124,30 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .thema:last-child{border-bottom:1px solid var(--linie)}
 .themen h2,.thema h3{font-weight:400;color:#211B18}
 .thema h3{font-size:var(--t-2);line-height:1.12;letter-spacing:-.018em}
-.thema-text{max-width:33em;margin-top:.45em;color:#3B3532}
+.thema-text{max-width:33em;margin-top:.45em}
 /* Leistungen je Schwerpunkt, zum Öffnen */
 .leistung{margin-top:16px;border-top:0}
-.leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px;font-weight:500;color:#645A53}
-.leistung button .zeichen{color:inherit}
+.leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px}
 .leistung ul{padding:10px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px var(--spalt)}
 .leistung h4{margin-bottom:4px;font-size:clamp(1.1875rem,1.45vw,1.375rem);line-height:1.25}
-.leistung ul p,.leistung li li,.leistung-schluss{color:#3B3532}.leistung li a{color:var(--tinte)}
 .leistung li ul{padding:0;display:block}.leistung li li + li{margin-top:6px}
 .leistung-schluss{margin:20px 0 6px}
 
 /* Über mich */
 .person{padding-bottom:var(--luft);display:grid;grid-template-rows:auto auto 1fr;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,60px) var(--spalt)}
 /* Über mich: eigene Schriften nach Vorgabe vom 29.12.2026 */
-.person{--cormorant:"Cormorant Garamond",Garamond,Georgia,serif;--jost:"Jost","Century Gothic",Arial,sans-serif;color:#2E2A26}
-.person h2{grid-column:1/-1;font-family:var(--cormorant);font-weight:500;letter-spacing:-.012em;color:inherit}
+.person{--cormorant:"Cormorant Garamond",Garamond,Georgia,serif}
+.person h2{grid-column:1/-1;font-family:var(--cormorant);font-weight:500;letter-spacing:-.012em;color:var(--tinte)}
 .portraet{grid-column:1/6;grid-row:2;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .person-weg{grid-column:7/-1;grid-row:2/span 2;max-width:41rem}
-.person-weg p{max-width:36em;font:400 17px/1.75 var(--jost)}.person-weg p + p{margin-top:22px}
+.person-weg p{max-width:36em}.person-weg p + p{margin-top:22px}
 .person-weg .person-auftakt{max-width:none;font:500 clamp(36px,3.2vw,50px)/1.16 var(--cormorant);letter-spacing:-.008em;text-wrap:balance}
 .person-weg .person-auftakt + p{margin-top:30px}
 .person-weg .person-gruss{font:italic 500 30px/1.25 var(--cormorant)}
 .person dl{grid-column:1/6;grid-row:3;align-self:start}
 .person dl div{padding:11px 0;display:grid;grid-template-columns:8em minmax(0,1fr);gap:0 16px;border-top:1px solid var(--linie)}
-.person dl div{align-items:baseline}
-.person dt{font:400 13px/1.6 var(--jost)}
-.person dd{font:400 17px/1.6 var(--jost)}
+.person dl div,.wissen dl div{align-items:baseline}
+.person dt,.wissen dt,.tarif-3 thead th{font:var(--hinweis)}
 
 /* Preise */
 .preise{padding-block:var(--luft);background:var(--papier);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px var(--spalt)}
@@ -159,24 +157,24 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .preise-liste > .klappe:first-child{border-top:0}.preise-liste > .klappe:first-child button{padding-top:6px}
 .preise-liste .klappe h3{font-size:clamp(1.5rem,2.1vw,2rem)}
 .tarif{width:100%;border-collapse:collapse;table-layout:fixed}
-.tarif th,.tarif td{padding:15px 0;border-top:1px solid var(--linie);vertical-align:baseline;text-align:left;font-weight:400;line-height:1.45}
+.tarif th,.tarif td{padding:11px 0;border-top:1px solid var(--linie);vertical-align:baseline;text-align:left;font-weight:400}
 .tarif tbody tr:first-child > *{border-top-color:transparent}
-.tarif td{width:8.2em;text-align:right;font-family:var(--serif);font-size:1.1em;font-feature-settings:"lnum","tnum";white-space:nowrap}
-.tarif td.wort{font-family:var(--sans);font-size:1em;white-space:normal}
-.tarif th small{display:block;color:var(--stein)}
-.tarif-3 td,.tarif-3 thead th + th{width:6.6em}
-.tarif-3 thead th{border:0;padding:16px 0 8px;font-size:var(--t-klein);color:var(--stein);vertical-align:bottom}
-.tarif-3 thead th:first-child{font:italic 400 1.1875rem/1.3 var(--serif);color:var(--nacht)}
-.tarif-3 thead th + th{text-align:right}
+.tarif td{width:8.2em;text-align:right;font-feature-settings:"tnum";white-space:nowrap}
+.tarif td.wort{white-space:normal}
+.tarif th small{display:block}
+.tarif-3 td,.tarif-3 thead th + th{width:112px}
+.tarif-3 thead th{border:0;padding:16px 0 8px;vertical-align:bottom}
+.tarif-3 thead th:first-child{font:var(--bedienung)}
+.tarif-3 thead th + th{text-align:right;white-space:nowrap}
 .tarif-3 tbody tr:first-child > *{border-top-color:var(--linie)}
 .tarif + .tarif{margin-top:20px}
-.anmerkung{padding:20px 0 6px;border-top:1px solid var(--linie);display:grid;gap:12px;color:var(--stein)}.anmerkung p{max-width:39em}
+.anmerkung{padding:20px 0 6px;border-top:1px solid var(--linie);display:grid;gap:12px}.anmerkung p{max-width:39em}
 .preise-liste .klappe-inhalt > div::after{content:"";display:block;height:26px}
 .wissen{padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--linie)}
 .wissen h3{font-size:clamp(1.5rem,2.1vw,2rem)}.wissen dl{margin-top:18px}
 .wissen dl div{padding:16px 0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:4px var(--spalt);border-top:1px solid var(--linie)}
 .wissen dl div:first-child{border-top:0}
-.wissen dt{font-family:var(--serif);font-size:1.1em}.wissen dd{color:var(--stein)}.wissen dd b{color:var(--tinte)}
+
 
 /* Kontakt und Fußzeile */
 .nacht h2,.nacht h3{color:inherit}
@@ -189,20 +187,20 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .standorte h3{font-size:clamp(1.375rem,2vw,1.875rem)}.standorte button .zeichen{margin-left:auto;color:var(--hell-leise)}
 .standorte .klappe h3 button{justify-content:flex-start;gap:clamp(16px,2vw,30px);min-height:76px}
 .plz{flex:none;font:300 1.35em/1 var(--serif);letter-spacing:-.03em;font-feature-settings:"lnum","tnum";color:var(--hell-leise)}
-.ort-innen{padding:2px 0 26px;display:grid;gap:16px;color:var(--hell-leise)}
+.ort-innen{padding:2px 0 26px;display:grid;gap:16px}
 .zeiten{max-width:22em}.zeiten div{padding:7px 0;display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--linie-nacht);color:var(--hell)}
 .zeiten dd{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ort-weg{display:flex;flex-wrap:wrap;gap:0 28px;color:var(--hell)}
 .ort-innen button.link{width:auto;min-height:0;display:inline-block;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/100% 1px no-repeat}
 
-.kontakt-tel{padding:8px 0;font:400 var(--t-3)/1.3 var(--serif);font-feature-settings:"lnum";text-decoration:none;white-space:nowrap}
+.kontakt-tel{padding:8px 0;text-decoration:none;white-space:nowrap}
 .kontakt-tel:hover,.fuss a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-.fuss{padding-block:40px 36px;display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,4.5vw,72px);font-size:1rem;line-height:1.6;color:var(--hell-leise)}
+.fuss{padding-block:40px 36px;display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,4.5vw,72px);color:var(--hell)}
 .fuss::before{content:"";grid-column:1/-1;height:1px;margin-bottom:12px;background:var(--linie-nacht)}
 .fuss .monogramm{width:64px;height:64px;color:var(--hell)}
 .fuss a{text-decoration:none;color:var(--hell)}.fuss nav{display:grid;justify-items:start}.fuss nav a{padding:4px 0}
 .fuss > p a{display:inline-block;padding:4px 0}
-.fuss-recht{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:var(--t-klein)}
+.fuss-recht{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font:var(--hinweis)}
 
 /* 7 ---------- Terminfenster */
 #termin{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:clamp(24px,4vw,44px);border:0;border-radius:0;background:var(--nacht);color:var(--hell)}
@@ -214,12 +212,12 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 #termin details{border-top:1px solid var(--linie-nacht)}
 #termin summary{min-height:64px;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 var(--t-3)/1.2 var(--serif);list-style:none;cursor:pointer}
 #termin summary::-webkit-details-marker{display:none}
-#termin details > div{padding-bottom:24px;display:grid;gap:14px}#termin .knopf{justify-self:start}.leise{color:var(--stein)}
+#termin details > div{padding-bottom:24px;display:grid;gap:14px}#termin .knopf{justify-self:start}.leise{font:var(--hinweis)}
 
 /* Auf dunklem Grund: heller Knopf, helle Schrift und Linien */
 .nacht .knopf,.menue .knopf,#termin .knopf{border-color:var(--hell);background:var(--hell);color:var(--nacht)}
 @media (hover:hover){.nacht .knopf:hover,.menue .knopf:hover,#termin .knopf:hover{background:transparent;color:var(--hell)}}
-#termin h2,#termin .zeichen{color:inherit}#termin .leise{color:var(--hell-leise)}
+#termin h2,#termin .zeichen{color:inherit}
 
 /* Kleinere Bildschirme */
 @media (max-width:1180px){
@@ -228,7 +226,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 }
 @media (max-width:1000px){
   :root{--kopf:68px;--oben:60px}
-  .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font:400 1.25rem/1.2 var(--serif);letter-spacing:-.008em}
+  .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font:var(--bedienung)}
   .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--nacht);color:var(--hell);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
   .kompakt .menue{top:var(--oben)}
   .menue-offen .menue{visibility:visible;opacity:1}.menue-offen{overflow:hidden}
@@ -259,7 +257,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (min-width:600px) and (max-width:819px){.hero-bild{--rest:203.5px;height:clamp(70vw,calc(min(100svh - var(--kopf) - var(--vorschau),97vw + 222px) - var(--rest)),97vw)}}
 @media (max-width:420px){
   .tarif th{overflow-wrap:break-word;hyphens:auto}
-  .tarif-3 td,.tarif-3 thead th + th{width:5.1em}.tarif-3 thead th + th{width:5.4em;padding-left:12px;line-height:1.25}.tarif td{width:6.6em}
+  .tarif td{width:6.6em}.tarif-3 td,.tarif-3 thead th + th{width:78px;padding-left:10px}
   .wissen dl div,.person dl div{grid-template-columns:minmax(0,1fr)}.person dl div{gap:3px}
   .aktionen .knopf{width:100%}
 }
@@ -267,17 +265,17 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 /* Handy: alles rund 15 % kleiner, damit mehr Luft bleibt. Lesetext geht nur auf 16 px zurück, Knöpfe bleiben gut zu treffen */
 @media (max-width:600px){
   html{font-size:85%;scroll-padding-top:56px}
-  :root{--t-text:1.1765rem;--t-klein:1.07rem;--t-3:1.5rem;--luft:80px;--kopf:62px;--oben:56px}
-  .kopf{gap:8px}.marke{gap:11px}.marke .monogramm{width:47.5px;height:47.5px}.kompakt .marke .monogramm{width:43.5px;height:43.5px}.wortmarke{font-size:1.65rem}.menue-knopf{font-size:1.4rem;padding-left:10px}
+  :root{--t-3:1.5rem;--luft:80px;--kopf:62px;--oben:56px}
+  .kopf{gap:8px}.marke{gap:11px}.marke .monogramm{width:47.5px;height:47.5px}.kompakt .marke .monogramm{width:43.5px;height:43.5px}.wortmarke{font-size:1.65rem}.menue-knopf{padding-left:10px}
   .menue nav a{font-size:clamp(1.875rem,6.9vw,2.4rem)}
-  .knopf{min-height:48px;padding:8px 24px;font-size:1.1765rem}.menue .knopf{min-height:50px}
+  .knopf{min-height:48px;padding:8px 24px}.menue .knopf{min-height:50px}
   :root{--vorschau:74px}.hero-unten .aktionen{margin-bottom:20px}
   .themen{padding-top:18px}.themen-liste{margin-top:18px}
   .thema{padding-top:22px}.thema:not(:last-child){padding-bottom:22px}
   .klappe button{min-height:52px;padding-block:13px}.zeichen{transform:scale(.88)}
   .tarif th,.tarif td{padding-block:12px}.wissen dl div{padding-block:13px}
   .kontakt{padding-block:76px 64px;gap:36px}.kontakt-text > p{margin:20px 0 26px}.standorte .klappe h3 button{min-height:62px}.standorte h3{font-size:1.5rem}
-  .fuss{font-size:1.1rem;padding-block:32px 28px}.fuss .monogramm{width:54px;height:54px}
+  .fuss{padding-block:32px 28px}.fuss .monogramm{width:54px;height:54px}
   #termin summary{min-height:54px}
 }
 
@@ -298,10 +296,10 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
   .person h2{font-size:32px;line-height:1.15}
   .themen h2{font-size:34px;line-height:1.15}
   .thema h3{font-size:26px;line-height:1.2}
-  .thema-text{margin-top:10px}.thema-text,.leistung ul p,.leistung li li,.leistung-schluss{font-size:17px;line-height:25px}
-  .leistung{margin-top:8px}.leistung button{font-size:16px;line-height:1.4}
+  .thema-text{margin-top:10px}
+  .leistung{margin-top:8px}
 }
-@media (max-width:374px){.marke{gap:9px}.wortmarke{font-size:1.5rem}.menue-knopf{font-size:1.3rem}}
+@media (max-width:374px){.marke{gap:9px}.wortmarke{font-size:1.5rem}}
 @media (max-width:349px){.hero-worte{font-size:20.5px}}
-@media (max-width:359px){.marke{gap:9px}.marke .monogramm,.kompakt .marke .monogramm{width:42px;height:42px}.wortmarke{font-size:1.32rem}.menue-knopf{font-size:1.2rem;padding-left:4px}}
+@media (max-width:359px){.marke{gap:9px}.marke .monogramm,.kompakt .marke .monogramm{width:42px;height:42px}.wortmarke{font-size:1.32rem}.menue-knopf{padding-left:4px}}
 @media print{.kopf,.nacht,#termin,body::before{display:none}}
