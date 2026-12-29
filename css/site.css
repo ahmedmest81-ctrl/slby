@@ -121,16 +121,15 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .hero-unten .aktionen{margin-top:30px}
 .hero .knopf,.menue-knopf{font:500 20px/1.2 var(--cormorant)}
 
-/* Meine Schwerpunkte: mittig, ohne Linien zwischen den Fachgebieten. Nur die geöffneten Leistungen stehen linksbündig */
-.themen{padding-block:44px var(--luft);text-align:center}
-.themen h2{margin-bottom:38px;font:400 16px/1.6 var(--sans);letter-spacing:0;color:var(--gruen)}
+/* Meine Schwerpunkte: nur die kleine Überschrift steht mittig, alles darunter linksbündig, ohne Linien zwischen den Fachgebieten */
+.themen{padding-block:44px var(--luft)}.themen-liste{max-width:720px;margin-inline:auto}
+.themen h2{margin-bottom:38px;text-align:center;font:400 16px/1.6 var(--sans);letter-spacing:0;color:var(--gruen)}
 .thema + .thema{margin-top:58px}
 .thema h3{font-size:50px;line-height:1.12;letter-spacing:-.012em;white-space:nowrap;color:var(--tinte)}
-.thema-text{max-width:33em;margin:14px auto 0;line-height:1.7;text-wrap:balance}
+.thema-text{max-width:33em;margin:14px 0 0;line-height:1.7;text-wrap:balance}
 /* Leistungen je Schwerpunkt, zum Öffnen */
 .leistung{margin-top:10px;border-top:0}
-.leistung button{width:auto;min-height:48px;margin-inline:auto;padding:8px 0;justify-content:center;gap:14px;color:var(--gruen)}.leistung .zeichen{color:inherit}
-.leistung .klappe-inhalt{max-width:720px;margin-inline:auto;text-align:left}
+.leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px;color:var(--gruen)}.leistung .zeichen{color:inherit}
 /* Leistungen in allen drei Schwerpunkten: eine Spalte, feine Linie dazwischen, Namen in dunklem Grün */
 .leistung-liste{padding:6px 0 0;color:var(--tinte)}.leistung-vor{max-width:36em;padding-top:14px}.ganz{white-space:nowrap}
 .leistung-nach{max-width:36em;margin-top:20px}   /* mit den 4 px unter der letzten Leistung: 24 px */
