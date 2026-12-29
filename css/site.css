@@ -11,8 +11,6 @@
 :root{
   color-scheme:light;
   /* Farben */
-  --kopfzeile:#54453E;         /* matte Bronze, einfarbig */
-  --termin-button:#54463F;
   --schrift-auf-braun:#F8F3EF;
   --wand:#F3F0ED;              /* Seitenhintergrund, mit feiner Putzstruktur */
   --papier:#ECE8E4;            /* ruhige zweite Fläche: Preise, Terminfenster */
@@ -21,8 +19,8 @@
   --stein:#554E4B;             /* ruhiger Text */
   --linie:#DCD8D5;
   --sand:#DCC9BD;              /* Sandbeige mit Pfirsich hinter dem Profil */
-  --nacht:#302D2A;             /* Steingrau: Abschluss */
-  --hell:var(--schrift-auf-braun); --hell-leise:#C0BDB9; --linie-nacht:#524F4C;
+  --nacht:#302D2A;             /* der eine dunkle Ton: Kopfzeile, Menü, Knöpfe, Terminfenster, Abschluss */
+  --hell:var(--schrift-auf-braun); --hell-leise:#C0BDB9; --linie-nacht:#6E6A66;
   /* Schrift */
   --serif:"Baskervville","Baskerville","Baskerville Old Face","Times New Roman",serif;
   --sans:"Source Sans 3",Arial,sans-serif;
@@ -62,12 +60,12 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .sprung:focus{top:12px}
 
 /* 4 ---------- Bausteine */
-.knopf{min-height:54px;padding:10px 28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--termin-button);border-radius:0;background:var(--termin-button);color:var(--schrift-auf-braun);font:400 1.1875rem/1.2 var(--serif);letter-spacing:-.006em;text-decoration:none;text-align:center;transition:background-color .3s,color .3s}
-.knopf:hover{background:transparent;color:var(--termin-button)}
+.knopf{min-height:54px;padding:10px 28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--nacht);border-radius:0;background:var(--nacht);color:var(--schrift-auf-braun);font:400 1.1875rem/1.2 var(--serif);letter-spacing:-.006em;font-feature-settings:"lnum";text-decoration:none;text-align:center;transition:background-color .3s,color .3s}
+@media (hover:hover){.knopf:hover{background:transparent;color:var(--nacht)}}
 .link{display:inline-block;padding:10px 0;border:0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/100% 1px no-repeat;text-decoration:none;text-align:left;transition:background-size .45s var(--kurve)}
 .link:hover{background-size:0 1px;background-position:100% calc(100% - 8px)}
 .aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
-.zeichen{position:relative;flex:none;width:17px;height:17px;color:var(--termin-button)}
+.zeichen{position:relative;flex:none;width:17px;height:17px;color:var(--nacht)}
 .zeichen::before,.zeichen::after{content:"";position:absolute;left:0;top:8px;width:17px;height:1px;background:currentColor;transition:transform .45s var(--kurve)}
 .zeichen::after{transform:rotate(90deg)}
 [aria-expanded=true] > .zeichen::after,[open] > summary > .zeichen::after{transform:none}
@@ -81,8 +79,10 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 
 
 /* 5 ---------- Kopfzeile */
-.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--kopfzeile);color:var(--schrift-auf-braun);transition:height .4s var(--kurve)}
+.kopf{position:fixed;z-index:30;inset:0 0 auto;height:var(--kopf);padding-inline:var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--nacht);color:var(--schrift-auf-braun);transition:height .4s var(--kurve)}
 .kopf.kompakt{height:var(--oben)}
+/* feine Linie, damit die Leiste über dem dunklen Abschluss erkennbar bleibt */
+.kopf::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--linie-nacht)}
 .marke{display:flex;align-items:center;gap:13px;text-decoration:none;white-space:nowrap}
 .marke .monogramm{width:61px;height:61px;transition:width .4s var(--kurve),height .4s var(--kurve)}
 .kompakt .marke .monogramm{width:49.5px;height:49.5px}
@@ -129,11 +129,12 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .leistung-schluss{margin:20px 0 6px}
 
 /* Über mich */
-.person{padding-bottom:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,60px) var(--spalt)}
+.person{padding-bottom:var(--luft);display:grid;grid-template-rows:auto auto auto 1fr;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,60px) var(--spalt)}
 .person h2{grid-column:1/-1}
-.person blockquote{grid-column:3/-1;font-size:clamp(2rem,4.9vw,4.625rem);font-weight:300;line-height:1.09;letter-spacing:-.028em}
-.person dl{grid-column:1/6;grid-row:3;align-self:end}
-.person-text{grid-column:7/-1;grid-row:3;max-width:33em;font:400 clamp(1.1875rem,1.55vw,1.4375rem)/1.55 var(--serif)}
+.portraet{grid-column:1/6;grid-row:2/span 3;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.person blockquote{grid-column:6/-1;font-size:clamp(1.75rem,3.5vw,3.5rem);font-weight:400;line-height:1.14;letter-spacing:-.025em}
+.person-text{grid-column:6/-1;max-width:33em;font:400 clamp(1.1875rem,1.55vw,1.4375rem)/1.55 var(--serif)}
+.person dl{grid-column:6/-1;align-self:end;max-width:44em}
 .person dl div{padding:11px 0;display:grid;grid-template-columns:8em minmax(0,1fr);gap:0 16px;border-top:1px solid var(--linie)}
 .person dt{color:var(--stein)}
 
@@ -152,7 +153,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .tarif th small{display:block;color:var(--stein)}
 .tarif-3 td,.tarif-3 thead th + th{width:6.6em}
 .tarif-3 thead th{border:0;padding:16px 0 8px;font-size:var(--t-klein);color:var(--stein);vertical-align:bottom}
-.tarif-3 thead th:first-child{font:italic 400 1.1875rem/1.3 var(--serif);color:var(--termin-button)}
+.tarif-3 thead th:first-child{font:italic 400 1.1875rem/1.3 var(--serif);color:var(--nacht)}
 .tarif-3 thead th + th{text-align:right}
 .tarif-3 tbody tr:first-child > *{border-top-color:var(--linie)}
 .tarif + .tarif{margin-top:20px}
@@ -180,7 +181,7 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .zeiten dd{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ort-weg{display:flex;flex-wrap:wrap;gap:0 28px;color:var(--hell)}
 .ort-innen button.link{width:auto;min-height:0;display:inline-block;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/100% 1px no-repeat}
-.nacht .knopf{border-color:var(--hell);background:transparent}.nacht .knopf:hover{border-color:var(--hell);background:var(--hell);color:var(--tinte)}
+
 .kontakt-tel{padding:8px 0;font:400 var(--t-3)/1.3 var(--serif);font-feature-settings:"lnum";text-decoration:none;white-space:nowrap}
 .kontakt-tel:hover,.fuss a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .fuss{padding-block:40px 36px;display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,4.5vw,72px);font-size:1rem;line-height:1.6;color:var(--hell-leise)}
@@ -191,16 +192,21 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .fuss-recht{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:var(--t-klein)}
 
 /* 7 ---------- Terminfenster */
-#termin{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:clamp(24px,4vw,44px);border:0;border-radius:0;background:var(--papier);color:var(--tinte)}
-#termin::backdrop{background:rgba(37,34,31,.78)}
+#termin{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:clamp(24px,4vw,44px);border:0;border-radius:0;background:var(--nacht);color:var(--hell)}
+#termin::backdrop{background:rgba(20,18,16,.72)}
 .termin-kopf{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:22px}
 .termin-kopf h2{font-size:clamp(2rem,4vw,2.75rem)}
 #termin-zu{position:relative;flex:none;width:48px;height:48px;margin:-8px -14px 0 0;border:0;background:none}
 #termin-zu::before,#termin-zu::after{content:"";position:absolute;left:12px;top:23px;width:24px;height:1.5px;background:currentColor;transform:rotate(45deg)}#termin-zu::after{transform:rotate(-45deg)}
-#termin details{border-top:1px solid var(--linie)}
+#termin details{border-top:1px solid var(--linie-nacht)}
 #termin summary{min-height:64px;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 var(--t-3)/1.2 var(--serif);list-style:none;cursor:pointer}
 #termin summary::-webkit-details-marker{display:none}
 #termin details > div{padding-bottom:24px;display:grid;gap:14px}#termin .knopf{justify-self:start}.leise{color:var(--stein)}
+
+/* Auf dunklem Grund: heller Knopf, helle Schrift und Linien */
+.nacht .knopf,.menue .knopf,#termin .knopf{border-color:var(--hell);background:var(--hell);color:var(--nacht)}
+@media (hover:hover){.nacht .knopf:hover,.menue .knopf:hover,#termin .knopf:hover{background:transparent;color:var(--hell)}}
+#termin h2,#termin .zeichen{color:inherit}#termin .leise{color:var(--hell-leise)}
 
 /* Kleinere Bildschirme */
 @media (max-width:1180px){
@@ -210,11 +216,11 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:1000px){
   :root{--kopf:68px;--oben:60px}
   .menue-knopf{display:block;min-height:46px;padding:0 0 0 18px;border:0;background:none;font:400 1.25rem/1.2 var(--serif);letter-spacing:-.008em}
-  .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--putz);background-blend-mode:soft-light;color:var(--tinte);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+  .menue{position:fixed;inset:var(--kopf) 0 0;padding:clamp(20px,5vh,56px) var(--rand) 32px;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;overflow-y:auto;background:var(--nacht);color:var(--hell);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
   .kompakt .menue{top:var(--oben)}
   .menue-offen .menue{visibility:visible;opacity:1}.menue-offen{overflow:hidden}
   .menue nav{flex-direction:column;align-items:stretch;gap:0}
-  .menue nav a{padding:clamp(9px,1.7vh,18px) 0;border-bottom:1px solid var(--linie);background:none;font:350 clamp(1.875rem,8vw,2.75rem)/1.15 var(--serif);letter-spacing:-.02em}
+  .menue nav a{padding:clamp(9px,1.7vh,18px) 0;border-bottom:1px solid var(--linie-nacht);background:none;font:400 clamp(1.875rem,8vw,2.75rem)/1.15 var(--serif);letter-spacing:-.02em}
   .menue-termin{flex-direction:column;align-items:stretch;gap:10px}.menue .knopf{min-height:58px}
   .menue-tel{display:block;align-self:center}
   .marke .monogramm{width:51.5px;height:51.5px}.kompakt .marke .monogramm{width:45.5px;height:45.5px}
