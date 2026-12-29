@@ -216,6 +216,25 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 #termin summary::-webkit-details-marker{display:none}
 #termin details > div{padding-bottom:24px;display:grid;gap:14px}#termin .knopf{justify-self:start}.leise{font:var(--hinweis)}
 
+/* Standorte: drei Formate, drei Bezirke */
+.orte{padding-block:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,7vw,112px) var(--spalt)}
+.orte h2{grid-column:1/-1;margin-bottom:calc(clamp(56px,7vw,112px)*-.42);font-weight:400}
+.ort{scroll-margin-top:28px}.ort .bild{overflow:hidden}.ort .bild img{width:100%;height:100%;object-fit:cover}
+.ort-a{grid-column:1/8}.ort-b{grid-column:9/-1;margin-top:clamp(0px,5vw,84px)}.ort-c{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}
+.ort-a .bild{aspect-ratio:900/472}.ort-b .bild{aspect-ratio:4/5}.ort-c .bild{grid-column:1/9;aspect-ratio:1000/361}.ort-c .ort-text{grid-column:9/-1;padding-top:0}
+.ort-text{padding-top:20px;display:grid;gap:10px}
+.ort h3{font-size:var(--t-3)}.ort .plz{margin-right:.35em;color:inherit}.ort .ort-weg{color:inherit}
+.ort dl{max-width:20em}.ort dl div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-top:1px solid var(--linie)}
+.ort dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ort-a .ort-text{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px var(--spalt)}.ort-a h3,.ort-a .ort-weg{grid-column:1/-1}.ort-a dl{width:100%;max-width:none}
+@media (max-width:1000px){.ort-c{display:block}.ort-c .ort-text{padding-top:20px}}
+@media (max-width:819px){
+  .orte{display:block}.orte h2{margin:0;font-size:34px;line-height:1.15}.ort{margin-top:46px;display:block}
+  .ort-a .bild,.ort-c .bild{width:calc(100% + var(--rand));margin-left:calc(var(--rand)*-1);aspect-ratio:3/2}.ort-c img{object-position:62% 50%}
+  .ort-b .bild{width:62%;margin-left:auto}
+  .ort h3{font-size:26px;line-height:1.2}.ort-a .ort-text{grid-template-columns:minmax(0,1fr)}.ort dl{max-width:none}
+}
+
 /* Auf dunklem Grund: heller Knopf, helle Schrift und Linien */
 .nacht .knopf,.menue .knopf,#termin .knopf{border-color:var(--hell);background:var(--hell);color:var(--nacht)}
 @media (hover:hover){.nacht .knopf:hover,.menue .knopf:hover,#termin .knopf:hover{background:transparent;color:var(--hell)}}
