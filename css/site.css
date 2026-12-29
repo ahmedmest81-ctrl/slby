@@ -128,6 +128,11 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 .themen h2,.thema h3{font-weight:400;color:#211B18}
 .thema h3{font-size:var(--t-2);line-height:1.12;letter-spacing:-.018em}
 .thema-text{max-width:33em;margin-top:.45em}
+/* Ort unter dem Namen, führt zu „Standorte“. Die Tippfläche ist größer als die Zeile */
+.thema{grid-template-rows:auto 1fr}.thema-inhalt{grid-column:2;grid-row:1/span 2}
+.thema-ort{margin:4px 0 0;font:var(--hinweis)}
+.thema-ort a{position:relative;display:inline-block;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.thema-ort a::after{content:"";position:absolute;inset:-12px -10px}
 /* Leistungen je Schwerpunkt, zum Öffnen */
 .leistung{margin-top:16px;border-top:0}
 .leistung button{width:auto;min-height:48px;padding:8px 0;justify-content:flex-start;gap:14px}
@@ -216,23 +221,24 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 #termin summary::-webkit-details-marker{display:none}
 #termin details > div{padding-bottom:24px;display:grid;gap:14px}#termin .knopf{justify-self:start}.leise{font:var(--hinweis)}
 
-/* Standorte: drei Formate, drei Bezirke */
-.orte{padding-bottom:var(--luft);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,7vw,112px) var(--spalt)}
-.orte h2{grid-column:1/-1;margin-bottom:calc(clamp(56px,7vw,112px)*-.42);font-weight:400}
-.ort{scroll-margin-top:28px}.ort .bild{overflow:hidden}.ort .bild img{width:100%;height:100%;object-fit:cover}
-.ort-a{grid-column:1/8}.ort-b{grid-column:9/-1;margin-top:clamp(0px,5vw,84px)}.ort-c{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}
-.ort-a .bild{aspect-ratio:900/472}.ort-b .bild{aspect-ratio:4/5}.ort-c .bild{grid-column:1/9;aspect-ratio:1000/361}.ort-c .ort-text{grid-column:9/-1;padding-top:0}
-.ort-text{padding-top:20px;display:grid;gap:10px}
-.ort h3{font-size:var(--t-3)}.ort .plz{margin-right:.35em;color:inherit}.ort .ort-weg{color:inherit}
-.ort dl{max-width:20em}.ort dl div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-top:1px solid var(--linie)}
-.ort dd{font-variant-numeric:tabular-nums;white-space:nowrap}
-.ort-a .ort-text{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px var(--spalt)}.ort-a h3,.ort-a .ort-weg{grid-column:1/-1}.ort-a dl{width:100%;max-width:none}
-@media (max-width:1000px){.ort-c{display:block}.ort-c .ort-text{padding-top:20px}}
-@media (max-width:819px){
-  .orte{display:block}.orte h2{margin:0;font-size:34px;line-height:1.15}.ort{margin-top:46px;display:block}
-  .ort-a .bild,.ort-c .bild{width:calc(100% + var(--rand));margin-left:calc(var(--rand)*-1);aspect-ratio:3/2}.ort-c img{object-position:62% 50%}
-  .ort-b .bild{width:62%;margin-left:auto}
-  .ort h3{font-size:26px;line-height:1.2}.ort-a .ort-text{grid-template-columns:minmax(0,1fr)}.ort dl{max-width:none}
+/* Standorte: Bild, Schwerpunkt, Adresse, Route. Am Handy untereinander, ab 700 px nebeneinander mit gemeinsamen Zeilen */
+.orte{padding-bottom:var(--luft);color:var(--tinte)}
+.orte h2,.ort h3{font-family:var(--cormorant);font-weight:500;letter-spacing:-.012em;color:var(--tinte)}
+.orte h2{margin-bottom:clamp(28px,3.4vw,52px)}
+.ort + .ort{margin-top:48px}
+.ort img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ort h3{margin-top:18px;font-size:clamp(1.625rem,2.15vw,2.125rem);line-height:1.15;letter-spacing:-.008em}
+.ort h3 span{font-size:.7em;letter-spacing:0;white-space:nowrap}
+.ort address{margin-top:8px;text-wrap:balance}
+@media (min-width:700px){
+  .orte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);column-gap:var(--spalt)}
+  .orte h2{grid-column:1/-1}
+  .ort{grid-row:2/span 4;display:grid;grid-template-rows:subgrid;align-items:start}.ort + .ort{margin-top:0}
+}
+@media (max-width:699px){
+  .orte h2{font-size:32px;line-height:1.15}
+  .ort img{width:100vw;max-width:none;margin-left:calc(var(--rand)*-1)}
+  .ort h3{font-size:28px}
 }
 
 /* Auf dunklem Grund: heller Knopf, helle Schrift und Linien */
