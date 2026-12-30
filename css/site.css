@@ -329,3 +329,17 @@ a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:
 @media (max-width:374px){.marke{gap:9px}.wortmarke{--wm:1.5rem}}
 @media (max-width:359px){.marke{gap:9px}.marke .monogramm,.kompakt .marke .monogramm{width:42px;height:42px}.wortmarke{--wm:1.32rem}.menue-knopf{padding-left:4px}}
 @media print{.kopf,.nacht,#termin,body::before{display:none}}
+
+/* 10 ---------- Impressum und Datenschutz */
+.recht{max-width:calc(46em + 2*var(--rand));margin-inline:auto;padding-top:calc(var(--kopf) + clamp(40px,7vw,88px));padding-bottom:clamp(56px,8vw,104px);overflow-wrap:break-word}
+.recht h1{margin-bottom:24px;font-size:clamp(34px,4.7vw,60px);line-height:1.08;letter-spacing:-.012em;color:var(--tinte);hyphens:manual}
+.recht h2{margin:40px 0 8px;font-size:clamp(26px,2.2vw,30px);line-height:1.2;color:var(--tinte)}
+.recht p + p{margin-top:14px}
+.recht dl div{padding:12px 0;display:grid;grid-template-columns:11em minmax(0,1fr);gap:0 20px;border-top:1px solid var(--linie)}
+.recht a,.recht-fuss a{text-decoration-thickness:1px;text-underline-offset:4px}
+.fehlt{background:#F6DF8E;color:var(--tinte);padding:1px 4px}   /* noch zu ergänzende Angaben; verschwinden mit dem Eintragen */
+.recht-fuss{padding-block:24px 36px;display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1px solid var(--linie)}.recht-fuss a{padding:8px 0}
+.zurueck{padding:12px 0;font:500 1.25rem/1.2 var(--cormorant);text-decoration:none}.zurueck:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.fuss-recht a{padding:6px 0;margin-right:20px}
+@media (max-width:600px){.recht dl div{grid-template-columns:minmax(0,1fr)}.zurueck{font-size:1.4rem}}
+@media print{.recht{padding-top:0}}
